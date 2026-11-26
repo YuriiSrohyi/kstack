@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bq skills graph</title>
+<style>
+:root{--ink:#1c2430;--mute:#5d6b7c;--line:#d5dbe3;--bg:#f6f7f9;--card:#fff;--R:#2e9e5b;--P:#d9941f;--D:#cf4a3c;--call:#2456c9;--load:#7a4fc4;--hand:#7a8594}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{padding:18px 24px 6px}
+h1{font-size:20px;margin:0 0 4px}
+header p{margin:2px 0;color:var(--mute);max-width:980px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:8px 24px 10px}
+.bar button.mode{font:inherit;padding:5px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer}
+.bar button.mode[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--mute);font-size:12.5px;align-items:center}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.legend svg{vertical-align:middle;margin-right:4px}
+.wrap{display:flex;gap:16px;padding:0 24px 28px;align-items:flex-start}
+#board{position:relative;flex:1 1 auto;min-width:940px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px 18px}
+#wires{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.flows{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.flow{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fbfcfd}
+.flow b{display:block}
+.flow span{color:var(--mute);font-size:12.5px}
+.orch{display:flex;align-items:center;gap:12px;border:1px dashed #9aa7b6;border-radius:8px;padding:8px 10px;margin-bottom:44px;background:#f3f6fb}
+.orch .desc{color:var(--mute);font-size:12.5px}
+.parts{display:grid;grid-template-columns:repeat(8,1fr);gap:0 22px;font-size:12px;color:#fff;margin-bottom:6px}
+.parts div{border-radius:5px;padding:3px 8px;background:#55657a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.heads{display:grid;grid-template-columns:repeat(8,1fr);gap:0 22px;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:0 22px;margin-bottom:30px}
+.col{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.stage{border-bottom:2px solid var(--ink);padding-bottom:5px}
+.stage b{display:block;font-size:15px}
+.stage span{display:block;color:var(--mute);font-size:11.5px;line-height:1.3}
+.band{border-top:1px solid var(--line);padding-top:10px;margin-top:4px;margin-bottom:26px}
+.band:last-of-type{margin-bottom:0}
+.band h2{font-size:13px;margin:0 0 2px;text-transform:uppercase;letter-spacing:.04em}
+.band p{margin:0 0 9px;color:var(--mute);font-size:12.5px}
+.row{display:flex;flex-wrap:wrap;gap:12px 22px}
+.pair{display:flex;flex-direction:column;gap:3px;width:176px}
+.pair .desc{color:var(--mute);font-size:11.5px;line-height:1.3}
+.chip{position:relative;z-index:2;font:inherit;font-size:12.5px;text-align:left;display:flex;flex-direction:column;gap:2px;padding:5px 8px 5px 10px;border:1px solid #b9c2ce;border-left-width:5px;border-radius:6px;background:#fff;cursor:pointer;color:var(--ink);word-break:break-word}
+.chip.eR{border-left-color:var(--R)} .chip.eP{border-left-color:var(--P)} .chip.eD{border-left-color:var(--D)}
+.chip.sH{background:#fff7e6;border-top-color:#8a6a1c;border-right-color:#8a6a1c;border-bottom-color:#8a6a1c}
+.chip.sD{background:#eef4ff}
+.chip .nm{font-weight:600}
+.badge{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;color:#6b5210}
+.badge.both{color:#1f4aa8}
+.chip:hover{box-shadow:0 0 0 2px rgba(36,86,201,.25)}
+.chip:focus-visible{outline:3px solid var(--call);outline-offset:1px}
+.dim .chip{opacity:.28}
+.dim .chip.on{opacity:1}
+.chip.sel{box-shadow:0 0 0 3px var(--ink)}
+aside{flex:0 0 330px;position:sticky;top:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;max-height:calc(100vh - 24px);overflow:auto}
+aside h2{font-size:16px;margin:0 0 6px}
+aside h3{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin:14px 0 4px}
+aside p{margin:4px 0}
+aside ul{margin:0;padding-left:18px}
+aside li{margin:3px 0}
+aside code{font-size:11.5px;color:var(--mute);word-break:break-all}
+.pill{display:inline-block;padding:1px 8px;border-radius:10px;color:#fff;font-size:12px;font-weight:600}
+.pill.R{background:var(--R)} .pill.P{background:var(--P)} .pill.D{background:var(--D)}
+@media (max-width:1320px){.wrap{flex-direction:column}aside{position:static;flex:none;width:100%;max-height:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>bq skills: who runs when, and who calls whom</h1>
+<p>40 skills. Stages run left to right. Every Flow walks the same eight Stages. Click a skill to see what it calls and what calls it, with the source line for each call.</p>
+<p>Read from BoltQuote <code>origin/main</code> at commit <code>bfadb34</code>. The full tables are in <code>skills-graph-and-inventory.md</code>, next to this file.</p>
+</header>
+<div class="bar">
+<span>Show calls:</span>
+<button type="button" class="mode" data-mode="spine" aria-pressed="true">The spine</button>
+<button type="button" class="mode" data-mode="all" aria-pressed="false">All 68 calls</button>
+<button type="button" class="mode" data-mode="none" aria-pressed="false">None</button>
+<div class="legend">
+<span><i style="background:#fff7e6;border:1px solid #8a6a1c"></i>Only the dev can start it (11)</span>
+<span><i style="background:#eef4ff;border:1px solid #b9c2ce"></i>The dev types it, and skills call it (5)</span>
+<span><i style="background:#fff;border:1px solid #b9c2ce"></i>A skill calls it, or its description loads it (24)</span>
+<span><i style="background:var(--R)"></i>Port: rename only (25)</span>
+<span><i style="background:var(--P)"></i>Partial rewrite (7)</span>
+<span><i style="background:var(--D)"></i>Design decision (8)</span>
+<span><svg width="34" height="8"><line x1="0" y1="4" x2="34" y2="4" stroke="#2456c9" stroke-width="2.2"/></svg>calls</span>
+<span><svg width="34" height="8"><line x1="0" y1="4" x2="34" y2="4" stroke="#7a4fc4" stroke-width="1.4"/></svg>loads as a reference</span>
+<span><svg width="34" height="8"><line x1="0" y1="4" x2="34" y2="4" stroke="#7a8594" stroke-width="1.6" stroke-dasharray="5 4"/></svg>tells the dev to run it</span>
+</div>
+</div>
+<div class="wrap">
+<div id="board">
+<svg id="wires" aria-hidden="true"></svg>
+<div class="flows">
+<div class="flow"><b>Hands-on Flow</b><span>The dev drives each session. The dev starts scope, then implement for each ticket, then ship.</span></div>
+<div class="flow"><b>One-command Flow</b><span>The dev starts effort once and gives one go-ahead on the spec. effort starts the rest.</span></div>
+<div class="flow"><b>Unattended Flow</b><span>effort --unattended works a list of approved Efforts. It parks what needs the dev and never merges.</span></div>
+</div>
+<div class="parts">
+<div style="grid-column:1 / span 3">Plan the Effort, once</div>
+<div style="grid-column:4 / span 3">Checkpoint, once per ticket. implement runs it</div>
+<div style="grid-column:7 / span 2">Tail, once per Effort. ship runs it</div>
+</div>
+<div class="heads">
+<div class="stage" style="grid-column:1"><b>Scope</b><span>Decide what to build and why</span></div>
+<div class="stage" style="grid-column:2"><b>Spec</b><span>Write the design as one issue</span></div>
+<div class="stage" style="grid-column:3"><b>Tickets</b><span>Slice it into agent-ready issues</span></div>
+<div class="stage" style="grid-column:4"><b>Implement</b><span>Build the ticket test-first</span></div>
+<div class="stage" style="grid-column:5"><b>Review</b><span>Check the diff, fix what it finds</span></div>
+<div class="stage" style="grid-column:6"><b>Verify</b><span>Prove it on the running app</span></div>
+<div class="stage" style="grid-column:7"><b>PR</b><span>A PR a human can judge in a minute</span></div>
+<div class="stage" style="grid-column:8"><b>Land</b><span>Merge, then watch the deploy</span></div>
+</div>
+<div class="orch" id="orch"><button type="button" class="chip eD sH" data-n="effort" title="Runs a whole Effort. Drives the One-command and Unattended Flows" aria-label="effort. Runs a whole Effort. Drives the One-command and Unattended Flows. Started by: dev only. Port effort: design decision."><span class="nm">effort</span><span class="badge dev">dev only</span></button><span class="desc">The orchestrator of the One-command and Unattended Flows. It calls scope and to-tickets, starts implement as a fresh child session for each ticket, then calls ship, which runs verify on the whole spec first. It never edits code.</span></div>
+<div class="grid">
+<div class="col" style="grid-column:1"><button type="button" class="chip eR sD" data-n="scope" title="Front door of the Scope Stage" aria-label="scope. Front door of the Scope Stage. Started by: dev or a skill. Port effort: rename only."><span class="nm">scope</span><span class="badge both">dev or skill</span></button>
+<button type="button" class="chip eP sH" data-n="wayfinder" title="Scope for a foggy idea, as a map of decision tickets" aria-label="wayfinder. Scope for a foggy idea, as a map of decision tickets. Started by: dev only. Port effort: partial rewrite."><span class="nm">wayfinder</span><span class="badge dev">dev only</span></button>
+<button type="button" class="chip eR sS" data-n="grilling" title="Interview loop that scope, triage and wayfinder load" aria-label="grilling. Interview loop that scope, triage and wayfinder load. Started by: a skill or its description. Port effort: rename only."><span class="nm">grilling</span></button>
+<button type="button" class="chip eR sS" data-n="domain-modeling" title="Glossary and ADR discipline, loaded with grilling" aria-label="domain-modeling. Glossary and ADR discipline, loaded with grilling. Started by: a skill or its description. Port effort: rename only."><span class="nm">domain-modeling</span></button>
+<button type="button" class="chip eR sS" data-n="codebase-design" title="Deep-module vocabulary, a reference" aria-label="codebase-design. Deep-module vocabulary, a reference. Started by: a skill or its description. Port effort: rename only."><span class="nm">codebase-design</span></button>
+<button type="button" class="chip eR sS" data-n="prototype" title="Throwaway prototype that settles a question" aria-label="prototype. Throwaway prototype that settles a question. Started by: a skill or its description. Port effort: rename only."><span class="nm">prototype</span></button></div>
+<div class="col" style="grid-column:2"><button type="button" class="chip eP sD" data-n="to-spec" title="Writes the spec issue, which is the Effort" aria-label="to-spec. Writes the spec issue, which is the Effort. Started by: dev or a skill. Port effort: partial rewrite."><span class="nm">to-spec</span><span class="badge both">dev or skill</span></button></div>
+<div class="col" style="grid-column:3"><button type="button" class="chip eP sD" data-n="to-tickets" title="Slices a spec into agent-ready tickets" aria-label="to-tickets. Slices a spec into agent-ready tickets. Started by: dev or a skill. Port effort: partial rewrite."><span class="nm">to-tickets</span><span class="badge both">dev or skill</span></button>
+<button type="button" class="chip eR sH" data-n="triage" title="Makes an issue someone else filed agent-ready" aria-label="triage. Makes an issue someone else filed agent-ready. Started by: dev only. Port effort: rename only."><span class="nm">triage</span><span class="badge dev">dev only</span></button>
+<button type="button" class="chip eP sS" data-n="agent-ready" title="The bar a ticket clears, a reference" aria-label="agent-ready. The bar a ticket clears, a reference. Started by: a skill or its description. Port effort: partial rewrite."><span class="nm">agent-ready</span></button></div>
+<div class="col" style="grid-column:4"><button type="button" class="chip eD sD" data-n="implement" title="Runs one whole Checkpoint: Implement, Review, light Verify" aria-label="implement. Runs one whole Checkpoint: Implement, Review, light Verify. Started by: dev or a skill. Port effort: design decision."><span class="nm">implement</span><span class="badge both">dev or skill</span></button>
+<button type="button" class="chip eR sS" data-n="tdd" title="Red then green loop at the ticket&#x27;s seams" aria-label="tdd. Red then green loop at the ticket&#x27;s seams. Started by: a skill or its description. Port effort: rename only."><span class="nm">tdd</span></button></div>
+<div class="col" style="grid-column:5"><button type="button" class="chip eR sS" data-n="code-review" title="Three review axes in subagents, then fix commits" aria-label="code-review. Three review axes in subagents, then fix commits. Started by: a skill or its description. Port effort: rename only."><span class="nm">code-review</span></button>
+<button type="button" class="chip eR sS" data-n="blast-radius" title="What a change breaks elsewhere, and the PR&#x27;s Merge Danger" aria-label="blast-radius. What a change breaks elsewhere, and the PR&#x27;s Merge Danger. Started by: a skill or its description. Port effort: rename only."><span class="nm">blast-radius</span></button></div>
+<div class="col" style="grid-column:6"><button type="button" class="chip eD sS" data-n="verify" title="Proves lines on the running app: light, full or smoke" aria-label="verify. Proves lines on the running app: light, full or smoke. Started by: a skill or its description. Port effort: design decision."><span class="nm">verify</span></button>
+<button type="button" class="chip eR sS" data-n="benchmark-checklist" title="Vets a performance number" aria-label="benchmark-checklist. Vets a performance number. Started by: a skill or its description. Port effort: rename only."><span class="nm">benchmark-checklist</span></button>
+<button type="button" class="chip eP sH" data-n="create-verification-skill" title="Generates the project&#x27;s verify-&lt;app&gt; skill, once" aria-label="create-verification-skill. Generates the project&#x27;s verify-&lt;app&gt; skill, once. Started by: dev only. Port effort: partial rewrite."><span class="nm">create-verification-skill</span><span class="badge dev">dev only</span></button>
+<button type="button" class="chip eP sH" data-n="maintain-verification-skill" title="Audits the verify-&lt;app&gt; skill against the app" aria-label="maintain-verification-skill. Audits the verify-&lt;app&gt; skill against the app. Started by: dev only. Port effort: partial rewrite."><span class="nm">maintain-verification-skill</span><span class="badge dev">dev only</span></button></div>
+<div class="col" style="grid-column:7"><button type="button" class="chip eD sS" data-n="pr" title="Writes the draft and the final PR body" aria-label="pr. Writes the draft and the final PR body. Started by: a skill or its description. Port effort: design decision."><span class="nm">pr</span></button>
+<button type="button" class="chip eR sS" data-n="technical-writing" title="Style for prose a person reads" aria-label="technical-writing. Style for prose a person reads. Started by: a skill or its description. Port effort: rename only."><span class="nm">technical-writing</span></button></div>
+<div class="col" style="grid-column:8"><button type="button" class="chip eD sD" data-n="ship" title="Runs the tail: full Verify, PR, merge, deploy watch" aria-label="ship. Runs the tail: full Verify, PR, merge, deploy watch. Started by: dev or a skill. Port effort: design decision."><span class="nm">ship</span><span class="badge both">dev or skill</span></button></div>
+</div>
+<div class="band"><h2>Loaders</h2><p>Reference skills. A Stage skill loads one when the work meets its trigger.</p><div class="row"><div class="pair"><button type="button" class="chip eD sS" data-n="typescript-best-practices" title="Loads on any .ts or .tsx file" aria-label="typescript-best-practices. Loads on any .ts or .tsx file. Started by: a skill or its description. Port effort: design decision."><span class="nm">typescript-best-practices</span></button><span class="desc">Loads on any .ts or .tsx file</span></div>
+<div class="pair"><button type="button" class="chip eR sS" data-n="source-driven-development" title="Loads for a new or changed library" aria-label="source-driven-development. Loads for a new or changed library. Started by: a skill or its description. Port effort: rename only."><span class="nm">source-driven-development</span></button><span class="desc">Loads for a new or changed library</span></div>
+<div class="pair"><button type="button" class="chip eR sS" data-n="security-and-hardening" title="Loads at a trust boundary" aria-label="security-and-hardening. Loads at a trust boundary. Started by: a skill or its description. Port effort: rename only."><span class="nm">security-and-hardening</span></button><span class="desc">Loads at a trust boundary</span></div>
+<div class="pair"><button type="button" class="chip eR sS" data-n="deprecation-and-migration" title="Loads for a migration or a contract change" aria-label="deprecation-and-migration. Loads for a migration or a contract change. Started by: a skill or its description. Port effort: rename only."><span class="nm">deprecation-and-migration</span></button><span class="desc">Loads for a migration or a contract change</span></div>
+<div class="pair"><button type="button" class="chip eP sS" data-n="observability-and-instrumentation" title="Loads when code adds logs, metrics or alerts" aria-label="observability-and-instrumentation. Loads when code adds logs, metrics or alerts. Started by: a skill or its description. Port effort: partial rewrite."><span class="nm">observability-and-instrumentation</span></button><span class="desc">Loads when code adds logs, metrics or alerts</span></div></div></div>
+<div class="band"><h2>Helpers</h2><p>Any Stage of any Flow can reach for these. Most are started by the dev.</p><div class="row"><div class="pair"><button type="button" class="chip eR sS" data-n="diagnosing-bugs" title="Diagnosis loop. implement calls it for a bug ticket" aria-label="diagnosing-bugs. Diagnosis loop. implement calls it for a bug ticket. Started by: a skill or its description. Port effort: rename only."><span class="nm">diagnosing-bugs</span></button><span class="desc">Diagnosis loop. implement calls it for a bug ticket</span></div>
+<div class="pair"><button type="button" class="chip eR sS" data-n="how" title="Explains how code works" aria-label="how. Explains how code works. Started by: a skill or its description. Port effort: rename only."><span class="nm">how</span></button><span class="desc">Explains how code works</span></div>
+<div class="pair"><button type="button" class="chip eR sS" data-n="why" title="Explains why code is the way it is" aria-label="why. Explains why code is the way it is. Started by: a skill or its description. Port effort: rename only."><span class="nm">why</span></button><span class="desc">Explains why code is the way it is</span></div>
+<div class="pair"><button type="button" class="chip eR sH" data-n="teach" title="Explains a subsystem, on top of how and why" aria-label="teach. Explains a subsystem, on top of how and why. Started by: dev only. Port effort: rename only."><span class="nm">teach</span><span class="badge dev">dev only</span></button><span class="desc">Explains a subsystem, on top of how and why</span></div>
+<div class="pair"><button type="button" class="chip eR sS" data-n="research" title="Facts from outside the repo, by a background agent" aria-label="research. Facts from outside the repo, by a background agent. Started by: a skill or its description. Port effort: rename only."><span class="nm">research</span></button><span class="desc">Facts from outside the repo, by a background agent</span></div>
+<div class="pair"><button type="button" class="chip eR sH" data-n="bro" title="Restates the last message plainly" aria-label="bro. Restates the last message plainly. Started by: dev only. Port effort: rename only."><span class="nm">bro</span><span class="badge dev">dev only</span></button><span class="desc">Restates the last message plainly</span></div>
+<div class="pair"><button type="button" class="chip eR sH" data-n="ketchup" title="Catches the dev up after a long run" aria-label="ketchup. Catches the dev up after a long run. Started by: dev only. Port effort: rename only."><span class="nm">ketchup</span><span class="badge dev">dev only</span></button><span class="desc">Catches the dev up after a long run</span></div>
+<div class="pair"><button type="button" class="chip eR sH" data-n="handoff" title="Hand-off note for the next session or a colleague" aria-label="handoff. Hand-off note for the next session or a colleague. Started by: dev only. Port effort: rename only."><span class="nm">handoff</span><span class="badge dev">dev only</span></button><span class="desc">Hand-off note for the next session or a colleague</span></div>
+<div class="pair"><button type="button" class="chip eR sS" data-n="wizard" title="Bash wizard for steps only a human can do" aria-label="wizard. Bash wizard for steps only a human can do. Started by: a skill or its description. Port effort: rename only."><span class="nm">wizard</span></button><span class="desc">Bash wizard for steps only a human can do</span></div>
+<div class="pair"><button type="button" class="chip eD sH" data-n="retro" title="Turns a session&#x27;s lessons into checks and docs" aria-label="retro. Turns a session&#x27;s lessons into checks and docs. Started by: dev only. Port effort: design decision."><span class="nm">retro</span><span class="badge dev">dev only</span></button><span class="desc">Turns a session&#x27;s lessons into checks and docs</span></div>
+<div class="pair"><button type="button" class="chip eR sS" data-n="visuals" title="Where a diagram renders and how to draw it" aria-label="visuals. Where a diagram renders and how to draw it. Started by: a skill or its description. Port effort: rename only."><span class="nm">visuals</span></button><span class="desc">Where a diagram renders and how to draw it</span></div></div></div>
+<div class="band"><h2>Stack upkeep</h2><p>These maintain the skills themselves, not a project.</p><div class="row"><div class="pair"><button type="button" class="chip eD sH" data-n="upstream" title="Reviews Upstream changes against the Skill Ledger&#x27;s pins" aria-label="upstream. Reviews Upstream changes against the Skill Ledger&#x27;s pins. Started by: dev only. Port effort: design decision."><span class="nm">upstream</span><span class="badge dev">dev only</span></button><span class="desc">Reviews Upstream changes against the Skill Ledger&#x27;s pins</span></div>
+<div class="pair"><button type="button" class="chip eR sS" data-n="writing-for-agents" title="Style for skills and other docs agents read" aria-label="writing-for-agents. Style for skills and other docs agents read. Started by: a skill or its description. Port effort: rename only."><span class="nm">writing-for-agents</span></button><span class="desc">Style for skills and other docs agents read</span></div></div></div>
+</div>
+<aside id="panel" aria-live="polite"></aside>
+</div>
+<script id="data" type="application/json">{"skills": [{"n": "scope", "g": "Scope", "s": "D", "v": "build", "r": "Front door of the Scope Stage", "e": "R", "w": "Rename only."}, {"n": "wayfinder", "g": "Scope", "s": "H", "v": "adopt", "r": "Scope for a foggy idea, as a map of decision tickets", "e": "P", "w": "The setup pointer names an Upstream skill that bq does not have. An edit turns this adopt into a fork."}, {"n": "grilling", "g": "Scope", "s": "S", "v": "adopt", "r": "Interview loop that scope, triage and wayfinder load", "e": "R", "w": "No edit needed."}, {"n": "domain-modeling", "g": "Scope", "s": "S", "v": "adopt", "r": "Glossary and ADR discipline, loaded with grilling", "e": "R", "w": "No edit needed."}, {"n": "codebase-design", "g": "Scope", "s": "S", "v": "fork", "r": "Deep-module vocabulary, a reference", "e": "R", "w": "No edit needed."}, {"n": "prototype", "g": "Scope", "s": "S", "v": "adopt", "r": "Throwaway prototype that settles a question", "e": "R", "w": "No edit needed."}, {"n": "to-spec", "g": "Spec", "s": "D", "v": "fork", "r": "Writes the spec issue, which is the Effort", "e": "P", "w": "Swap the two examples. Say what a spec does in a project with no seed or no viewports."}, {"n": "to-tickets", "g": "Tickets", "s": "D", "v": "fork", "r": "Slices a spec into agent-ready tickets", "e": "P", "w": "bq removed the Upstream's local-files branch (Skill Ledger, `docs/agents/skills.md:251`). kstack v1 must prove a local-file tracker, so the sub-issue and edge wording needs a file form."}, {"n": "triage", "g": "Tickets", "s": "H", "v": "fork", "r": "Makes an issue someone else filed agent-ready", "e": "R", "w": "Rename only."}, {"n": "agent-ready", "g": "Tickets", "s": "S", "v": "build", "r": "The bar a ticket clears, a reference", "e": "P", "w": "Shape calls a dependency written in prose a gap (`SKILL.md:46`). A local-file tracker has only prose, so Shape needs a second form."}, {"n": "implement", "g": "Implement", "s": "D", "v": "fork", "r": "Runs one whole Checkpoint: Implement, Review, light Verify", "e": "D", "w": "Claim, release, park, close and the Evidence upload are written as `gh issue` commands. The tracker doc alone cannot swap the tracker."}, {"n": "tdd", "g": "Implement", "s": "S", "v": "fork", "r": "Red then green loop at the ticket's seams", "e": "R", "w": "Rename only."}, {"n": "code-review", "g": "Review", "s": "S", "v": "fork", "r": "Three review axes in subagents, then fix commits", "e": "R", "w": "Rename only. `AXES.md:18` loads `typescript-best-practices` on a `.ts` diff, so it changes if that skill becomes optional."}, {"n": "blast-radius", "g": "Review", "s": "S", "v": "fork", "r": "What a change breaks elsewhere, and the PR's Merge Danger", "e": "R", "w": "No edit needed."}, {"n": "verify", "g": "Verify", "s": "S", "v": "build", "r": "Proves lines on the running app: light, full or smoke", "e": "D", "w": "Evidence goes up as attachments on GitHub issue and PR comments. A local-file tracker has no such upload. The `verify-<app>` contract is also the port's biggest ask of a project."}, {"n": "benchmark-checklist", "g": "Verify", "s": "S", "v": "fork", "r": "Vets a performance number", "e": "R", "w": "No edit needed."}, {"n": "create-verification-skill", "g": "Verify", "s": "H", "v": "fork", "r": "Generates the project's verify-<app> skill, once", "e": "P", "w": "Drop the BoltQuote sentence and the example. Say how it uses test tooling a mature project already has."}, {"n": "maintain-verification-skill", "g": "Verify", "s": "H", "v": "fork", "r": "Audits the verify-<app> skill against the app", "e": "P", "w": "The product-bug step is written as `gh issue` commands (`SKILL.md:102`). Move it behind the tracker doc."}, {"n": "pr", "g": "PR", "s": "S", "v": "fork", "r": "Writes the draft and the final PR body", "e": "D", "w": "It requests every other collaborator with write access as reviewer (`SKILL.md:154`), which fits a two-dev repo only. It reads tickets through the sub-issues API."}, {"n": "technical-writing", "g": "PR", "s": "S", "v": "fork", "r": "Style for prose a person reads", "e": "R", "w": "No edit needed."}, {"n": "ship", "g": "Land", "s": "D", "v": "build", "r": "Runs the tail: full Verify, PR, merge, deploy watch", "e": "D", "w": "The agent merges with a squash and watches a deploy. A mature project has its own merge rules, reviewers and release process."}, {"n": "effort", "g": "Orchestrator", "s": "H", "v": "fork", "r": "Runs a whole Effort. Drives the One-command and Unattended Flows", "e": "D", "w": "Three open calls meet here: the Runner at a workplace, unattended runs with permissions bypassed, and run state read from GitHub's API."}, {"n": "typescript-best-practices", "g": "Loaders", "s": "S", "v": "fork", "r": "Loads on any .ts or .tsx file", "e": "D", "w": "The only TypeScript-only skill. The map leaves open whether it is core or optional."}, {"n": "source-driven-development", "g": "Loaders", "s": "S", "v": "fork", "r": "Loads for a new or changed library", "e": "R", "w": "No edit needed."}, {"n": "security-and-hardening", "g": "Loaders", "s": "S", "v": "fork", "r": "Loads at a trust boundary", "e": "R", "w": "Rename only."}, {"n": "deprecation-and-migration", "g": "Loaders", "s": "S", "v": "fork", "r": "Loads for a migration or a contract change", "e": "R", "w": "Rename only."}, {"n": "observability-and-instrumentation", "g": "Loaders", "s": "S", "v": "adopt", "r": "Loads when code adds logs, metrics or alerts", "e": "P", "w": "It names three skills bq does not have (`SKILL.md:21-23`): `debugging-and-error-recovery`, `performance-optimization`, `shipping-and-launch`. An edit turns this adopt into a fork."}, {"n": "diagnosing-bugs", "g": "Helpers", "s": "S", "v": "fork", "r": "Diagnosis loop. implement calls it for a bug ticket", "e": "R", "w": "Rename only."}, {"n": "how", "g": "Helpers", "s": "S", "v": "fork", "r": "Explains how code works", "e": "R", "w": "Rename only."}, {"n": "why", "g": "Helpers", "s": "S", "v": "fork", "r": "Explains why code is the way it is", "e": "R", "w": "Rename only."}, {"n": "teach", "g": "Helpers", "s": "H", "v": "fork", "r": "Explains a subsystem, on top of how and why", "e": "R", "w": "Rename only."}, {"n": "research", "g": "Helpers", "s": "S", "v": "adopt", "r": "Facts from outside the repo, by a background agent", "e": "R", "w": "No edit needed."}, {"n": "bro", "g": "Helpers", "s": "H", "v": "fork", "r": "Restates the last message plainly", "e": "R", "w": "Rename only."}, {"n": "ketchup", "g": "Helpers", "s": "H", "v": "fork", "r": "Catches the dev up after a long run", "e": "R", "w": "Rename only."}, {"n": "handoff", "g": "Helpers", "s": "H", "v": "fork", "r": "Hand-off note for the next session or a colleague", "e": "R", "w": "Rename only."}, {"n": "wizard", "g": "Helpers", "s": "S", "v": "adopt", "r": "Bash wizard for steps only a human can do", "e": "R", "w": "No edit needed."}, {"n": "retro", "g": "Helpers", "s": "H", "v": "fork", "r": "Turns a session's lessons into checks and docs", "e": "D", "w": "A lesson about a stack skill must land in the stack's home repo. For kstack that is another repo with another owner, so the route needs a decision."}, {"n": "visuals", "g": "Helpers", "s": "S", "v": "build", "r": "Where a diagram renders and how to draw it", "e": "R", "w": "No edit needed."}, {"n": "upstream", "g": "Upkeep", "s": "H", "v": "build", "r": "Reviews Upstream changes against the Skill Ledger's pins", "e": "D", "w": "It maintains the stack, not a project. Decide where the Ledger lives in kstack and whether colleagues get this skill at all."}, {"n": "writing-for-agents", "g": "Upkeep", "s": "S", "v": "fork", "r": "Style for skills and other docs agents read", "e": "R", "w": "No edit needed."}], "edges": [{"a": "effort", "b": "scope", "k": "call", "c": "skills/effort/SKILL.md:65"}, {"a": "effort", "b": "to-tickets", "k": "call", "c": "skills/effort/SKILL.md:110"}, {"a": "effort", "b": "implement", "k": "child", "c": "skills/effort/SKILL.md:150"}, {"a": "effort", "b": "pr", "k": "call", "c": "skills/effort/SKILL.md:174"}, {"a": "effort", "b": "ship", "k": "call", "c": "skills/effort/SKILL.md:191"}, {"a": "effort", "b": "wayfinder", "k": "handoff", "c": "skills/effort/SKILL.md:71"}, {"a": "scope", "b": "grilling", "k": "load", "c": "skills/scope/SKILL.md:24"}, {"a": "scope", "b": "domain-modeling", "k": "load", "c": "skills/scope/SKILL.md:24"}, {"a": "scope", "b": "prototype", "k": "call", "c": "skills/scope/SKILL.md:29"}, {"a": "scope", "b": "codebase-design", "k": "load", "c": "skills/scope/SKILL.md:33"}, {"a": "scope", "b": "to-spec", "k": "call", "c": "skills/scope/SKILL.md:69"}, {"a": "scope", "b": "agent-ready", "k": "load", "c": "skills/scope/SKILL.md:68"}, {"a": "scope", "b": "wayfinder", "k": "handoff", "c": "skills/scope/SKILL.md:67"}, {"a": "to-spec", "b": "agent-ready", "k": "load", "c": "skills/to-spec/SKILL.md:30"}, {"a": "to-spec", "b": "deprecation-and-migration", "k": "load", "c": "skills/to-spec/SKILL.md:52"}, {"a": "to-tickets", "b": "agent-ready", "k": "load", "c": "skills/to-tickets/SKILL.md:14"}, {"a": "triage", "b": "agent-ready", "k": "load", "c": "skills/triage/SKILL.md:10"}, {"a": "triage", "b": "grilling", "k": "load", "c": "skills/triage/SKILL.md:87"}, {"a": "triage", "b": "domain-modeling", "k": "load", "c": "skills/triage/SKILL.md:87"}, {"a": "agent-ready", "b": "to-tickets", "k": "reads", "c": "skills/agent-ready/SKILL.md:46"}, {"a": "wayfinder", "b": "grilling", "k": "call", "c": "skills/wayfinder/SKILL.md:111"}, {"a": "wayfinder", "b": "domain-modeling", "k": "call", "c": "skills/wayfinder/SKILL.md:111"}, {"a": "wayfinder", "b": "prototype", "k": "call", "c": "skills/wayfinder/SKILL.md:78"}, {"a": "wayfinder", "b": "research", "k": "subagent", "c": "skills/wayfinder/SKILL.md:115"}, {"a": "implement", "b": "agent-ready", "k": "subagent", "c": "skills/implement/SKILL.md:81"}, {"a": "implement", "b": "how", "k": "subagent", "c": "skills/implement/SKILL.md:81"}, {"a": "implement", "b": "tdd", "k": "call", "c": "skills/implement/SKILL.md:109"}, {"a": "implement", "b": "diagnosing-bugs", "k": "call", "c": "skills/implement/SKILL.md:111"}, {"a": "implement", "b": "source-driven-development", "k": "load", "c": "skills/implement/SKILL.md:120"}, {"a": "implement", "b": "deprecation-and-migration", "k": "load", "c": "skills/implement/SKILL.md:117"}, {"a": "implement", "b": "observability-and-instrumentation", "k": "load", "c": "skills/implement/SKILL.md:118"}, {"a": "implement", "b": "security-and-hardening", "k": "load", "c": "skills/implement/SKILL.md:119"}, {"a": "implement", "b": "code-review", "k": "call", "c": "skills/implement/SKILL.md:134"}, {"a": "implement", "b": "verify", "k": "call", "c": "skills/implement/SKILL.md:140"}, {"a": "implement", "b": "technical-writing", "k": "load", "c": "skills/implement/SKILL.md:160"}, {"a": "implement", "b": "pr", "k": "call", "c": "skills/implement/SKILL.md:200"}, {"a": "implement", "b": "codebase-design", "k": "call", "c": "skills/implement/refactoring.md:8"}, {"a": "tdd", "b": "codebase-design", "k": "call", "c": "skills/tdd/SKILL.md:30"}, {"a": "diagnosing-bugs", "b": "benchmark-checklist", "k": "call", "c": "skills/diagnosing-bugs/SKILL.md:36"}, {"a": "code-review", "b": "tdd", "k": "call", "c": "skills/code-review/SKILL.md:84"}, {"a": "code-review", "b": "technical-writing", "k": "load", "c": "skills/code-review/SKILL.md:95"}, {"a": "code-review", "b": "deprecation-and-migration", "k": "subagent", "c": "skills/code-review/SKILL.md:40"}, {"a": "code-review", "b": "security-and-hardening", "k": "subagent", "c": "skills/code-review/AXES.md:119"}, {"a": "code-review", "b": "blast-radius", "k": "subagent", "c": "skills/code-review/AXES.md:119"}, {"a": "code-review", "b": "typescript-best-practices", "k": "subagent", "c": "skills/code-review/AXES.md:18"}, {"a": "verify", "b": "benchmark-checklist", "k": "load", "c": "skills/verify/SKILL.md:31"}, {"a": "verify", "b": "maintain-verification-skill", "k": "handoff", "c": "skills/verify/SKILL.md:79"}, {"a": "pr", "b": "technical-writing", "k": "load", "c": "skills/pr/SKILL.md:19"}, {"a": "pr", "b": "blast-radius", "k": "call", "c": "skills/pr/SKILL.md:74"}, {"a": "ship", "b": "verify", "k": "call", "c": "skills/ship/SKILL.md:39"}, {"a": "ship", "b": "pr", "k": "call", "c": "skills/ship/SKILL.md:46"}, {"a": "ship", "b": "tdd", "k": "call", "c": "skills/ship/SKILL.md:41"}, {"a": "how", "b": "visuals", "k": "load", "c": "skills/how/SKILL.md:14"}, {"a": "teach", "b": "how", "k": "subagent", "c": "skills/teach/SKILL.md:16"}, {"a": "teach", "b": "why", "k": "subagent", "c": "skills/teach/SKILL.md:16"}, {"a": "teach", "b": "visuals", "k": "call", "c": "skills/teach/SKILL.md:19"}, {"a": "teach", "b": "technical-writing", "k": "load", "c": "skills/teach/SKILL.md:21"}, {"a": "bro", "b": "visuals", "k": "load", "c": "skills/bro/SKILL.md:14"}, {"a": "ketchup", "b": "technical-writing", "k": "call", "c": "skills/ketchup/SKILL.md:11"}, {"a": "ketchup", "b": "visuals", "k": "call", "c": "skills/ketchup/SKILL.md:37"}, {"a": "handoff", "b": "technical-writing", "k": "load", "c": "skills/handoff/SKILL.md:28"}, {"a": "retro", "b": "writing-for-agents", "k": "load", "c": "skills/retro/SKILL.md:88"}, {"a": "retro", "b": "technical-writing", "k": "load", "c": "skills/retro/SKILL.md:109"}, {"a": "blast-radius", "b": "technical-writing", "k": "load", "c": "skills/blast-radius/SKILL.md:61"}, {"a": "maintain-verification-skill", "b": "verify", "k": "reads", "c": "skills/maintain-verification-skill/SKILL.md:11"}, {"a": "maintain-verification-skill", "b": "technical-writing", "k": "load", "c": "skills/maintain-verification-skill/SKILL.md:102"}, {"a": "maintain-verification-skill", "b": "create-verification-skill", "k": "handoff", "c": "skills/maintain-verification-skill/SKILL.md:37"}, {"a": "create-verification-skill", "b": "maintain-verification-skill", "k": "handoff", "c": "skills/create-verification-skill/SKILL.md:20"}]}</script>
+<script>
+(function(){
+var D=JSON.parse(document.getElementById('data').textContent);
+var board=document.getElementById('board'),svg=document.getElementById('wires'),panel=document.getElementById('panel');
+var byName={};D.skills.forEach(function(s){byName[s.n]=s});
+var SPINE=[['effort','scope'],['scope','to-spec'],['effort','to-tickets'],['effort','implement'],['implement','tdd'],['implement','code-review'],['implement','verify'],['effort','ship'],['ship','verify'],['ship','pr']];
+var KIND={call:'calls',load:'loads',subagent:'a subagent loads',child:'starts as a child session',handoff:'tells the dev to run',reads:'reads the file of'};
+var KIND_IN={call:'calls it',load:'loads it',subagent:'loads it in a subagent',child:'starts it as a child session',handoff:'tells the dev to run it',reads:'reads its file'};
+var START={H:'Only the dev can start it',D:'The dev types it, and skills call it',S:'A skill calls it, or its description loads it'};
+var EFF={R:'Rename only',P:'Partial rewrite',D:'Design decision'};
+var mode='spine',sel=null;
+function chip(n){return board.querySelector('.chip[data-n="'+n+'"]')}
+function style(k){if(k==='handoff')return{c:'#7a8594',w:1.6,d:'5 4',m:'mh'};if(k==='load'||k==='subagent'||k==='reads')return{c:'#7a4fc4',w:1.4,d:'',m:'ml'};return{c:'#2456c9',w:k==='child'?3:2.2,d:'',m:'mc'}}
+function path(a,b){
+ var br=board.getBoundingClientRect(),ra=chip(a).getBoundingClientRect(),rb=chip(b).getBoundingClientRect();
+ var ax,ay,bx,by,c1x,c1y,c2x,c2y;
+ function x(v){return (v-br.left).toFixed(1)}function y(v){return (v-br.top).toFixed(1)}
+ if(a==='effort'){var ro=document.getElementById('orch').getBoundingClientRect();bx=rb.left+rb.width*0.5;by=rb.top;ax=bx;ay=ro.bottom;
+  if(rb.top-ro.bottom>70){bx=rb.left;by=rb.top+rb.height/2;ax=rb.left-11;return 'M'+x(ax)+' '+y(ay)+' L'+x(ax)+' '+y(by-10)+' Q'+x(ax)+' '+y(by)+' '+x(bx)+' '+y(by)}
+  return 'M'+x(ax)+' '+y(ay)+' L'+x(bx)+' '+y(by)}
+ var sameRow=Math.abs((ra.top+ra.height/2)-(rb.top+rb.height/2))<10;
+ var gap=Math.max(rb.left-ra.right,ra.left-rb.right);
+ var overlapX=!(rb.left>=ra.right-4)&&!(rb.right<=ra.left+4);
+ if(sameRow&&gap>60){ax=ra.left+ra.width/2;ay=ra.top;bx=rb.left+rb.width/2;by=rb.top;var lift=Math.min(34,14+gap/40);return 'M'+x(ax)+' '+y(ay)+' C'+x(ax)+' '+y(ay-lift)+' '+x(bx)+' '+y(by-lift)+' '+x(bx)+' '+y(by)}
+ if(overlapX){var side=(rb.top>ra.top)?1:-1;ax=ra.left;ay=ra.top+ra.height/2;bx=rb.left;by=rb.top+rb.height/2;var out=14+Math.min(6,Math.abs(by-ay)/40);return 'M'+x(ax)+' '+y(ay)+' C'+x(ax-out)+' '+y(ay)+' '+x(bx-out)+' '+y(by)+' '+x(bx)+' '+y(by)}
+ var cyA=ra.top+ra.height/2,cyB=rb.top+rb.height/2;
+ if(!overlapX&&Math.abs(cyB-cyA)>120){var down=cyB>cyA;ax=ra.left+ra.width/2;ay=down?ra.bottom:ra.top;bx=rb.left+rb.width/2;by=down?rb.top:rb.bottom;var v=(by-ay)*0.5;return 'M'+x(ax)+' '+y(ay)+' C'+x(ax)+' '+y(ay+v)+' '+x(bx)+' '+y(by-v)+' '+x(bx)+' '+y(by)}
+ if(rb.left>=ra.right-4){ax=ra.right;ay=ra.top+ra.height/2;bx=rb.left;by=rb.top+rb.height/2;var dx=Math.max(30,(bx-ax)/2);c1x=ax+dx;c1y=ay;c2x=bx-dx;c2y=by}
+ else if(rb.right<=ra.left+4){ax=ra.left;ay=ra.top+ra.height/2;bx=rb.right;by=rb.top+rb.height/2;var dx2=Math.max(30,(ax-bx)/2);c1x=ax-dx2;c1y=ay;c2x=bx+dx2;c2y=by}
+ else if(rb.top>=ra.bottom){ax=ra.left+ra.width/2;ay=ra.bottom;bx=rb.left+rb.width/2;by=rb.top;var dy=Math.max(20,(by-ay)/2);c1x=ax;c1y=ay+dy;c2x=bx;c2y=by-dy}
+ else{ax=ra.left+ra.width/2;ay=ra.top;bx=rb.left+rb.width/2;by=rb.bottom;var dy2=Math.max(20,(ay-by)/2);c1x=ax;c1y=ay-dy2;c2x=bx;c2y=by+dy2}
+ return 'M'+x(ax)+' '+y(ay)+' C'+x(c1x)+' '+y(c1y)+' '+x(c2x)+' '+y(c2y)+' '+x(bx)+' '+y(by);
+}
+function marker(id,c){return '<marker id="'+id+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="'+c+'"/></marker>'}
+function draw(){
+ var list=[],faint=false;
+ if(sel){D.edges.forEach(function(e){if(e.a===sel||e.b===sel)list.push(e)})}
+ else if(mode==='all'){list=D.edges;faint=true}
+ else if(mode==='spine'){SPINE.forEach(function(p){D.edges.forEach(function(e){if(e.a===p[0]&&e.b===p[1])list.push(e)})})}
+ var h='<defs>'+marker('mc','#2456c9')+marker('ml','#7a4fc4')+marker('mh','#7a8594')+'</defs>';
+ list.forEach(function(e){var s=style(e.k);var incoming=sel&&e.b===sel;
+  h+='<path d="'+path(e.a,e.b)+'" fill="none" stroke="'+s.c+'" stroke-width="'+s.w+'" stroke-opacity="'+(faint?0.45:0.9)+'"'+(s.d?' stroke-dasharray="'+s.d+'"':(incoming?' stroke-dasharray="2 3"':''))+' marker-end="url(#'+s.m+')"/>'});
+ svg.innerHTML=h;
+ var chips=board.querySelectorAll('.chip');
+ for(var i=0;i<chips.length;i++){chips[i].classList.remove('on','sel')}
+ if(sel){board.classList.add('dim');chip(sel).classList.add('on','sel');list.forEach(function(e){chip(e.a).classList.add('on');chip(e.b).classList.add('on')})}
+ else board.classList.remove('dim');
+}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function show(){
+ if(!sel){panel.innerHTML='<h2>How to read this</h2><p>Each box is one skill. Its left edge shows how much work the port to kstack is. Its fill shows who can start it.</p><p><b>The spine</b> is the path every Effort takes: scope, to-spec, to-tickets, then implement once per ticket, then ship.</p><p>implement runs a whole Checkpoint: it builds with tdd, calls code-review, then calls verify for the ticket\'s one Verify line.</p><p>ship runs the tail: verify on the whole spec, pr for the final body, then the merge and the deploy watch.</p><h3>Try</h3><ul><li>Click <b>implement</b> to see the 13 skills it reaches.</li><li>Click <b>technical-writing</b> to see the 9 skills that load it.</li><li>Click <b>effort</b> to see what the orchestrator starts.</li></ul><h3>Not drawn</h3><p>verify drives the project\'s own verify skill, which lives in the project and not in this plugin. effort loads Orca\'s orchestration skill when Orca is the Runner.</p>';return}
+ var s=byName[sel],out=[],inn=[];
+ D.edges.forEach(function(e){if(e.a===sel)out.push(e);if(e.b===sel)inn.push(e)});
+ var h='<h2>'+esc(s.n)+'</h2><p>'+esc(s.r)+'.</p><p>'+START[s.s]+'. Verdict in the Skill Ledger: '+s.v+'.</p>';
+ h+='<h3>Port to kstack</h3><p><span class="pill '+s.e+'">'+EFF[s.e]+'</span></p><p>'+esc(s.w).replace(/`([^`]+)`/g,'<code>$1</code>')+'</p>';
+ h+='<h3>It reaches ('+out.length+')</h3>'+(out.length?'<ul>'+out.map(function(e){return '<li>'+KIND[e.k]+' <b>'+e.b+'</b><br><code>'+e.c+'</code></li>'}).join('')+'</ul>':'<p>Nothing.</p>');
+ h+='<h3>Reached by ('+inn.length+')</h3>'+(inn.length?'<ul>'+inn.map(function(e){return '<li><b>'+e.a+'</b> '+KIND_IN[e.k]+'<br><code>'+e.c+'</code></li>'}).join('')+'</ul>':'<p>No skill. '+(s.s==='H'?'The dev starts it.':'Its description loads it, or the dev starts it.')+'</p>');
+ h+='<p><button type="button" class="mode" id="clear">Clear selection</button></p>';
+ panel.innerHTML=h;document.getElementById('clear').onclick=function(){sel=null;draw();show()};
+}
+board.addEventListener('click',function(ev){var c=ev.target.closest('.chip');if(!c)return;sel=(sel===c.dataset.n)?null:c.dataset.n;draw();show()});
+var modes=document.querySelectorAll('.bar .mode');
+for(var i=0;i<modes.length;i++){modes[i].onclick=function(){mode=this.dataset.mode;sel=null;for(var j=0;j<modes.length;j++)modes[j].setAttribute('aria-pressed',modes[j]===this?'true':'false');draw();show()}}
+window.addEventListener('resize',draw);
+draw();show();
+})();
+</script>
+</body>
+</html>
