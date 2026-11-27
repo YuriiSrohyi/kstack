@@ -16,6 +16,7 @@ The terms kstack's skills, issues and docs use. The skill-ledger and Flow terms 
   - `adapt`: apply with our changes. On an adopted skill this makes it a fork.
   - `skip`: leave it out. A standing skip goes into the entry's Not taken; a one-off skip goes nowhere.
   - `re-verdict`: the change is big enough to reopen the skill's Verdict.
+- **v1**: kstack's first release: bq's 40 skills made project-agnostic, plus `kstack:setup`, built under [Build kstack v1](https://github.com/YuriiSrohyi/kstack/issues/17). A change after v1 is proven as the ledger's Building a skill says.
 - **Installed copy**: the kstack that a machine got at its last update.
 - **Working copy**: the kstack files in the branch that a session is editing.
 
