@@ -46,6 +46,7 @@ How to read a row:
 | `agent-ready` | Tracker doc | Read, Children, Blocking, Triage labels, Claim | always | the issue's parent, siblings, edges, label and claim |
 | `agent-ready` | Tracker doc | Edit | the writer closes a gap | editing the issue before the check runs again |
 | `agent-ready` | Local notes | the whole doc | always | the finer collision points the code rules name |
+| `agent-ready` | Coding standards | the whole doc | always | the finer collision points the project's docs name |
 | `triage` | Tracker doc | Read, Create, Comment, Children, Claim, Triage labels, Category label, Close, Blocking, List and search, PRs as a request surface, Shareable link | always | finding, reading, labelling, commenting on and closing issues, filing a thread's own issue, leaving a ready issue unassigned, and links the reporter can open |
 | `triage` | Product doc | the whole doc | always | the actors and what the product promises |
 | `triage` | Glossary | the whole doc | always | the brief's terms |
@@ -56,6 +57,7 @@ How to read a row:
 | `triage` | Review-and-land doc | PR, Merge | a rejected enhancement | opening the PR that records it as out of scope |
 | `wayfinder` | Tracker doc | Wayfinding operations, Create, Read, Edit, Children, Blocking, List and search | always | the map, its child tickets and the frontier |
 | `wayfinder` | Tracker doc | Claim, Comment, Close | working through the map | claiming and resolving a ticket |
+| `wayfinder` | Review-and-land doc | PR | a research ticket | its `research/<name>` branch |
 | `implement` | Local notes | the whole doc | always | the code rules |
 | `implement` | Testing doc | Layers, Checks, Local stack | always | the loop's commands, the full check, and starting the stack |
 | `implement` | Tracker doc | Read, Claim, Comment, Attachments, Close, Triage labels, Blocking, PR link | always | claiming the ticket, parking it, the closing comment with its Evidence, and closing it |
@@ -78,7 +80,7 @@ How to read a row:
 | `code-review` | Dependencies doc | Pins, Guard, Fix forward | the diff changes a lockfile or a pin | the dependency branch of the Standards axis |
 | `code-review` | Glossary | the whole doc | always | finding a doc the diff made wrong |
 | `code-review` | Review-and-land doc | Merge | no fixed point given | the base branch it reviews since |
-| `verify` | Verify doc | Verify skill, Driving the app, Viewports, Evidence | always | the verify skill's path, the drivers, the viewports, and what to capture |
+| `verify` | Verify doc | Verify skill, Driving the app, Viewports, Evidence, Keeping it current | always | the verify skill's path, the drivers, the viewports, what to capture, and who updates a feature file |
 | `verify` | Tracker doc | Read | a light or full run | the ticket's Verify: line, or the spec's How we'll verify |
 | `verify` | Tracker doc | PR link | a full run | the Effort issue and its PR |
 | `verify` | Tracker doc | Comment, Attachments, Close | a light `PASS`, without hand-back | the closing comment with its Evidence, and closing the ticket |
@@ -88,6 +90,7 @@ How to read a row:
 | `create-verification-skill` | Product doc | the whole doc | always | the users, their screens and the seeded accounts |
 | `create-verification-skill` | Glossary | the whole doc | always | the feature files' names |
 | `create-verification-skill` | Review-and-land doc | Production smoke | the verify doc gives the skill a production smoke | the smoke's lines |
+| `create-verification-skill` | Review-and-land doc | PR | always | the branch it commits the skill on |
 | `maintain-verification-skill` | Verify doc | Verify skill, Driving the app, Viewports, Evidence, Keeping it current | always | the skill to maintain, its drivers, its viewports and its Evidence |
 | `maintain-verification-skill` | Testing doc | Local stack | always | when the stack starts and is torn down |
 | `maintain-verification-skill` | Product doc | the whole doc | always | what a feature promises, to tell drift from a product bug |
@@ -96,7 +99,6 @@ How to read a row:
 | `maintain-verification-skill` | Tracker doc | List and search, Comment, Create, Follow-ups, Triage labels, Attachments | a product bug | finding or filing the bug with its screenshot |
 | `pr` | Review-and-land doc | PR, Merge | always | the title, the body and the base branch |
 | `pr` | Review-and-land doc | Risk list, The important flag, Rollback | the final body | the important flag and who is asked to look, and the Rollback section |
-| `pr` | Dependencies doc | Fix forward | the final body of an upgrade | the Rollback section's fix-forward rule |
 | `pr` | Verify doc | Evidence | the final body | where full Verify's Evidence is |
 | `pr` | Glossary | the whole doc | always | the body's terms |
 | `pr` | Tracker doc | Read, Children, Close, PR link | always | the ticket list, each ticket's state, and the closing line |
@@ -120,17 +122,19 @@ How to read a row:
 | `diagnosing-bugs` | Tracker doc | Comment | a new seam | the dev's approval, as `tdd` asks for it |
 | `diagnosing-bugs` | Verify doc | Verify skill, Driving the app, Evidence | a bug in the running app | reproducing it, and where its Evidence goes |
 | `diagnosing-bugs` | Testing doc | Local stack | a bug in the running app | the worktree's own stack |
-| `diagnosing-bugs` | Testing doc | Layers | always | the layer and seam of the regression test |
 | `diagnosing-bugs` | Testing doc | Checks | called directly | the full check before it reports |
 | `why` | Tracker doc | Read, Children, List and search, Close, PR link, Source item | always | the issue tracker as a source, its parent and sibling tickets, a duplicate's original, the issues a PR closes, and which team tracker counts as the project's own |
 | `why` | ADRs | the whole doc | always | the recorded decisions as a source |
 | `handoff` | Tracker doc | Read, PR link | always | the current state of each issue, and the PR it belongs to |
-| `handoff` | Tracker doc | Comment, Shareable link | the reader is a colleague | posting the note on the issue, with links they can open |
+| `handoff` | Tracker doc | Comment, Shareable link, Claim | the reader is a colleague | posting the note on the issue, with links they can open, and how they take the issue |
 | `handoff` | Glossary | the whole doc | always | the note's terms |
 | `ketchup` | Tracker doc | Read | always | the current state of each issue |
 | `prototype` | Tracker doc | Comment | a prototype for an issue | the pointer to the prototype's branch |
 | `blast-radius` | Tracker doc | Read, PR link | always | the PR's ticket |
 | `blast-radius` | Dependencies doc | Pins | always | the pinned version of a library the change calls |
+| `blast-radius` | Review-and-land doc | Merge | always | the merge method, for whether a revert undoes the change |
+| `source-driven-development` | Dependencies doc | Pins | always | the exact version the lockfile pins |
+| `source-driven-development` | Review-and-land doc | Merge | always | the merge method, for what the merged history keeps |
 | `upstream` | Tracker doc | Create, Triage labels | always | filing `needs-triage` issues |
 | `upstream` | Review-and-land doc | PR, Merge | always | its branch, its PR's body, and the base branch |
 | `retro` | Coding standards | the whole doc | always | the guardrails, and where a judgement-call lesson goes |
@@ -138,6 +142,11 @@ How to read a row:
 | `retro` | Testing doc | Checks | always | the check command a lesson can add to |
 | `retro` | Tracker doc | Read, List and search, Follow-ups | always | the session's issues, and filing work too big for the session |
 | `retro` | Review-and-land doc | PR, Merge | always | its branch off the default branch, and its PR's body |
+| `retro` | Verify doc | Verify skill, Driving the app, Viewports, Evidence, Keeping it current | always | the guardrails it holds |
+| `retro` | Dependencies doc | Pins, Finding upgrades, Reach, Guard, Fix forward | always | the guardrails it holds |
+| `retro` | Product doc | the whole doc | always | the guardrails it holds |
+| `retro` | Glossary | the whole doc | always | the guardrails it holds |
+| `retro` | ADRs | the whole doc | always | the guardrails it holds |
 | `security-and-hardening` | Local notes | the whole doc | always | the tenancy rule and the code rules |
 | `security-and-hardening` | Review-and-land doc | Risk list | always | the project's risky areas |
 | `security-and-hardening` | Dependencies doc | Pins, Finding upgrades, Guard | always | the lockfile and package manager, the audit command, the install-script allowlist and the release-age guard |
@@ -148,6 +157,7 @@ How to read a row:
 | `typescript-best-practices` | Coding standards | the whole doc | always | the project's standards, before the skill's own |
 | `codebase-design` | Glossary | the whole doc | designing an interface twice | the domain's names in each design's brief |
 | `codebase-design` | Local notes | the whole doc | an API design | the project's contract rules |
+| `codebase-design` | Coding standards | the whole doc | an API design | the contract rules in the docs `CLAUDE.md` names |
 | `domain-modeling` | Glossary | the whole doc | always | challenging a term, and writing it down |
 | `domain-modeling` | ADRs | the whole doc | recording a decision | numbering the new ADR |
 | `bro` | Glossary | the whole doc | always | the restatement's terms |
@@ -166,3 +176,6 @@ What a skill reads today that no Project doc or heading holds. The issue that po
 - **`code-review` reads spec files** under `docs/`, `specs/` or `.scratch/` (`skills/code-review/SKILL.md:31`).
 - **`upstream` and `retro` read the Skill Ledger** (`skills/upstream/SKILL.md:8`, `skills/retro/SKILL.md:102`), which belongs to the stack, not a project.
 - **PR, CI and merge commands**: skills run `gh pr` and `gh run` themselves. The Tracker contract keeps code-host operations out of the tracker doc, and the review-and-land doc holds the rules, not the commands.
+- **`wayfinder` deletes tickets** (`skills/wayfinder/SKILL.md:126`). No tracker operation deletes an item, and the local tracker deletes nothing.
+- **The dev's own `~/.claude/CLAUDE.md`**, for the Runner and the visual tool (`skills/effort/runners.md:5`, `skills/verify/SKILL.md:120`, `skills/visuals/SKILL.md:13`, `skills/retro/SKILL.md:42`). It belongs to the dev, not the project.
+- **`retro` reads two things in the project's `CLAUDE.md`**: whether it says the plugin is a synced copy (`skills/retro/SKILL.md:102`), and how to make a worktree (`skills/retro/SKILL.md:90`).
