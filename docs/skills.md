@@ -602,7 +602,7 @@ One `### kstack:<name>` section per skill.
     7. **Tickets**.
   - **The first screen** (Important, Summary, the Evidence Results, Merge Danger, Rollback) lets a reader judge the PR in about a minute. Below it there is no length cap, and long lists go in `<details>`.
   - The title follows the project's review doc. Prose follows `technical-writing` and the glossary's terms.
-  - **Full refs**: another repo's issue or PR is written `owner/repo#N`. The body becomes the squash commit, and a quoted `Closes #65` from a fixture case closed Stage 1 (#65) when #106 merged.
+  - **Full refs**: another repo's issue or PR is written `owner/repo#N`. The body becomes the squash commit, and in bq a closing keyword quoted from a fixture case closed an unrelated issue in bq's own repo when the PR merged.
 - **For kstack** ([Port the tail skills](https://github.com/YuriiSrohyi/kstack/issues/28)):
   - **From the review-and-land doc**: the title format, the body and who is asked to look. Who is asked to look defaults to nobody. With a PR template, `pr` fills the template's sections and puts Merge Danger, Rollback, Evidence and the ticket list below it.
   - **The merge, not the squash**: it says "the merge" where it says "the squash commit", because the method is the project's.
