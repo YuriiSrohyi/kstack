@@ -1,0 +1,11 @@
+{
+  "name": "kstack",
+  "owner": { "name": "kstack" },
+  "plugins": [
+    {
+      "name": "kstack",
+      "source": "./",
+      "description": "Test fixture for the ticket \"Installed plugin in a real session\". Not the real kstack."
+    }
+  ]
+}

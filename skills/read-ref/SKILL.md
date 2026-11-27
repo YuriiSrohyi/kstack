@@ -1,0 +1,8 @@
+---
+name: read-ref
+description: Read a file from the plugin's own folder. Test fixture.
+---
+
+Read the file `${CLAUDE_PLUGIN_ROOT}/references/shared.md` with the Read tool. Use no other tool.
+
+Reply with the marker line the file holds. If the read is refused, reply with exactly: READ-REFUSED

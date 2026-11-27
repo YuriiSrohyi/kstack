@@ -1,0 +1,19 @@
+{
+  "description": "Test fixture hooks for the ticket \"Installed plugin in a real session\"",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/session-start.sh\"" }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/subagent-start.sh\"" }
+        ]
+      }
+    ]
+  }
+}
