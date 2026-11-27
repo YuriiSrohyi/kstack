@@ -31,7 +31,7 @@ An important PR gets the `important` label and a first line in its body: **Impor
 
 ## After merge
 
-None: the build runs on a frozen copy. Every session in this repo loads the installed copy, which doesn't update until [Catch-up with bq](https://github.com/YuriiSrohyi/kstack/issues/34), so a merge changes no running session. That issue writes the two After merge steps in.
+None, except Land's record: the build runs on a frozen copy. Every session in this repo loads the installed copy, which doesn't update until [Catch-up with bq](https://github.com/YuriiSrohyi/kstack/issues/34), so a merge deploys nothing and changes no running session. That issue writes the two After merge steps in, and Land's record stays.
 
 ### Healthy
 
