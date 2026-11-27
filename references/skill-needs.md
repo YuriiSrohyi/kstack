@@ -13,6 +13,7 @@ How to read a row:
 - **When** is "always", or the one branch of the skill that reads the doc. A run that never takes that branch doesn't need it.
 - **An own doc that doesn't exist** is skipped, as each skill's own text says, and `kstack:domain-modeling` creates the glossary and the ADRs when it has something to write.
 - **Local notes** stand in for the code rules of a repo whose `CLAUDE.md` has none, so a skill that reads the code rules reads Local notes too.
+- **A skill that loads or runs another skill** needs that skill's rows too, such as `scope` running the `agent-ready` check. A row lists only what the skill's own text reads.
 - **A PR that changes what a skill reads** updates the skill's rows here.
 
 | Skill | Doc | Headings | When | For |
@@ -36,7 +37,7 @@ How to read a row:
 | `to-tickets` | Glossary | the whole doc | always | the tickets' terms |
 | `to-tickets` | ADRs | the whole doc | always | the decisions in the area |
 | `to-tickets` | Local notes | the whole doc | always | the code rules that name the collision points |
-| `to-tickets` | Tracker doc | Read, Create, Children, Blocking, Triage labels | always | reading the spec, filing the tickets as its children with their edges and `ready-for-agent` |
+| `to-tickets` | Tracker doc | Read, Create, Edit, Children, Blocking, Triage labels | always | reading the spec, filing the tickets as its children with their edges and `ready-for-agent`, and editing a ticket with a gap |
 | `to-tickets` | Verify doc | Driving the app | always | the seed records each Verify: line names |
 | `agent-ready` | Verify doc | Verify skill, Driving the app | always | which skill proves a Verify: line, and where the seed lives |
 | `agent-ready` | Testing doc | Local stack | a count read from a freshly seeded stack | starting the stack |
@@ -49,12 +50,12 @@ How to read a row:
 | `triage` | Verify doc | Verify skill, Driving the app | a bug report, or a brief that names seed records | reproducing the bug on the worktree's own stack, and the seed lookup |
 | `triage` | Testing doc | Local stack | a bug report | starting the worktree's stack |
 | `triage` | Testing doc | Checks | a PR | running the relevant tests or commands |
-| `triage` | Review-and-land doc | PR, Merge | a rejected enhancement | opening the PR that records it as out of scope |
+| `triage` | Review-and-land doc | PR | a rejected enhancement | opening the PR that records it as out of scope |
 | `wayfinder` | Tracker doc | Wayfinding operations, Create, Read, Edit, Children, Blocking, List and search | always | the map, its child tickets and the frontier |
 | `wayfinder` | Tracker doc | Claim, Comment, Close | working through the map | claiming and resolving a ticket |
 | `implement` | Local notes | the whole doc | always | the code rules |
 | `implement` | Testing doc | Layers, Checks, Local stack | always | the loop's commands, the full check, and starting the stack |
-| `implement` | Tracker doc | Read, Claim, Comment, Attachments, Close, Triage labels, Blocking | always | claiming the ticket, parking it, the closing comment with its Evidence, and closing it |
+| `implement` | Tracker doc | Read, Claim, Comment, Attachments, Close, Triage labels, Blocking, PR link | always | claiming the ticket, parking it, the closing comment with its Evidence, and closing it |
 | `implement` | Tracker doc | Follow-ups | it notices work outside the ticket | filing it as `needs-triage` |
 | `implement` | Review-and-land doc | Risk list | always | the flags in the closing comment |
 | `implement` | Review-and-land doc | PR | always | the Effort branch's name |
@@ -102,21 +103,23 @@ How to read a row:
 | `effort` | Tracker doc | Edit | the dev corrects the issue at the go-ahead | editing the correction in |
 | `effort` | Tracker doc | List and search | an Effort with no children | the issues that say they are part of it |
 | `effort` | Testing doc | Checks, Local stack | always | the full check, starting and stopping stacks, and the parallel cap |
+| `effort` | Review-and-land doc | PR | always | the Effort branch's name, which it creates and finds by the id |
 | `effort` | Glossary | the whole doc | an idea that `scope` drafts entries for | checking the drafts are in the artifact |
 | `effort` | ADRs | the whole doc | an idea that `scope` drafts entries for | checking the drafts are in the artifact |
 | `diagnosing-bugs` | Glossary | the whole doc | always | the modules' names |
 | `diagnosing-bugs` | ADRs | the whole doc | always | the decisions in the area |
 | `diagnosing-bugs` | Tracker doc | Read | a ticket | the target and its `Seams:` line |
+| `diagnosing-bugs` | Tracker doc | Comment | a new seam | the dev's approval, as `tdd` asks for it |
 | `diagnosing-bugs` | Verify doc | Verify skill, Driving the app, Evidence | a bug in the running app | reproducing it, and where its Evidence goes |
 | `diagnosing-bugs` | Testing doc | Layers | always | the layer and seam of the regression test |
 | `diagnosing-bugs` | Testing doc | Checks | called directly | the full check before it reports |
-| `why` | Tracker doc | Read, List and search, Close | always | the issue tracker as a source, and a duplicate's original |
+| `why` | Tracker doc | Read, Children, List and search, Close | always | the issue tracker as a source, its parent and sibling tickets, and a duplicate's original |
 | `why` | ADRs | the whole doc | always | the recorded decisions as a source |
 | `handoff` | Tracker doc | Read | always | the current state of each issue |
 | `handoff` | Tracker doc | Comment, Shareable link | the reader is a colleague | posting the note on the issue, with links they can open |
 | `handoff` | Glossary | the whole doc | always | the note's terms |
 | `ketchup` | Tracker doc | Read | always | the current state of each issue |
-| `prototype` | Tracker doc | Read, Comment | a prototype for an issue | the pointer to the prototype's branch |
+| `prototype` | Tracker doc | Comment | a prototype for an issue | the pointer to the prototype's branch |
 | `blast-radius` | Tracker doc | Read | always | the PR's ticket |
 | `upstream` | Tracker doc | Create, Triage labels | always | filing `needs-triage` issues |
 | `retro` | Coding standards | the whole doc | always | the guardrails, and where a judgement-call lesson goes |
@@ -133,3 +136,11 @@ How to read a row:
 | `domain-modeling` | Glossary | the whole doc | always | challenging a term, and writing it down |
 | `domain-modeling` | ADRs | the whole doc | recording a decision | numbering the new ADR |
 | `bro` | Glossary | the whole doc | always | the restatement's terms |
+
+## Reads with no doc or heading
+
+Three things a skill reads today that no Project doc or heading holds. The issue that ports each skill settles it.
+
+- **`triage` edits its brief comment in place** (`skills/triage/SKILL.md:92` and `:129`). The tracker doc's Edit replaces an item's body, and Comment posts a comment; no operation edits a comment.
+- **`agent-ready`'s "project's rule for new seams"**, which a run with no dev to ask follows (`skills/agent-ready/SKILL.md:31`). No shaped doc has a heading for it.
+- **`effort` reads "the Flows doc"** (`skills/effort/SKILL.md:30`). It isn't a Project doc: the Flow docs are for people, and [Port kstack:effort](https://github.com/YuriiSrohyi/kstack/issues/29) drops the line.
