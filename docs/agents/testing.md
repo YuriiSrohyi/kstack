@@ -12,10 +12,15 @@ How a kstack change is checked before it merges. A skill's behaviour is proven b
 The full check, run from the repo root before Review and again before push:
 
 ```sh
-claude plugin validate . && for t in $(git ls-files '*.test.sh'); do sh "$t" || exit 1; done
+claude plugin validate . && git ls-files -z '*.test.sh' | xargs -0 -n 1 sh
 ```
 
-- `claude plugin validate .` passes with one warning today: no `version` in `plugin.json`. A new warning or an error fails the check.
+- `claude plugin validate .` exits 0 on a warning, so read its output. It prints four warnings today, and each is expected:
+  - no `version`, once for `marketplace.json` and once for `plugin.json`;
+  - `CLAUDE.md at the plugin root is not loaded as project context`. That file is for sessions in this repo, not for the plugin;
+  - `ICON_MISSING`, from the plugin directory checks.
+
+  Any other warning, or an error, fails the check.
 - The repo has no CI, so nothing runs this check for you.
 - In a TDD loop on a script, run that script's test alone.
 

@@ -19,7 +19,7 @@ None: kstack has no UI.
 
 ## Evidence
 
-- **Raw files**: `scripts/drive.sh` keeps each stage's transcript in `.git/fixture-drive/<worktree>/<stage>/` of the checkout it ran in, outside the working tree. `scripts/drive.sh log` gives each stage's session id.
+- **Raw files**: `scripts/drive.sh` keeps each stage's transcript in `fixture-drive/<worktree>/<stage>/` under the fixture clone's shared `.git` folder, the main checkout's, so it outlives the worktree. `scripts/drive.sh log` gives each stage's session id.
 - **The Result**: one comment per case on the build issue, with the case, the checks, each check's verdict, and the lines of Evidence the judge relied on.
 - Capture only the fixture's test data, never a secret.
 

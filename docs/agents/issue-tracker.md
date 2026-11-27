@@ -67,7 +67,7 @@ GitHub's native issue dependencies.
 
 ## Attachments
 
-`gh issue comment <n> --body-file <file> --attach <file>`, one `--attach` per file. A file is capped at 10 MB, and an upload can't be deleted.
+`gh issue comment <n> --body-file <file> --attach <file>`, one `--attach` per file. `--attach` takes only an image or a video, so a log or a transcript goes in the comment's text. A file is capped at 10 MB, and an upload can't be deleted.
 
 ## List and search
 
@@ -87,7 +87,7 @@ The PR body carries `Closes #<effort>`. The merge closes the Effort.
 
 ## Source item
 
-None: kstack's work starts in this tracker. There is no other team tracker.
+This tracker: kstack's work starts here. There is no other team tracker.
 
 ## Follow-ups
 

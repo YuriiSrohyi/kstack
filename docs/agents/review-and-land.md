@@ -6,8 +6,8 @@ How a kstack change is reviewed, described and merged. `kstack:code-review`, `ks
 
 A diff that does any of these runs Review's Risk axis and makes the PR important:
 
-- **Renames or removes a name.** After v1, names are only added: the ten Project doc names, the fixed headings, the 19 tracker operations, the `## kstack` section and the Local home's layout. A project's docs and a colleague's older copy still use the old name.
-- **Changes one of the eight fixed rules.** The PR's title then starts with "Fixed rule:".
+- **Renames or removes a name.** After v1, names are only added: the ten Project doc names and the fixed headings ([Project docs](https://github.com/YuriiSrohyi/kstack/issues/5#issuecomment-7195242221)), the 19 tracker operations ([Tracker contract](https://github.com/YuriiSrohyi/kstack/issues/6#issuecomment-7204832750)), the `## kstack` section and the Local home's layout. A project's docs and a colleague's older copy still use the old name.
+- **Changes one of the eight fixed rules**, listed in [Flows: fixed rules and project settings](https://github.com/YuriiSrohyi/kstack/issues/7#issuecomment-7205759953). The PR's title then starts with "Fixed rule:".
 - **Assumes that every dev has the previous version.** Nobody is forced to update, so a colleague can jump over several merges at once.
 
 ## The important flag
@@ -51,4 +51,4 @@ None: see After merge.
 
 ### Land's record
 
-None: see After merge.
+One comment on the merged PR: the squash SHA, and that no running session loads it until [Catch-up with bq](https://github.com/YuriiSrohyi/kstack/issues/34).
