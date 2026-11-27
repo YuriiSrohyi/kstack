@@ -6,9 +6,9 @@ disable-model-invocation: true
 
 # Ketchup
 
-Catch the dev up on what changed in this chat since the last message they wrote before `/bq:ketchup`, and help them understand each change, not only where it stands. Then lay out every call waiting on them so they can make it from your reply alone. Notifications, worker reports and subagent results are not their messages. Assume the dev remembers their last message and nothing after it.
+Catch the dev up on what changed in this chat since the last message they wrote before `/kstack:ketchup`, and help them understand each change, not only where it stands. Then lay out every call waiting on them so they can make it from your reply alone. Notifications, worker reports and subagent results are not their messages. Assume the dev remembers their last message and nothing after it.
 
-Write every line by `bq:technical-writing`: load it with the Skill tool. Say what changed for the user, not how you did it. Say "the tests pass", not "CI is green". Leave out hashes, file paths, commands, build numbers and test counts unless the dev needs one to act. Call each PR, branch, issue or agent by a name the dev would know, not by a label you invented. If a fact needs context to make sense, give the context or leave the fact out.
+Write every line by `kstack:technical-writing`: load it with the Skill tool. Say what changed for the user, not how you did it. Say "the tests pass", not "CI is green". Leave out hashes, file paths, commands, build numbers and test counts unless the dev needs one to act. Call each PR, branch, issue or agent by a name the dev would know, not by a label you invented. If a fact needs context to make sense, give the context or leave the fact out.
 
 ## Gather what changed
 
@@ -34,7 +34,7 @@ For a call between options, give every option the work weighed, each with what i
 
 ## Pictures
 
-Load `bq:visuals` with the Skill tool and follow it for where a picture renders and how to draw it. Here, draw:
+Load `kstack:visuals` with the Skill tool and follow it for where a picture renders and how to draw it. Here, draw:
 
 - how a change works, or how a design or system fits together;
 - a PR stack or dependency chain, with each one's state;

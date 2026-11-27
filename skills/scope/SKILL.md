@@ -11,7 +11,7 @@ Decide what to build, for whom and why, then route it to the artifact that carri
 ## Modes
 
 - **Hands-on**, the default: the dev is in the session. The dev answers the grill and says yes to the restate.
-- **Effort**: the argument starts with `--effort`, which is how `bq:effort` calls this skill. Its go-ahead comes later, on the spec or issue the route writes, so here you decide every call the evidence settles, ask only the calls nothing settles (which can be none), and show the restate without waiting. `bq:effort` runs one Effort, so a request with several capabilities carries the first through, and the restate lists the rest as later Efforts, each for its own `/bq:effort`.
+- **Effort**: the argument starts with `--effort`, which is how `kstack:effort` calls this skill. Its go-ahead comes later, on the spec or issue the route writes, so here you decide every call the evidence settles, ask only the calls nothing settles (which can be none), and show the restate without waiting. `kstack:effort` runs one Effort, so a request with several capabilities carries the first through, and the restate lists the rest as later Efforts, each for its own `/kstack:effort`.
 
 ## 1. Read
 
@@ -64,7 +64,7 @@ All six lines and the Route, every time; Out of scope is where silent disagreeme
 
 Each Effort takes one route:
 
-- **Foggy → a wayfinder map.** `wayfinder` is human-only, so hand it over: write the destination as you understand it and the open decisions you found, and tell the dev to run `/bq:wayfinder` with them. In Effort mode, report the same back to `bq:effort`, which stops there.
+- **Foggy → a wayfinder map.** `wayfinder` is human-only, so hand it over: write the destination as you understand it and the open decisions you found, and tell the dev to run `/kstack:wayfinder` with them. In Effort mode, report the same back to `kstack:effort`, which stops there.
 - **Small → one agent-ready issue.** Small means a single **slice**: `to-tickets` would make exactly one ticket of it, for one actor, that one fresh session builds, tests and verifies with no design decision left. Work that slices into several tickets, such as a schema change plus the screens of two actors, is a feature and takes the spec route, however quickly one session could type it. Write the issue to `agent-ready`'s template and shape, and file it with `ready-for-agent`, unassigned. Then run `agent-ready`'s check on the filed issue and edit it until every gap is closed. Spec is skipped, and that issue is the Effort.
 - **Clear → a spec.** Invoke `to-spec` in this session for that Effort's restate block, as `to-spec --effort` in Effort mode; this conversation is its input.
 

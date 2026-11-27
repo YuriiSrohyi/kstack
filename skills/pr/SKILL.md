@@ -58,7 +58,7 @@ The caller says which, as the first argument. Without one, a PR whose tickets ar
 
 ## Final body
 
-1. **Gather.** Read the Effort issue and its spec, `gh pr diff <pr>`, and `git log <base>..<effort-branch>`. Read each ticket's closing comments, the ones that start `## Checkpoint` (`gh issue view <ticket> --comments`): a ticket `bq:effort` sent back has one more for each round. A dropped ticket's comments count only when its commits are in that log and not reverted: then its line reads `- [ ] ~~#<ticket> <title>~~ (dropped, its work is in)`, and the Summary says so. Read them for:
+1. **Gather.** Read the Effort issue and its spec, `gh pr diff <pr>`, and `git log <base>..<effort-branch>`. Read each ticket's closing comments, the ones that start `## Checkpoint` (`gh issue view <ticket> --comments`): a ticket `kstack:effort` sent back has one more for each round. A dropped ticket's comments count only when its commits are in that log and not reverted: then its line reads `- [ ] ~~#<ticket> <title>~~ (dropped, its work is in)`, and the Summary says so. Read them for:
 
    - its commits and its Evidence;
    - the risk flags it raised;
@@ -140,7 +140,7 @@ The caller says which, as the first argument. Without one, a PR whose tickets ar
    - **Summary**: read [summary-views.md](summary-views.md), then pick from its menu.
    - **Evidence**: one line per How we'll verify line with its Result. Every screenshot and the recording go inside the `<details>`, embedded by upload URL. A video URL on its own line renders as a player.
    - **Merge Danger**: from step 2. A risk the hand-back confirmed gets a sentence.
-   - **Rollback**: usually "Revert the squash commit." With a migration, say what stays in the database after the revert and the forward fix for a bad migration. Name each pending contract step from step 1, such as "Contract: drop `events.old_title`", because `bq:ship` files an issue for each one after the deploy. Add the review doc's own rollback rules, such as "fix forward only" for a pg-boss upgrade.
+   - **Rollback**: usually "Revert the squash commit." With a migration, say what stays in the database after the revert and the forward fix for a bad migration. Name each pending contract step from step 1, such as "Contract: drop `events.old_title`", because `kstack:ship` files an issue for each one after the deploy. Add the review doc's own rollback rules, such as "fix forward only" for a pg-boss upgrade.
    - **Noted in review**: every Consider and Noted finding from the closing comments, by ticket. "None" when there are none. More than five go in a `<details>`.
    - **Tickets**: every ticket, ticked, but a dropped one, which keeps its dropped line. `Closes #<effort>` stays, so the merge closes the Effort.
 

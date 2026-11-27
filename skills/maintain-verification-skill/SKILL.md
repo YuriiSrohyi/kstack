@@ -1,14 +1,14 @@
 ---
 name: maintain-verification-skill
-description: Audit the project's verify-<app> skill against the running app, feature by feature, and ship at most one PR of proven corrections. Run on demand, when bq:verify reports a stale feature file or for an audit.
+description: Audit the project's verify-<app> skill against the running app, feature by feature, and ship at most one PR of proven corrections. Run on demand, when kstack:verify reports a stale feature file or for an audit.
 disable-model-invocation: true
 ---
 
 # Maintain the verification skill
 
-A Feature map goes stale as the app changes. Each ticket that changes a journey updates its own feature file; this pass is the safety net for the rest. It keeps the project's verify skill (`verify-<app>`, made by `/bq:create-verification-skill`) honest: every feature file read against the source, every feature driven live, and at most one PR of proven corrections. The unit of rigor is the feature, not the sentence: cover every feature file, without proving each bullet on its own.
+A Feature map goes stale as the app changes. Each ticket that changes a journey updates its own feature file; this pass is the safety net for the rest. It keeps the project's verify skill (`verify-<app>`, made by `/kstack:create-verification-skill`) honest: every feature file read against the source, every feature driven live, and at most one PR of proven corrections. The unit of rigor is the feature, not the sentence: cover every feature file, without proving each bullet on its own.
 
-`CLAUDE.md`'s Verify section names the project's **verify doc**, which names the verify skill, its drivers, its viewports and where Evidence goes. The **testing doc** it names says how the stack starts and when it's torn down. `bq:verify` holds the rules for what counts as proof: read its Results, Proof and Browser safety sections before the first drive.
+`CLAUDE.md`'s Verify section names the project's **verify doc**, which names the verify skill, its drivers, its viewports and where Evidence goes. The **testing doc** it names says how the stack starts and when it's torn down. `kstack:verify` holds the rules for what counts as proof: read its Results, Proof and Browser safety sections before the first drive.
 
 ## Outcome
 
@@ -34,7 +34,7 @@ When you can't tell drift from a bug, treat it as a bug: an issue costs the dev 
 
 ### 1. Find the target
 
-Read `CLAUDE.md`, the verify doc, and the skill the verify doc names: its `SKILL.md` and `features/README.md`. When the verify doc names no skill, take the one `.claude/skills/verify-*/` with a `features/` folder. With several, ask the dev which. With none, stop and point the dev at `/bq:create-verification-skill`.
+Read `CLAUDE.md`, the verify doc, and the skill the verify doc names: its `SKILL.md` and `features/README.md`. When the verify doc names no skill, take the one `.claude/skills/verify-*/` with a `features/` folder. With several, ask the dev which. With none, stop and point the dev at `/kstack:create-verification-skill`.
 
 Then pin what this pass verifies:
 
@@ -79,11 +79,11 @@ Hold three invariants the whole pass, whatever fails:
 
 1. **Doctor first.** Run Doctor before the first drive, on each fresh session when the launch model starts one per drive, and again after any failed drive. When Doctor can't see the failure, such as a wedged page on a healthy process, reset to a known state or relaunch rather than hope: run Cleanup and open a fresh browser, or launch again.
 2. **Evidence survives.** After every Cleanup, `ls` the Evidence folder to confirm the files are still there.
-3. **Nothing outlives its drive.** Run Cleanup after every drive, before the next one, as `bq:verify` does: it closes the drive's browser, so the next drive can open its own. After a failed drive, run it whether the session is stuck, exited or shared. On a shared instance, clean what the drive left behind and keep the instance. Reset the data when a drive wrote rows or moved the clock and the next feature needs the seed.
+3. **Nothing outlives its drive.** Run Cleanup after every drive, before the next one, as `kstack:verify` does: it closes the drive's browser, so the next drive can open its own. After a failed drive, run it whether the session is stuck, exited or shared. On a shared instance, clean what the drive left behind and keep the instance. Reset the data when a drive wrote rows or moved the clock and the next feature needs the seed.
 
 A Doctor that fails because the skill drifted is drift: fix it within Edit scope, restart only what the fix touched, and run Doctor once more. A second failure makes the outcome blocked.
 
-Each feature gets one Result, as `bq:verify` defines them:
+Each feature gets one Result, as `kstack:verify` defines them:
 
 - `PASS`: the feature works for the user. It may still have drift to fix.
 - `ISSUES`: a product bug, proven. Check it a second way before you call it, such as the row as well as the screen.

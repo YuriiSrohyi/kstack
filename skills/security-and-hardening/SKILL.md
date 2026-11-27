@@ -60,7 +60,7 @@ If you can't name the trust boundaries for a feature, you're not ready to secure
 
 ### Ask First (Flag for the PR)
 
-These need a human's look at the PR, not a stop mid-work. List each one under **Flag for the PR** in your report and in the ticket's closing comment, with what it changes, and carry on. Which actions stop for the dev is `bq:implement`'s list.
+These need a human's look at the PR, not a stop mid-work. List each one under **Flag for the PR** in your report and in the ticket's closing comment, with what it changes, and carry on. Which actions stop for the dev is `kstack:implement`'s list.
 
 - Adding new authentication flows or changing auth logic
 - Storing new categories of sensitive data (PII, payment info)

@@ -1,6 +1,6 @@
 ---
 name: how
-description: "Explains how code works: subsystem architecture, runtime flow, the mental model for working in it. Use for \"how does X work\", a walkthrough before changing code, and placement questions (\"where should this live\", \"which module owns this\", \"is this the right layer\"). For why the code is this way, use bq:why."
+description: "Explains how code works: subsystem architecture, runtime flow, the mental model for working in it. Use for \"how does X work\", a walkthrough before changing code, and placement questions (\"where should this live\", \"which module owns this\", \"is this the right layer\"). For why the code is this way, use kstack:why."
 ---
 
 # How
@@ -11,7 +11,7 @@ Explore the codebase to answer "how does X work?" questions. Produce architectur
 
 Every spawn is an `Agent` call with `subagent_type: general-purpose` and `model` left unset, so it runs on the session model. Start each prompt with "Read only: write, edit and commit nothing."
 
-**When you run as a subagent**, because a parent session or a skill such as `bq:teach` or `bq:implement` dispatched you, explore inline, since subagents can't start subagents, even when an `Agent` tool is in your tool list: do each spawn below yourself, one after another. Each explorer becomes a pass through its angle that leaves notes in the explorer prompt's output format, and the explainer becomes the pass that writes the explanation from those notes. That pass follows the explainer prompt in full, so it loads `bq:visuals` before it draws.
+**When you run as a subagent**, because a parent session or a skill such as `kstack:teach` or `kstack:implement` dispatched you, explore inline, since subagents can't start subagents, even when an `Agent` tool is in your tool list: do each spawn below yourself, one after another. Each explorer becomes a pass through its angle that leaves notes in the explorer prompt's output format, and the explainer becomes the pass that writes the explanation from those notes. That pass follows the explainer prompt in full, so it loads `kstack:visuals` before it draws.
 
 ## 1. Assess complexity
 
@@ -42,12 +42,12 @@ Present the explainer's output. Light edits for clarity or context from the conv
 
 The explainer writes each diagram as a Mermaid block. Where the explanation goes decides what happens to them:
 
-- **To the dev**: render each diagram where `bq:visuals` says a session visual goes, and keep the Mermaid source out of the reply.
+- **To the dev**: render each diagram where `kstack:visuals` says a session visual goes, and keep the Mermaid source out of the reply.
 - **To a caller**, when another skill or a parent session asked: return the Mermaid blocks as they are. The caller renders them.
 
 End with a **Not done** list: each step you skipped or did differently, with why, such as exploring inline inside a subagent. The simple path skipping steps 2 and 3 is the skill working, not a skip. Write "Not done: none" when nothing applies.
 
-**Done when**: the dev has the explanation with every diagram rendered, or the caller has it with its Mermaid blocks. Each diagram keeps `bq:visuals`' How to draw and Build it up rules.
+**Done when**: the dev has the explanation with every diagram rendered, or the caller has it with its Mermaid blocks. Each diagram keeps `kstack:visuals`' How to draw and Build it up rules.
 
 ## Output format
 

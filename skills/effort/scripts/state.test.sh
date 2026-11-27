@@ -22,7 +22,7 @@ tmp="$(cd "$tmp" && pwd -P)"
 mkdir "$tmp/plain"
 top="$(git rev-parse --show-toplevel)"
 
-start() { printf '**Checkpoint started** by `bq:effort` for #1.\n\n- Runner: %s\n- Session: `s`\n- Worktree: `%s`, on `%s`\n- To step in: x' "$1" "$2" "$3"; }
+start() { printf '**Checkpoint started** by `kstack:effort` for #1.\n\n- Runner: %s\n- Session: `s`\n- Worktree: `%s`, on `%s`\n- To step in: x' "$1" "$2" "$3"; }
 closing='## Checkpoint
 
 **Light Verify:** PASS'
@@ -50,7 +50,7 @@ else="$(start Orca "$tmp/plain" merged)"
 odd="$(start Orca "$tmp/child" 'waiting^{commit}')"
 same="$(start Orca "$top" 1-effort)"
 gone="$(start Orca "$tmp/none" never-pushed)"
-back='**Sent back** by `bq:effort`: conflict'
+back='**Sent back** by `kstack:effort`: conflict'
 park='**Parked: irreversible**'
 
 case_ frontier  OPEN ''     ''   0
@@ -140,14 +140,14 @@ jq -n --argjson t "$tickets" '{data: {viewer: {login: "me"}, repository: {issue:
   issueDependenciesSummary: {blockedBy: 0}, assignees: {nodes: []}, labels: {nodes: []},
   comments: {totalCount: 0, nodes: []}, closedByPullRequestsReferences: {nodes: [{state: "MERGED", mergedAt: "2026-01-01T00:00:00Z"}, {state: "CLOSED", mergedAt: null}]},
   subIssues: {totalCount: 0, nodes: $t}}}}}' > "$tmp/state.json"
-BQ_STATE_JSON="$tmp/state.json" sh "$here/state.sh" 1 1-effort > "$tmp/out"
+KSTACK_STATE_JSON="$tmp/state.json" sh "$here/state.sh" 1 1-effort > "$tmp/out"
 awk '/^#/ && $2 != "effort" { print $1, $2 }' "$tmp/out" > "$tmp/got"
 printf '%s' "$expected" > "$tmp/want"
 # A park starts the send backs over: cases with a send back, less the one that parked after it.
 [ "$(grep -c 'sent back [0-9]' "$tmp/out")" = 7 ]
 # With no Effort branch, or one that isn't pushed, git says nothing: no landed, no closed-early.
-BQ_STATE_JSON="$tmp/state.json" sh "$here/state.sh" 1 > "$tmp/bare"
-BQ_STATE_JSON="$tmp/state.json" sh "$here/state.sh" 1 nope | grep -v "isn't pushed" | diff "$tmp/bare" -
+KSTACK_STATE_JSON="$tmp/state.json" sh "$here/state.sh" 1 > "$tmp/bare"
+KSTACK_STATE_JSON="$tmp/state.json" sh "$here/state.sh" 1 nope | grep -v "isn't pushed" | diff "$tmp/bare" -
 if grep -E '^#[0-9]+ +(landed|closed-early|done)' "$tmp/bare"; then exit 1; fi
 diff "$tmp/want" "$tmp/got"
 
@@ -164,7 +164,7 @@ one() { # <expected state> <label> <comment>…
     closedByPullRequestsReferences: {nodes: [if $merged == "" then {state: "OPEN", mergedAt: null}
       else {state: "MERGED", mergedAt: $merged} end]}, subIssues: {totalCount: 0, nodes: []}}}}}' \
     --args -- "$@" > "$tmp/one.json"
-  got="$(BQ_STATE_JSON="$tmp/one.json" sh "$here/state.sh" 1 1-effort | awk '/^#/ { print $2 }')"
+  got="$(KSTACK_STATE_JSON="$tmp/one.json" sh "$here/state.sh" 1 1-effort | awk '/^#/ { print $2 }')"
   [ "$got" = "$want" ] || { echo "single issue: want $want, got $got" >&2; exit 1; }
   single=$((single + 1))
 }
@@ -205,7 +205,7 @@ jq -n --argjson t "$(printf '%s\n' "$(drop 2 "$landed" "$closing")" "$(drop 3 "$
   number: 1, title: "e", state: "CLOSED", stateReason: "NOT_PLANNED", issueDependenciesSummary: {blockedBy: 0},
   assignees: {nodes: []}, labels: {nodes: []}, comments: {totalCount: 0, nodes: []},
   closedByPullRequestsReferences: {nodes: []}, subIssues: {totalCount: 6, nodes: $t}}}}}' > "$tmp/drop.json"
-BQ_STATE_JSON="$tmp/drop.json" sh "$here/state.sh" 1 1-effort |
+KSTACK_STATE_JSON="$tmp/drop.json" sh "$here/state.sh" 1 1-effort |
   awk '/^#/ { n = $1; s = $2; print n, s } /its work is in/ { print n, "work" }' > "$tmp/drop"
 printf '#2 dropped\n#2 work\n#3 dropped\n#4 dropped\n#4 work\n#5 dropped\n#6 dropped\n#7 dropped\n#1 effort-dropped\n' | diff - "$tmp/drop"
 single=$((single + 7))

@@ -5,7 +5,7 @@ The Upgrades branch of [`scope`](SKILL.md). It has two triggers:
 - **Routine**: a dev asks to upgrade dependencies. The run covers every pin.
 - **Alert**: a security alert arrives. The run covers only the alerted dependency and the chain that brings it in.
 
-The request or the alert is the go-ahead, so the branch goes straight from reading to filed issues, and asks the dev only a call no evidence settles. The shared reference, read with `SKILL.md`, holds the rules; the steps below say how this branch applies them. In Effort mode, report the filed issues back to `bq:effort`: each is an Effort of its own.
+The request or the alert is the go-ahead, so the branch goes straight from reading to filed issues, and asks the dev only a call no evidence settles. The shared reference, read with `SKILL.md`, holds the rules; the steps below say how this branch applies them. In Effort mode, report the filed issues back to `kstack:effort`: each is an Effort of its own.
 
 ## 1. Read
 

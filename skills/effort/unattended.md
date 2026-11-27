@@ -15,7 +15,7 @@ This is a rule of the skill, with no permission behind it. A deny rule on the me
 
 ## Parking
 
-A park takes a ticket or the Effort off the run until the dev answers. A ticket's park is `bq:implement`'s Parking. An Effort's park, posted by an Effort session or the queue:
+A park takes a ticket or the Effort off the run until the dev answers. A ticket's park is `kstack:implement`'s Parking. An Effort's park, posted by an Effort session or the queue:
 
 1. `gh issue edit <effort> --add-label parked` (`gh label create parked` if the repo has none), and remove its assignees.
 2. One comment, written to a file and posted with `gh issue comment <effort> --body-file <file>`:
@@ -30,7 +30,7 @@ A park takes a ticket or the Effort off the run until the dev answers. A ticket'
    1. <option> ← the run would take this one
    2. <option>
 
-   Resume: `/bq:effort #<effort>`
+   Resume: `/kstack:effort #<effort>`
    ```
 
 3. A push notification: "Parked #<n>: <the gate in a few words>". Send one for each park, a child's included, and nothing waits on it.
@@ -48,7 +48,7 @@ A park takes a ticket or the Effort off the run until the dev answers. A ticket'
 2. **The queue.** Take only the items in the prompt, in their order; never look on the tracker for more. Route each with `SKILL.md`'s Route table, on the signals its rows name: text or an issue reference, sub-issues, a How we'll verify section, the `ready-for-agent` label, a bug report's shape.
 
    - a spec, a spec with tickets, or one issue: **queued**;
-   - an idea, or any other issue: **refused**, because Scope needs the dev. Its line in the report: "Needs Scope with the dev: `/bq:effort <it>`".
+   - an idea, or any other issue: **refused**, because Scope needs the dev. Its line in the report: "Needs Scope with the dev: `/kstack:effort <it>`".
 
    Whether a labelled issue is really agent-ready is its Checkpoint's call, which parks it with the gaps: queue it on the label.
 
@@ -93,15 +93,15 @@ A park takes a ticket or the Effort off the run until the dev answers. A ticket'
    4. **Start its Effort session** in this worktree, as runners.md starts a child in the Effort worktree, with the task title `Effort #<effort> <title>` under Orca. Its prompt:
 
       ```
-      /bq:effort #<effort> --unattended
+      /kstack:effort #<effort> --unattended
 
-      Effort session of an unattended run, started by bq:effort's queue. Runner: <Orca | claude -p>. Run this one Effort; the queue starts the next.
+      Effort session of an unattended run, started by kstack:effort's queue. Runner: <Orca | claude -p>. Run this one Effort; the queue starts the next.
       ```
 
       Then end your turn. The Runner wakes you when it ends.
    5. **A question from it**, under Orca: answer through the Runner, "Unattended: nobody answers. Park the Effort, as unattended.md's Parking says."
    6. **When it ends**, judge from the tracker, never from its last message alone:
-      - **Ready**: the Effort's PR is ready (`gh pr view <pr> --json isDraft`) and the Effort has no `parked` label. Take what `bq:ship` held for the dev from the session's last message.
+      - **Ready**: the Effort's PR is ready (`gh pr view <pr> --json isDraft`) and the Effort has no `parked` label. Take what `kstack:ship` held for the dev from the session's last message.
       - **Parked**: the Effort or any of its open tickets has the `parked` label. Note each one's latest **Parked** comment.
       - **Dropped**: `state.sh <effort>` prints every ticket `dropped`, as `SKILL.md`'s row 9 ends it. Note it with its draft PR's link, if there is one.
       - **A usage limit**: the session, or a child of it, stopped on one, as its log, stop reason or report says. The run ends: go to step 6.
@@ -111,11 +111,11 @@ A park takes a ticket or the Effort off the run until the dev answers. A ticket'
 
 6. **Report.** Stop this worktree's stack with the testing doc's command, since no Land runs to stop it. Then the report, in the chat:
 
-   - **Ready** first: each Effort with its PR, the head CI is green on, full Verify's Results, and what `bq:ship` held for the dev. Next step: `/bq:effort #<effort>`, attended, which goes on to the merge question.
+   - **Ready** first: each Effort with its PR, the head CI is green on, full Verify's Results, and what `kstack:ship` held for the dev. Next step: `/kstack:effort #<effort>`, attended, which goes on to the merge question.
    - **Parked**: for each park, the Effort or ticket, its gate, the question and the comment's link, with the link of each `**Supersedes:` comment after it.
    - **Dropped**: each Effort with its draft PR's link, if there is one. Closing it is the dev's call.
    - **Refused**: each item with its line from step 2.
-   - **Not started**: the Efforts a usage limit or a dirty tree left, each with its `/bq:effort --unattended #<effort>` line.
+   - **Not started**: the Efforts a usage limit or a dirty tree left, each with its `/kstack:effort --unattended #<effort>` line.
    - **Not done**: every step skipped or done differently, with why, or "none".
 
    Then one push notification: "Unattended run done: <n> ready, <n> parked, <n> dropped", followed by the first thing to act on.
@@ -134,14 +134,14 @@ In an Effort session, every place in `SKILL.md` that asks or stops for the dev c
 | 3. Resume: a child's unanswered question | Put to the dev | Park the ticket with that question. |
 | 3. Resume: the Effort parked, with no answer on it or its tickets | | Report it as parked and end. |
 | 4. Tickets: `to-tickets` asks | The dev answers | Park the Effort with its question. |
-| 5. The child's prompt | | Add the line `Unattended (bq:effort --unattended): nobody answers, so no gate waits.` `bq:implement` then parks, or decides and logs a new seam. |
-| 5. A child asks anyway | The dev answers | Answer through the Runner: "Unattended: nobody answers. Park it, as bq:implement's Parking says." |
+| 5. The child's prompt | | Add the line `Unattended (kstack:effort --unattended): nobody answers, so no gate waits.` `kstack:implement` then parks, or decides and logs a new seam. |
+| 5. A child asks anyway | The dev answers | Answer through the Runner: "Unattended: nobody answers. Park it, as kstack:implement's Parking says." |
 | 5. A gate of the run's own: `closed-early`, a merge back's check that couldn't run, an action that left its ticket in the same state, a `dropped` ticket's work in the Effort branch | Put to the dev | Park the Effort, and the run stops, with rows 4 and 6 out too. |
 | 5. A parked child | Report it | Also send its push notification. |
 | 5. A child stopped on a usage limit | Retried once | Neither retried nor parked: the run stops with no park, and the report says a usage limit, so the queue reads one. |
-| 5. A child ends twice with no result | Stops the run | Park the ticket as "BLOCKED: two Checkpoint sessions ended with no result", and carry on. First move its work off the Effort branch, as `bq:implement`'s Parking would: in a child worktree, push its sub-branch; in the Effort worktree, push the commits past `@{u}` as `parked/<ticket>` and `git reset --hard @{u}`. Files it left uncommitted in the Effort worktree park the Effort instead, listing them. |
+| 5. A child ends twice with no result | Stops the run | Park the ticket as "BLOCKED: two Checkpoint sessions ended with no result", and carry on. First move its work off the Effort branch, as `kstack:implement`'s Parking would: in a child worktree, push its sub-branch; in the Effort worktree, push the commits past `@{u}` as `parked/<ticket>` and `git reset --hard @{u}`. Files it left uncommitted in the Effort worktree park the Effort instead, listing them. |
 | 5. Row 10 | Stop the run with the parks | An Effort that's already parked, such as a single issue, just ends. One closed under the run: park it as at Baseline, naming its open tickets. Otherwise park the Effort as "tickets parked", listing each parked ticket and its link. Options: answer each parked ticket, or close them and ship the rest. |
-| 6. The tail | `bq:ship #<effort>` | `bq:ship #<effort> --unattended`. It marks the PR ready only with every full-Verify Result `PASS` and CI green, and never asks the merge question. A stop it reports with its gate, Evidence, question and options: park the Effort with them. |
+| 6. The tail | `kstack:ship #<effort>` | `kstack:ship #<effort> --unattended`. It marks the PR ready only with every full-Verify Result `PASS` and CI green, and never asks the merge question. A stop it reports with its gate, Evidence, question and options: park the Effort with them. |
 | A push notification | When the run waits on the dev | At each park. The queue sends one more at the end. |
 
 An Effort session's report is `SKILL.md`'s, with each park in place of each gate's answer. Under Orca, end with your `worker_done`.

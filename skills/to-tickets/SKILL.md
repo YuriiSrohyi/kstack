@@ -7,7 +7,7 @@ argument-hint: "[--effort] [#spec | spec path]"
 Break a spec into **tickets**: tracer-bullet vertical slices, each one agent-ready and each declaring the tickets that **block** it. A ticket's blockers are its edges, and there are two kinds:
 
 - A **need** edge: the ticket builds on the other ticket's code.
-- A **collision** edge: both tickets write the same **collision point**, so they can't run at the same time, even when neither needs the other's code. `bq:effort` runs every unblocked ticket of a Wave in parallel, each on its own sub-branch, and trusts the graph you write: a missing collision edge is two tickets merging into one conflict.
+- A **collision** edge: both tickets write the same **collision point**, so they can't run at the same time, even when neither needs the other's code. `kstack:effort` runs every unblocked ticket of a Wave in parallel, each on its own sub-branch, and trusts the graph you write: a missing collision edge is two tickets merging into one conflict.
 
 A collision point is a **generated file** (a migration journal, a schema snapshot) or a **public interface** (an API contract, a module's exported surface). Shared mutable state serializes. A ticket writes a public interface when it adds, changes or removes anything on it, a new procedure or a new export included, so two tickets that each add their own procedure to one contract collide. Each API contract and each module's exported surface is one collision point, unless the project's docs name a finer one. A file two tickets edit by hand, such as a page component, is no collision point: git merges it.
 
@@ -16,7 +16,7 @@ The project's docs, which `CLAUDE.md` names, hold its specifics: the issue-track
 ## Modes
 
 - **Hands-on**, the default: the dev is in the session and approves the breakdown at step 4.
-- **Effort**: the argument starts with `--effort`, which is how `bq:effort` calls this skill. The go-ahead was given on the spec, so show the breakdown and publish it without waiting.
+- **Effort**: the argument starts with `--effort`, which is how `kstack:effort` calls this skill. The go-ahead was given on the spec, so show the breakdown and publish it without waiting.
 
 ## 1. Read
 
@@ -68,13 +68,13 @@ Show the breakdown as a numbered list in dependency order, blockers first. For e
 - **Delivers**: the end-to-end behaviour it makes work.
 - **Seams** and **Verify**: in one line each.
 
-Then the **first frontier**: the slices with no blockers, which `bq:effort`'s first Wave runs together.
+Then the **first frontier**: the slices with no blockers, which `kstack:effort`'s first Wave runs together.
 
 A slice's seams come from the spec's test seams, which are pre-agreed, or are seams the codebase already tests through. Any other seam is new.
 
 **Hands-on**: ask whether the granularity is right, whether each edge truly gates its ticket, which slices to merge or split, and put each new seam to the dev. Fold the answers in and show the whole breakdown again, until the dev approves it.
 
-**Effort**: show it and go on. A new seam goes on the ticket as `<seam> (new, approval at Implement): catches …; misses …`, and `bq:implement` asks for it at its gate.
+**Effort**: show it and go on. A new seam goes on the ticket as `<seam> (new, approval at Implement): catches …; misses …`, and `kstack:implement` asks for it at its gate.
 
 **Done when** the breakdown is in the chat with its first frontier, and in Hands-on mode the dev's approval follows it.
 

@@ -49,9 +49,9 @@ The caller names the run as the first argument:
 
 With no argument, a ticket with a Verify: line gets light, and a spec issue or a PR gets full. Smoke runs only when it's named. A ticket with nothing user-facing says `Verify: none: <why>`. It has no line to prove: report it as skipped, with that reason, and post nothing.
 
-**The base** is the commit before the change. A light note lists the commits since it, and visual parity shoots its baseline there. The caller passes it: `bq:implement` passes the last Checkpoint. With none passed, the base is `git merge-base main HEAD`, with the default branch for `main`. That is also full Verify's base.
+**The base** is the commit before the change. A light note lists the commits since it, and visual parity shoots its baseline there. The caller passes it: `kstack:implement` passes the last Checkpoint. With none passed, the base is `git merge-base main HEAD`, with the default branch for `main`. That is also full Verify's base.
 
-**hand-back**: a caller that writes the comment itself, such as `bq:implement`'s closing comment, passes `hand-back`. Step 5 then posts nothing, and the report names the files to attach. Smoke always hands back.
+**hand-back**: a caller that writes the comment itself, such as `kstack:implement`'s closing comment, passes `hand-back`. Step 5 then posts nothing, and the report names the files to attach. Smoke always hands back.
 
 ## Steps
 
@@ -104,7 +104,7 @@ With no argument, a ticket with a Verify: line gets light, and a spec issue or a
 
    - **Light, `PASS`**: post the comment that closes the ticket: `gh issue comment <ticket> --body-file <note> --attach <file>`, with one `--attach` per key screenshot. The note gives the line and its Result, the commits proven (`git log --oneline <base>..HEAD`), the Evidence folder, and any suggestion from step 3. Close the ticket with `gh issue close <ticket>` once HEAD is on the remote (`git rev-parse @{u}` matches HEAD). Before the push, the report says to close it after the push.
    - **Light, `ISSUES` or `BLOCKED`**: post nothing. The session fixes the defects and runs light Verify again, or stops for the dev.
-   - **Full**: post one Evidence comment on the Effort's PR, whatever the Results: `gh pr comment <pr> --body-file <note> --attach <file>`. Attach the key screenshots and one short recording, or its contact sheet. The note lists every line with its Result and its defects. Each full run posts its own comment, and `bq:pr` reads the latest. With no PR, post nothing and say so in the report.
+   - **Full**: post one Evidence comment on the Effort's PR, whatever the Results: `gh pr comment <pr> --body-file <note> --attach <file>`. Attach the key screenshots and one short recording, or its contact sheet. The note lists every line with its Result and its defects. Each full run posts its own comment, and `kstack:pr` reads the latest. With no PR, post nothing and say so in the report.
    - **hand-back, or smoke**: post nothing.
 
    **Done when** `gh issue view <ticket> --comments` or `gh pr view <pr> --comments` shows the comment with its uploads, or the report says why nothing was posted.

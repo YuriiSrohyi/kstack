@@ -35,7 +35,7 @@ fields='number title state stateReason
 query="query(\$owner: String!, \$repo: String!, \$n: Int!) { viewer { login } repository(owner: \$owner, name: \$repo) {
   issue(number: \$n) { $fields closedByPullRequestsReferences(first: 50, includeClosedPrs: true) { nodes { state mergedAt } } subIssues(first: 100) { totalCount nodes { $fields } } } } }"
 
-rows="$(if [ -n "${BQ_STATE_JSON:-}" ]; then jq -r -f "$here/state.jq" "$BQ_STATE_JSON"
+rows="$(if [ -n "${KSTACK_STATE_JSON:-}" ]; then jq -r -f "$here/state.jq" "$KSTACK_STATE_JSON"
   else gh api graphql -F owner='{owner}' -F repo='{repo}' -F n="$effort" -f query="$query" --jq "$(cat "$here/state.jq")"; fi)"
 
 printf '%s\n' "$rows" | while IFS="$tab" read -r n state title sub tree runner session backs detail; do

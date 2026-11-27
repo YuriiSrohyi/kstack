@@ -21,11 +21,11 @@ When the dev passed what the next session will do, shape the note around that.
    - what's in progress, where it stopped, and the next concrete action;
    - the decisions made and why, where no artifact records them;
    - every item waiting on the reader, with its link, what it changes for users, the evidence, the risk and your pick;
-   - the command that resumes the work, such as `/bq:implement #<n>`, and the skills the next session needs.
+   - the command that resumes the work, such as `/kstack:implement #<n>`, and the skills the next session needs.
 
    Check the current state of each PR, CI run and issue rather than trusting what you remember. For a colleague, keep to artifacts they can open: a pushed commit, a PR or an issue comment, never a local path. List under "Only on this machine" every artifact the remote lacks, such as ignored files like Evidence, or a stash, with the one fact the reader needs from it. Mid-Checkpoint, name the commit the ticket's work starts after, so the reader reviews the whole ticket.
    **Done when** you re-read each PR, CI run and issue just now, each bullet is gathered or marked "unknown", the resume command is named, and every done item has an artifact or is marked "only in this note".
-4. **Write the note** to the template below, in the glossary's terms, with prose by `bq:technical-writing`. Each waiting item is decidable from the note alone. Then redact: replace every API key, token, password, connection string, `.env` value and piece of personal data with `[redacted]`.
+4. **Write the note** to the template below, in the glossary's terms, with prose by `kstack:technical-writing`. Each waiting item is decidable from the note alone. Then redact: replace every API key, token, password, connection string, `.env` value and piece of personal data with `[redacted]`.
    **Done when** each section the note keeps is filled or says "none", and a reread finds no secret.
 5. **Deliver it.**
    - **Your next session**: write it to `${TMPDIR:-/tmp}/handoff-<issue number, or the branch with / as ->-<YYYYMMDD-HHMM>.md` (`%TEMP%` on Windows), outside the workspace.

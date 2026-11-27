@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Create a verification skill
 
-Generate the project's `verify-<app>` skill: the scripted way an agent drives the running app the way a user does and captures the proof. `bq:verify` and every later Verify run through it. Write it for the next agent, not for a human: it will be read cold, mid-task, by an agent that has never seen the app.
+Generate the project's `verify-<app>` skill: the scripted way an agent drives the running app the way a user does and captures the proof. `kstack:verify` and every later Verify run through it. Write it for the next agent, not for a human: it will be read cold, mid-task, by an agent that has never seen the app.
 
 The project's docs are the spec for what you write. `CLAUDE.md` names them:
 
@@ -17,7 +17,7 @@ The project's docs are the spec for what you write. `CLAUDE.md` names them:
 
 ## 1. Interview the repo, not the user
 
-Read the verify doc first. If the skill it names already exists, or any `.claude/skills/verify-*/` does, stop and point the dev at `/bq:maintain-verification-skill`.
+Read the verify doc first. If the skill it names already exists, or any `.claude/skills/verify-*/` does, stop and point the dev at `/kstack:maintain-verification-skill`.
 
 Then read the other three docs in full, and the code where they're silent. Answer each question from them, and ask the dev only what you can't observe:
 
@@ -35,12 +35,12 @@ If the checkout doesn't start as-is, fix that first, or report precisely what fa
 
 Write it where the verify doc says, or at `.claude/skills/verify-<app>/`. It sits beside the `bq` plugin, never inside it: it holds project specifics, and bq is shared across projects, synced from BoltQuote, so a sync replaces it.
 
-`SKILL.md` has YAML frontmatter, `name: verify-<app>` and a `description` that names the app, the surface and when to reach for it. Without frontmatter the skill never registers. It's model-invoked, since `bq:verify` loads it. Then these sections, each grounded in what step 1 found, with no placeholders left:
+`SKILL.md` has YAML frontmatter, `name: verify-<app>` and a `description` that names the app, the surface and when to reach for it. Without frontmatter the skill never registers. It's model-invoked, since `kstack:verify` loads it. Then these sections, each grounded in what step 1 found, with no placeholders left:
 
 - **Launch:** the stack command the testing doc names, and how to tell it's ready. Call it; leave the stack's own steps (migrations, seed, ports) to it rather than spelling them out again. Launch reaches a usable state from an empty data dir, as in a fresh worktree. Ready means usable, not just that a process answers: a database health check can pass while its init scripts still run. Name the teardown command and when the testing doc runs it.
 - **Doctor:** one read-only check that answers "is this instance worth driving?": the process is up, it's this worktree's build, the port is this slot's, sign-in works, and whatever else the verify doc asks Doctor to report, such as the driver in use. An agent runs it first, and whenever anything looks off.
 - **Drive:** the driver recipe from the verify doc, with real roles, names and commands from this app, not examples. Use stable handles: roles and accessible names first, then `data-testid`, prompt strings and route paths, never coordinates or tab order. Show how to set each viewport the verify doc names, and how to sign in as each seeded account.
-- **Evidence:** what to capture and where it goes, as the verify doc says: the folder, the file names, how each driver's screenshot and recording land there, how to read each side effect (sent email, rows), and where Light and Full Verify attach it. The rules for what counts as proof live in `bq:verify`, so Evidence holds the mechanics and points there.
+- **Evidence:** what to capture and where it goes, as the verify doc says: the folder, the file names, how each driver's screenshot and recording land there, how to read each side effect (sent email, rows), and where Light and Full Verify attach it. The rules for what counts as proof live in `kstack:verify`, so Evidence holds the mechanics and points there.
 - **Cleanup:** how to undo the state a run created: tabs, browser profiles, scratch rows, a moved clock, scaffolding. Kill only what you started, never by process name. The stack follows the testing doc's lifecycle, so Cleanup stops it only when this run started it and the testing doc says to. Cleanup leaves the evidence where Evidence put it.
 - **Helpers:** each script the skill ships lives in its `scripts/`, is plain `sh` or `node`, is executable, and is shown in the body with its exact invocation, from the directory the skill runs its commands in. A helper the reader has to reverse-engineer is not a helper. A step the project already has a command for calls that command.
 
@@ -93,4 +93,4 @@ Commit the skill's folder alone, as one commit, on a branch made for this run. O
 - Any commit that fixed the base, and why.
 - The live run: the feature driven, the viewport, each command's outcome, and the evidence paths.
 - **Not done**: every step skipped or done differently, with why. Include each section or feature left unproven (a production smoke, the other viewport) and each stand-in step.
-- Next: `/bq:maintain-verification-skill` keeps the map honest as the app changes; each ticket that changes a journey updates its feature file.
+- Next: `/kstack:maintain-verification-skill` keeps the map honest as the app changes; each ticket that changes a journey updates its feature file.

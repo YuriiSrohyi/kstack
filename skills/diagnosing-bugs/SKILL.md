@@ -9,7 +9,7 @@ A discipline for hard bugs. Skip phases only when explicitly justified, and list
 
 When exploring the codebase, read `GLOSSARY.md` (if it exists) to get a clear mental model of the relevant modules, and check ADRs in the area you're touching.
 
-`bq:implement` calls this skill for a bug issue, in place of `tdd`. A dev can also call it directly.
+`kstack:implement` calls this skill for a bug issue, in place of `tdd`. A dev can also call it directly.
 
 ## Redact
 
@@ -33,7 +33,7 @@ The fix is proven on the same surface (Phase 6). "Inconclusive" or a different s
 
 When the bug is a slowdown, the loop measures time, so the first timing run is already the baseline. Three things change:
 
-- **Before the first timing run**, the same-surface repro included, call the Skill tool with `bq:benchmark-checklist`. Its keep-or-revert reference sets how the baseline is measured, so every later number is measured the same way. Vet each number with it before you claim a speedup or a regression.
+- **Before the first timing run**, the same-surface repro included, call the Skill tool with `kstack:benchmark-checklist`. Its keep-or-revert reference sets how the baseline is measured, so every later number is measured the same way. Vet each number with it before you claim a speedup or a regression.
 - **The target** comes from the ticket or the user. If neither gives one, state the target you'll fix to beside the baseline.
 - **Before the first fix**, read [`performance-mantras.md`](performance-mantras.md) and walk the mantras in order, cheapest first, even when the hypothesis already points at one fix.
 
@@ -45,7 +45,7 @@ Spend disproportionate effort here. **Be aggressive. Be creative. Refuse to give
 
 ### Reproduce on the same surface first
 
-Before you build the loop, reproduce the user's exact symptom on the [same surface](#same-surface). For a [slowdown](#slowdowns), load `bq:benchmark-checklist` before this first run. For the running app, drive the journey through the verify skill and save what it shows (the commands that ran, a screenshot of the wrong state) where the verify doc puts Evidence for this ticket, under `repro/`. With no ticket, name that folder for the bug in place of the ticket number. For an API, a job or a CLI, save the request or command and its output there the same way. This capture is the symptom every later phase checks against.
+Before you build the loop, reproduce the user's exact symptom on the [same surface](#same-surface). For a [slowdown](#slowdowns), load `kstack:benchmark-checklist` before this first run. For the running app, drive the journey through the verify skill and save what it shows (the commands that ran, a screenshot of the wrong state) where the verify doc puts Evidence for this ticket, under `repro/`. With no ticket, name that folder for the bug in place of the ticket number. For an API, a job or a CLI, save the request or command and its output there the same way. This capture is the symptom every later phase checks against.
 
 A bug that only fires on the running app can have the browser drive itself as the loop (way 4 below). Usually the drive points you to a faster seam, and the loop goes there.
 
@@ -157,7 +157,7 @@ Write the regression test **before the fix**, but only if there is a **correct s
 
 A correct seam is one where the test exercises the **real bug pattern** as it occurs at the call site. If the only available seam is too shallow (single-caller test when the bug needs multiple callers, unit test that can't replicate the chain that triggered the bug), a regression test there gives false confidence.
 
-The seam is also one of `bq:tdd`'s three kinds: pre-agreed on the ticket's `Seams:` line, existing, or new. A new seam follows that skill's "A new seam waits for the dev", including under `bq:effort` and `--unattended`, before any test is written there.
+The seam is also one of `kstack:tdd`'s three kinds: pre-agreed on the ticket's `Seams:` line, existing, or new. A new seam follows that skill's "A new seam waits for the dev", including under `kstack:effort` and `--unattended`, before any test is written there.
 
 **If no correct seam exists, that itself is the finding.** Note it. The codebase architecture is preventing the bug from being locked down. Flag this for the next phase.
 
@@ -179,14 +179,14 @@ Required before declaring done:
 - [ ] Regression test passes (or absence of seam is documented)
 - [ ] All `[DEBUG-...]` instrumentation removed (`grep` the prefix)
 - [ ] Throwaway prototypes deleted (or moved to a clearly-marked debug location)
-- [ ] For a slowdown, the before and after numbers are vetted with `bq:benchmark-checklist`
+- [ ] For a slowdown, the before and after numbers are vetted with `kstack:benchmark-checklist`
 - [ ] The fix is committed, and the commit message states the hypothesis that turned out correct, so the next debugger learns. A slowdown's message also gives the before and after numbers.
 
 Done when every box is ticked, or the box that isn't is in the Not done list.
 
 ## Exit
 
-- **Called by `bq:implement`**: go back to it. Its hand-off runs the project's full check, Review and light Verify.
+- **Called by `kstack:implement`**: go back to it. Its hand-off runs the project's full check, Review and light Verify.
 - **Called directly**: run the project's full check, which the testing doc `CLAUDE.md` names, and report. Review and light Verify are the dev's next steps.
 
 Done when, called directly, the full check's last run, after the fix commit, is shown green. A red check goes back to Phase 5 with what it caught, or into the Not done list with why.

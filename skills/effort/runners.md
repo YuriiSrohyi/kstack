@@ -1,6 +1,6 @@
 # Runners
 
-How `bq:effort` starts a child, hears it end, answers its gate and checks it's gone. Read the section for your Runner.
+How `kstack:effort` starts a child, hears it end, answers its gate and checks it's gone. Read the section for your Runner.
 
 **Which Runner**: the one the dev names for this run, else the one the dev's `~/.claude/CLAUDE.md` names. With none named, Orca when it's running (`orca status --json` shows `result.app.running: true`), plain `claude -p` otherwise.
 
@@ -12,11 +12,11 @@ Write every prompt, answer and message to a file outside the repo, such as `${TM
 
 Load the `orchestration` skill first (`orca skills get orchestration`). This session is the coordinator.
 
-- **Start, in the Effort worktree**: `orca orchestration worker-start --environment local --agent claude --worktree current --task-title "#<ticket> <title>" --spec-file <prompt file> --json`. `current` is this session's Orca workspace, so run `bq:effort` from the Effort worktree's own Orca workspace.
+- **Start, in the Effort worktree**: `orca orchestration worker-start --environment local --agent claude --worktree current --task-title "#<ticket> <title>" --spec-file <prompt file> --json`. `current` is this session's Orca workspace, so run `kstack:effort` from the Effort worktree's own Orca workspace.
 - **Start, in a child worktree**: the same, with `--worktree new-child --name <ticket>-<slug> --base-branch origin/<effort branch>`. Orca makes the worktree and names its branch `<gh login>/<name>`: read the path and the branch from `orca orchestration worker-show --dispatch <id> --json` and `git -C <path> branch --show-current`.
 - **Start, in an existing worktree**, to resume an interrupted Checkpoint there: the same, with `--worktree path:<path>`.
 - **Session**: the receipt's `dispatchId` and `runId`. **To step in**: the worker's tab in Orca, under its worktree.
-- **A rerun of `bq:effort`** is a new coordinator: before anything else, `orca orchestration run-use --id <runId>` from the last started comment, so the live workers' mail comes to this session, then `orca orchestration inbox --run <runId> --limit 50 --full` for a question left unanswered: a "Question" with no reply to it, or an escalation from a worker that isn't gone, with no later message to or from it. `check` shows unread mail only, so it misses one the dead run had already read. When the ticket has an `**Answered**` comment newer than the question, that answer wasn't passed on: pass it.
+- **A rerun of `kstack:effort`** is a new coordinator: before anything else, `orca orchestration run-use --id <runId>` from the last started comment, so the live workers' mail comes to this session, then `orca orchestration inbox --run <runId> --limit 50 --full` for a question left unanswered: a "Question" with no reply to it, or an escalation from a worker that isn't gone, with no later message to or from it. `check` shows unread mail only, so it misses one the dead run had already read. When the ticket has an `**Answered**` comment newer than the question, that answer wasn't passed on: pass it.
 - **Another orchestrator**: Orca restarts a chat whose process died, so the orchestrator a rerun replaces can come back. `orca agent list --json` lists it: a chat in this worktree, other than you and the workers the started comments name, that's `working` or was coordinating this Effort.
 - **Permission mode**: a worker starts the way the dev's Orca setting starts agent tabs, the same as this session when it is an Orca chat too. There is no flag for it.
 - **It ends**: Orca wakes you with its `worker_done`. An `escalation` with a `stopReason` is no end by itself: a worker that ended its turn to wait for a background command sends one too. `exited` or `lost` means it's gone. Stopped on a usage limit, stop it with `worker-stop`, and it's gone once that's confirmed. With any other, leave it while it waits on its own work or its own workers (`orca orchestration worker-read --dispatch <id>`); otherwise send it, once, "Carry on, or report why you can't." Stopped again with no report, stop it with `worker-stop`, and it's gone. Between wakes, end your turn.
@@ -43,5 +43,5 @@ Load the `orchestration` skill first (`orca skills get orchestration`). This ses
 - **Back to the same child**, for a send back: resume it the same way, with the instruction as the prompt.
 - **Gone**: `pgrep -f -- '[-]-(session-id|resume) <uuid>'` prints nothing. The brackets keep the pattern from matching another wait for the same child.
 - **A child with no started comment** can't be: the comment comes before the launch.
-- **Another orchestrator**: `pgrep -fl 'bq:effort #<effort>'` lists a `claude` process other than yours.
+- **Another orchestrator**: `pgrep -fl 'kstack:effort #<effort>'` lists a `claude` process other than yours.
 - **Free it**, after its merge, or its `parked/<ticket>` branch, is pushed: keep its Evidence, stop its stack in its worktree, then `git worktree remove <path>`.

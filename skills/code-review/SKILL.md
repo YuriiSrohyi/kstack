@@ -16,7 +16,7 @@ The axis briefs are in [AXES.md](AXES.md). Read it now; you paste from it in ste
 
 ## 1. Pin the fixed point
 
-The fixed point is what the caller gave: a SHA, a branch, a tag, `main`, `HEAD~5`. `bq:implement` passes the last Checkpoint. "Since the branch point" means `git merge-base <base> HEAD`, with `main` as the base unless one is named. Run by hand with none given, ask.
+The fixed point is what the caller gave: a SHA, a branch, a tag, `main`, `HEAD~5`. `kstack:implement` passes the last Checkpoint. "Since the branch point" means `git merge-base <base> HEAD`, with `main` as the base unless one is named. Run by hand with none given, ask.
 
 Capture the diff command once: `git diff <fixed-point>...HEAD` (three-dot, so it compares against the merge-base), and the commit list: `git log <fixed-point>..HEAD --oneline`. Check that the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty, so a bad ref fails here, not inside three subagents.
 
@@ -86,13 +86,13 @@ Make one fix commit per Act on finding, simplifications included. Every fix is *
 
 Then run the project's full check, the one its testing doc names. A red check is fixed or its cause reverted before you go on.
 
-**Risk cycle**: when Act on held Risk findings, run the Risk axis again in a fresh subagent on the new diff, then sort and act on what it returns. Three cycles is the bound. After the third with Risk findings still in Act on, stop and escalate to the dev with them; under `bq:effort` that stop is a Runner gate.
+**Risk cycle**: when Act on held Risk findings, run the Risk axis again in a fresh subagent on the new diff, then sort and act on what it returns. Three cycles is the bound. After the third with Risk findings still in Act on, stop and escalate to the dev with them; under `kstack:effort` that stop is a Runner gate.
 
 **Done when** `git log` shows one fix commit per Act on finding, the full check's last run, after the last commit, is green, and the last Risk run returned no Act on finding or the dev has the escalation.
 
 ## 7. Report
 
-Load `technical-writing` for the prose. The bucket names are the report's headings, word for word: `bq:implement` and `pr` find Consider and Noted by them. Report:
+Load `technical-writing` for the prose. The bucket names are the report's headings, word for word: `kstack:implement` and `pr` find Consider and Noted by them. Report:
 
 - the fixed point and the contract;
 - the axes that ran, and why Risk did or didn't;
@@ -103,6 +103,6 @@ Load `technical-writing` for the prose. The bucket names are the report's headin
 - the full check's result;
 - **Not done**: every step you skipped or did differently, with why.
 
-Consider and Noted belong to the ticket. Called from `bq:implement`, hand the report back: it puts them in the ticket's closing comment, and `pr` gathers them into Noted in review. Run by hand, post the report, Dismissed left out, as one comment on the ticket step 2 found.
+Consider and Noted belong to the ticket. Called from `kstack:implement`, hand the report back: it puts them in the ticket's closing comment, and `pr` gathers them into Noted in review. Run by hand, post the report, Dismissed left out, as one comment on the ticket step 2 found.
 
 **Done when** the report is in the chat with every item, its Not done list included; run by hand with a ticket, it's also a comment on that ticket.

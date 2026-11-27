@@ -44,7 +44,7 @@ State transitions: an unlabeled issue normally goes to `needs-triage` first; fro
 
 ## Invocation
 
-The dev invokes `/bq:triage` and describes what they want in natural language. Interpret the request and act. Examples:
+The dev invokes `/kstack:triage` and describes what they want in natural language. Interpret the request and act. Examples:
 
 - "Show me anything that needs my attention"
 - "Let's look at #42" (issue or PR)

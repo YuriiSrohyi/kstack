@@ -33,11 +33,11 @@ When the shape of that interface is itself in question (how deep the module is, 
 
 Propose it: the interface, what it catches and what it misses, and the existing seam you'd use instead with what that one would miss. Then the loop waits for an explicit yes. Once the dev approves, post the seam on the ticket as a comment, so a later session finds it pre-agreed.
 
-Who answers depends on how you were started. Your prompt says when `bq:effort` started you; otherwise the dev did.
+Who answers depends on how you were started. Your prompt says when `kstack:effort` started you; otherwise the dev did.
 
 - **By the dev**: ask in this session and wait.
-- **Under `bq:effort`**: the approval is a gate, asked through the Runner. Under Orca it's an `orchestration ask`, which waits for the answer. Under `claude -p` it's a comment on the ticket that starts `**Gate: New seam**`, with the question, then exit; the dev's answer resumes the session.
-- **Under `bq:effort --unattended`**: no one answers, so decide. Pick the seam with `codebase-design` and post it on the ticket as a comment that starts `**Seam decided unattended**`: the seam, what it catches and misses, and why you picked it. Then carry on, and list it again in the ticket's closing comment under **Seams decided unattended**.
+- **Under `kstack:effort`**: the approval is a gate, asked through the Runner. Under Orca it's an `orchestration ask`, which waits for the answer. Under `claude -p` it's a comment on the ticket that starts `**Gate: New seam**`, with the question, then exit; the dev's answer resumes the session.
+- **Under `kstack:effort --unattended`**: no one answers, so decide. Pick the seam with `codebase-design` and post it on the ticket as a comment that starts `**Seam decided unattended**`: the seam, what it catches and misses, and why you picked it. Then carry on, and list it again in the ticket's closing comment under **Seams decided unattended**.
 
 ## Anti-patterns
 

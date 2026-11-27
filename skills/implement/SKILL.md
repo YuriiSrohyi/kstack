@@ -1,6 +1,6 @@
 ---
 name: implement
-description: "Run one whole Checkpoint from a ticket, from claim to close. Use when asked to implement, build or pick up a ticket or issue, or when bq:effort starts a Checkpoint."
+description: "Run one whole Checkpoint from a ticket, from claim to close. Use when asked to implement, build or pick up a ticket or issue, or when kstack:effort starts a Checkpoint."
 argument-hint: "<ticket> [stop after commit]"
 ---
 
@@ -21,11 +21,11 @@ A **Checkpoint** is one ticket's pass on the Effort branch: Implement, Review, l
 
 ## Who started you
 
-Your prompt says when `bq:effort` started you. Otherwise the dev did.
+Your prompt says when `kstack:effort` started you. Otherwise the dev did.
 
 - **The dev**: a gate is a question in this session. Ask it, and wait for the answer.
-- **`bq:effort`**: you run as your own top-level session, so your subagents work. A gate is asked through the Runner the prompt names. Under Orca, it's an `orchestration ask`, as your worker preamble says, and the answer comes back to this session. Under `claude -p`, post the question as a ticket comment that starts `**Gate: <kind>**`, and exit; the dev's answer resumes this session. A ticket that still fails light Verify or the full check after 2 fix rounds parks instead of asking (see Parking).
-- **`bq:effort --unattended`**: nobody answers, so no gate waits. Every gate parks the ticket, except a new seam, which `tdd` decides and logs. That includes a seam the ticket lacks for a behaviour it asks for: it's a new seam, not an agent-ready gap. A tool call that's denied is a gate too: park it as "needed permission for <the call>", and leave the action untried.
+- **`kstack:effort`**: you run as your own top-level session, so your subagents work. A gate is asked through the Runner the prompt names. Under Orca, it's an `orchestration ask`, as your worker preamble says, and the answer comes back to this session. Under `claude -p`, post the question as a ticket comment that starts `**Gate: <kind>**`, and exit; the dev's answer resumes this session. A ticket that still fails light Verify or the full check after 2 fix rounds parks instead of asking (see Parking).
+- **`kstack:effort --unattended`**: nobody answers, so no gate waits. Every gate parks the ticket, except a new seam, which `tdd` decides and logs. That includes a seam the ticket lacks for a behaviour it asks for: it's a new seam, not an agent-ready gap. A tool call that's denied is a gate too: park it as "needed permission for <the call>", and leave the action untried.
 - **Sub-branch mode**: the prompt names the Effort branch, and you run on a sub-branch off it, in your own worktree with its own stack slot. Steps 6 and 7 change, as they say.
 
 ### Gates
@@ -52,7 +52,7 @@ A parked ticket gets the `parked` label (`gh label create parked` if the repo ha
 1. <option> ← the run would take this one
 2. <option>
 
-Resume: `/bq:effort #<effort>`
+Resume: `/kstack:effort #<effort>`
 ```
 
 Move your commits off the Effort branch, so the next ticket doesn't build on unreviewed work: `git branch parked/<ticket> && git push -u origin parked/<ticket>`, then `git reset --hard <base>`. In sub-branch mode, push the sub-branch instead. Name the branch and its last SHA in the comment, then report and end the session.
@@ -63,12 +63,12 @@ A **Parked** or **Seam decided unattended** comment stays as posted: never edit 
 
 ### Sent back
 
-In sub-branch mode, `bq:effort` sends a ticket back when merging your sub-branch conflicts, makes the full check red, or leaves a stack that won't start. Its `**Sent back**` comment on the ticket says which. The same session, or a fresh one whose prompt links the comment, does this in place of steps 1 to 5:
+In sub-branch mode, `kstack:effort` sends a ticket back when merging your sub-branch conflicts, makes the full check red, or leaves a stack that won't start. Its `**Sent back**` comment on the ticket says which. The same session, or a fresh one whose prompt links the comment, does this in place of steps 1 to 5:
 
 1. Read the comment. Abort a merge a dead session left in progress (`git merge --abort`), be on the sub-branch with a clean tree, and start the worktree's stack as step 1's item 5 does: it was stopped. When the comment reports the stack, leave that to item 2.
 2. Step 6's items 2 and 3: merge the Effort branch's tip in, resolve any conflict and check. When the comment reports the stack, start yours on the merge before the check, seed included, since the check alone doesn't show it. A stack the merged code stops is fixed as a red check is, within the same 2 rounds. Run the check even on an unchanged HEAD: the last green one didn't see what the comment reports. A failure in the comment is this ticket's to fix, whichever file it shows in, and nothing else is. No failure left after the merge is an answer too: say so in the closing comment.
 3. When the fix or the resolved conflict changes what the Verify: line proves, light Verify again, with the commit of the last closing comment as its base. Then step 6's item 4, the push.
-4. Always step 7's closing comment again, as one new comment that covers only what changed since the last one. `bq:effort` reads it as your report.
+4. Always step 7's closing comment again, as one new comment that covers only what changed since the last one. `kstack:effort` reads it as your report.
 
 ## Scope
 
@@ -78,7 +78,7 @@ Build what the ticket asks and nothing beside it. Anything you notice outside th
 
 You keep the claim, git, the `tdd` loop and every commit. Two subagents do the reading and the checking:
 
-- **Brief subagent**, in step 1. Its prompt holds the ticket number, the repo path and this brief: "Read the ticket's parent spec, and the closing comment of each closed issue that blocked it. Explore the code around the ticket's seams with `bq:how`: the modules, their tests, the callers. Then check the ticket against `bq:agent-ready` (`${CLAUDE_PLUGIN_ROOT}/skills/agent-ready/SKILL.md`, its Checking an issue). A seam marked `(new, approval at Implement)` is no gap: list it as a new seam. <Unattended only:> So is a seam the ticket lacks for a behaviour it asks for. Return under 60 lines: the agent-ready verdict with one line per gap, what the spec and the blockers' closing comments say this ticket must fit, and the files and tests around each seam with what they do. Edit nothing."
+- **Brief subagent**, in step 1. Its prompt holds the ticket number, the repo path and this brief: "Read the ticket's parent spec, and the closing comment of each closed issue that blocked it. Explore the code around the ticket's seams with `kstack:how`: the modules, their tests, the callers. Then check the ticket against `kstack:agent-ready` (`${CLAUDE_PLUGIN_ROOT}/skills/agent-ready/SKILL.md`, its Checking an issue). A seam marked `(new, approval at Implement)` is no gap: list it as a new seam. <Unattended only:> So is a seam the ticket lacks for a behaviour it asks for. Return under 60 lines: the agent-ready verdict with one line per gap, what the spec and the blockers' closing comments say this ticket must fit, and the files and tests around each seam with what they do. Edit nothing."
 - **Check subagent**, wherever a step runs the full check. Its prompt: "In <worktree>, run <the full check command> on HEAD (<sha>). Edit nothing. When it stops at its first failing task, run it again so that every task runs. Return `green on <sha>` with the summary line, or each failure: the task, the file:line and the error, verbatim."
 
 Read the ticket yourself, in full; the brief doesn't replace it. When you are a subagent yourself and have no Agent tool, do both jobs inline.
@@ -106,18 +106,18 @@ On a stop at 2 or 3, release a claim you made at 1: `gh issue edit <n> --remove-
 
 Pick the path by the ticket. Commit after each green cycle, staging files by path, with a message that says what the cycle made true. Never rewrite pushed history.
 
-- **A feature**: call the Skill tool with `bq:tdd`, at the ticket's seams. A seam marked `(new, approval at Implement)`, or one the brief subagent listed as new, is a new seam: `tdd` asks for it, or decides it when unattended. In the loop, run the single test file and the package's typecheck, as the testing doc says.
-- **`Seams: none`**: skip `bq:tdd`. Make the change and commit it.
-- **A bug**, where the ticket says the system does something wrong that it should already do right: call the Skill tool with `bq:diagnosing-bugs` in place of `tdd`. Its Exit brings you back here for step 3.
+- **A feature**: call the Skill tool with `kstack:tdd`, at the ticket's seams. A seam marked `(new, approval at Implement)`, or one the brief subagent listed as new, is a new seam: `tdd` asks for it, or decides it when unattended. In the loop, run the single test file and the package's typecheck, as the testing doc says.
+- **`Seams: none`**: skip `kstack:tdd`. Make the change and commit it.
+- **A bug**, where the ticket says the system does something wrong that it should already do right: call the Skill tool with `kstack:diagnosing-bugs` in place of `tdd`. Its Exit brings you back here for step 3.
 - **A refactor**, where the ticket changes structure and keeps behaviour: read [refactoring.md](refactoring.md) and follow it in place of `tdd`.
-- **An upgrade**: read `${CLAUDE_PLUGIN_ROOT}/references/dependency-upgrades.md` and the project's dependencies doc. Each dependency or release family is one commit: read its changelog across the versions, bump it in its one pin, fix what goes red, run the full check, commit. A major also loads `bq:source-driven-development` for its migration guide.
+- **An upgrade**: read `${CLAUDE_PLUGIN_ROOT}/references/dependency-upgrades.md` and the project's dependencies doc. Each dependency or release family is one commit: read its changelog across the versions, bump it in its one pin, fix what goes red, run the full check, commit. A major also loads `kstack:source-driven-development` for its migration guide.
 
 Load, as the work reaches it:
 
-- `bq:deprecation-and-migration` before the ticket writes a migration or touches an API contract: it adds, renames, removes or retypes a procedure, an input field or an output field. An additive change counts, because this skill is what proves it additive. When the ticket's Key interfaces names a procedure or a field, load it before the first cycle;
-- `bq:observability-and-instrumentation` when it adds logs, metrics, traces or alerts;
-- `bq:security-and-hardening` when it touches auth, tenancy, input at a boundary, secrets, uploads or dependencies;
-- `bq:source-driven-development` when it writes against a library that's new to the project or changed version.
+- `kstack:deprecation-and-migration` before the ticket writes a migration or touches an API contract: it adds, renames, removes or retypes a procedure, an input field or an output field. An additive change counts, because this skill is what proves it additive. When the ticket's Key interfaces names a procedure or a field, load it before the first cycle;
+- `kstack:observability-and-instrumentation` when it adds logs, metrics, traces or alerts;
+- `kstack:security-and-hardening` when it touches auth, tenancy, input at a boundary, secrets, uploads or dependencies;
+- `kstack:source-driven-development` when it writes against a library that's new to the project or changed version.
 
 With "stop after commit", go to the report after this step.
 
@@ -125,22 +125,22 @@ With "stop after commit", go to the report after this step.
 
 ### 3. Check
 
-Run the check subagent. On failures, fix them in a new commit and run it again. After 2 fix rounds still red, it's a gate when the dev started you, and a park under `bq:effort`, as light Verify's is. A red check in step 6 is fixed the same way, within the same bound.
+Run the check subagent. On failures, fix them in a new commit and run it again. After 2 fix rounds still red, it's a gate when the dev started you, and a park under `kstack:effort`, as light Verify's is. A red check in step 6 is fixed the same way, within the same bound.
 
 **Done when** the check subagent returned `green on <HEAD>`.
 
 ### 4. Review
 
-Call the Skill tool with `bq:code-review`, passing the base and the ticket: `<base> #<ticket>`. Keep its report: Consider and Noted go into the closing comment.
+Call the Skill tool with `kstack:code-review`, passing the base and the ticket: `<base> #<ticket>`. Keep its report: Consider and Noted go into the closing comment.
 
 **Done when** the report is in the chat, with its full check green after its last fix commit.
 
 ### 5. Light Verify
 
-Call the Skill tool with `bq:verify`, passing `light <ticket> base <base> hand-back`. A ticket with `Verify: none` has nothing to prove: note that, and go to step 6.
+Call the Skill tool with `kstack:verify`, passing `light <ticket> base <base> hand-back`. A ticket with `Verify: none` has nothing to prove: note that, and go to step 6.
 
 - **`PASS`**: go on.
-- **`ISSUES`**: back to step 2 for the defects, in this session. Then step 3, step 4 with the commit light Verify ran on as its base, and light Verify again. After 2 fix rounds still `ISSUES`, it's a gate when the dev started you, and a park under `bq:effort`.
+- **`ISSUES`**: back to step 2 for the defects, in this session. Then step 3, step 4 with the commit light Verify ran on as its base, and light Verify again. After 2 fix rounds still `ISSUES`, it's a gate when the dev started you, and a park under `kstack:effort`.
 - **`BLOCKED`**: a cause inside the ticket, such as seed data it should have added, gets fixed like `ISSUES`. A cause outside it is a Blocked gate.
 
 **Done when** light Verify reported `PASS`, with the Evidence folder and the files to attach; or the ticket says `Verify: none`.
@@ -157,7 +157,7 @@ Call the Skill tool with `bq:verify`, passing `light <ticket> base <base> hand-b
 
 ### 7. Close
 
-Write the closing comment to a temp file, with `bq:technical-writing`, and post it with each file light Verify handed back: `gh issue comment <ticket> --body-file <file> --attach <file> …`. Post it once: uploads can't be deleted.
+Write the closing comment to a temp file, with `kstack:technical-writing`, and post it with each file light Verify handed back: `gh issue comment <ticket> --body-file <file> --attach <file> …`. Post it once: uploads can't be deleted.
 
 ```markdown
 ## Checkpoint
@@ -195,9 +195,9 @@ Write the closing comment to a temp file, with `bq:technical-writing`, and post 
 
 Add `### Seams decided unattended` after Flags when `tdd` decided one, and `### Refactor` after Light Verify with [refactoring.md](refactoring.md)'s report on a refactor. Write the commits with full SHAs, so GitHub links them.
 
-Then close the ticket: `gh issue close <ticket>`. Closing clears its `blocked_by` edges, so the next ticket reaches the frontier. In sub-branch mode, leave it open: `bq:effort` closes it once it has merged your sub-branch.
+Then close the ticket: `gh issue close <ticket>`. Closing clears its `blocked_by` edges, so the next ticket reaches the frontier. In sub-branch mode, leave it open: `kstack:effort` closes it once it has merged your sub-branch.
 
-Then, except in sub-branch mode, call the Skill tool with `bq:pr`, passing `draft #<effort>`. On the Effort's first push it opens the draft PR; after that it ticks this ticket in the PR's list.
+Then, except in sub-branch mode, call the Skill tool with `kstack:pr`, passing `draft #<effort>`. On the Effort's first push it opens the draft PR; after that it ticks this ticket in the PR's list.
 
 **Done when** `gh issue view <ticket> --comments` shows the comment with its uploads, the ticket is closed (open in sub-branch mode), and, outside sub-branch mode, `gh pr view <effort-branch> --json isDraft,body` shows the draft PR with this ticket ticked.
 

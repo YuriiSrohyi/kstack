@@ -11,7 +11,7 @@ The spec is a **synthesis**: the design is already agreed, in this conversation 
 ## Modes
 
 - **Hands-on**, the default: the dev is in the session and approves any new seam before you publish.
-- **Effort**: the argument starts with `--effort`, which is how `bq:scope --effort` calls this skill under `bq:effort`. The dev's go-ahead comes after, on the published spec, so publish without asking, and mark each new seam so that go-ahead approves it.
+- **Effort**: the argument starts with `--effort`, which is how `kstack:scope --effort` calls this skill under `kstack:effort`. The dev's go-ahead comes after, on the published spec, so publish without asking, and mark each new seam so that go-ahead approves it.
 
 ## 1. Gather
 

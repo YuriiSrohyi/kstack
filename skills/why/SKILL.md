@@ -1,17 +1,17 @@
 ---
 name: why
-description: "Explains why code is the way it is, with cited evidence and calibrated confidence. Use for 'why does X work this way', 'why we picked Y', design rationale, regressions, postmortems, or data-backed thresholds. For runtime behavior, use bq:how."
+description: "Explains why code is the way it is, with cited evidence and calibrated confidence. Use for 'why does X work this way', 'why we picked Y', design rationale, regressions, postmortems, or data-backed thresholds. For runtime behavior, use kstack:how."
 ---
 
 # Why
 
-Investigate the motivation and intent behind code. The companion `bq:how` skill answers what the code does and how it works. `why` answers what forces led to its shape.
+Investigate the motivation and intent behind code. The companion `kstack:how` skill answers what the code does and how it works. `why` answers what forces led to its shape.
 
 ## Subagents
 
 Every spawn is an `Agent` call with `subagent_type: general-purpose` and `model` left unset, so it runs on the session model. A general-purpose subagent keeps the session's MCP tools, which the MCP-backed investigators and the synthesizer's citation spot-checks need. Investigators and the synthesizer write nothing: no files, no commits, no comments, no change to external state.
 
-**When you run as a subagent**, because a parent session or a skill such as `bq:teach` or `bq:diagnosing-bugs` dispatched you, investigate inline, since subagents can't start subagents, even when an `Agent` tool is in your tool list: do each spawn below yourself, one after another. Each investigator becomes a pass through its one source that leaves notes in the investigator prompt's output format, and the synthesizer becomes the pass that writes the answer from all the notes.
+**When you run as a subagent**, because a parent session or a skill such as `kstack:teach` or `kstack:diagnosing-bugs` dispatched you, investigate inline, since subagents can't start subagents, even when an `Agent` tool is in your tool list: do each spawn below yourself, one after another. Each investigator becomes a pass through its one source that leaves notes in the investigator prompt's output format, and the synthesizer becomes the pass that writes the answer from all the notes.
 
 ## Operating Posture
 
@@ -79,7 +79,7 @@ Only with an **explicit, written justification** that goes in the final Sources 
 - **No MCP is available for that category** in this environment. Flag it as a gap, not a choice: "Real-time team chat skipped. No matching MCP available, so the conversational record was not searchable."
 - **The connected MCP isn't the project's**: "Real-time team chat skipped. The connected Telegram MCP is a personal account, not this project's chat."
 - **The source is provably irrelevant**, not just "probably irrelevant." A high bar: "Error / exception tracking skipped. Target is a build-time script with no runtime code path."
-- **The caller narrowed the ask** to named sources, as `bq:teach` does to keep a run short: "Long-form documents skipped. The ask was narrowed to git and the tracker."
+- **The caller narrowed the ask** to named sources, as `kstack:teach` does to keep a run short: "Long-form documents skipped. The ask was narrowed to git and the tracker."
 
 If your scope assessment suggests a single-commit trivial target where the PR description already contains the complete answer, you may answer inline **only after** confirming all seven available category searches would be redundant. Say so explicitly. This should be rare.
 
