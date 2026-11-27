@@ -1,6 +1,6 @@
 # Glossary
 
-The terms kstack's skills, issues and docs use. The skill-ledger and Flow terms came from bq's Skill Ledger. The terms about projects came from [the map](https://github.com/YuriiSrohyi/kstack/issues/1).
+The terms kstack's skills, issues and docs use. Most came from bq's Skill Ledger. [The map](https://github.com/YuriiSrohyi/kstack/issues/1) added the terms under Projects, Installed copy, Working copy, Fixed rule and Default, and gave Fixture project its kstack meaning. v1 comes from [Build kstack v1](https://github.com/YuriiSrohyi/kstack/issues/17).
 
 ## Skills and the ledger
 
