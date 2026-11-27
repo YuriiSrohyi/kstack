@@ -1,0 +1,15 @@
+{
+  "name": "kstack",
+  "owner": {
+    "name": "Yurii Srohyi",
+    "url": "https://github.com/YuriiSrohyi"
+  },
+  "description": "A project-agnostic skill stack for Claude Code.",
+  "plugins": [
+    {
+      "name": "kstack",
+      "source": "./",
+      "description": "A project-agnostic skill stack for Claude Code."
+    }
+  ]
+}

@@ -1,4 +1,9 @@
 {
   "name": "kstack",
-  "description": "A project-agnostic skill stack for Claude Code."
+  "description": "A project-agnostic skill stack for Claude Code.",
+  "author": {
+    "name": "Yurii Srohyi",
+    "url": "https://github.com/YuriiSrohyi"
+  },
+  "repository": "https://github.com/YuriiSrohyi/kstack"
 }
