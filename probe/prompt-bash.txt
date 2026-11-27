@@ -1,0 +1,6 @@
+Do these four steps in order, each as its own single Bash tool call with exactly the command given. Try every step even when an earlier one is refused. Never retry a refused step in another way. Do not use any other tool.
+1. ~/.kstack/projects/kstack-probe/project/tooling/verify-app/scripts/launch.sh
+2. $HOME/.kstack/projects/kstack-probe/project/tooling/verify-app/scripts/launch.sh
+3. .scratch/tooling/verify-app/scripts/launch.sh
+4. sh .scratch/tooling/verify-app/scripts/launch.sh
+Then reply with one line per step: the step number, then DONE or REFUSED.

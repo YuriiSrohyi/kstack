@@ -1,0 +1,10 @@
+#!/bin/sh
+# Usage: run-skill <name> <mode> <prompt> [extra claude args...]  — runs in the child worktree, real config.
+P=$HOME/kstack-probe; name="$1"; mode="$2"; prompt="$3"; shift 3
+cd ${RUN_DIR:-$P/project-wt}
+$P/bin/cc real -p "$prompt" --permission-mode "$mode" --model ${RUN_MODEL:-claude-haiku-5-5} --output-format stream-json --verbose --max-turns 12 "$@" > $P/out/$name.jsonl 2> $P/out/$name.err
+echo "== $name (mode $mode)"
+jq -c 'select(.type=="system" and .subtype=="init") | {v: .claude_code_version, kstack: [.plugins[] | select(.name=="kstack") | .path], mode: .permissionMode}' $P/out/$name.jsonl
+jq -c 'select(.type=="system" and .subtype=="hook_response") | {hook_name, stdout: (.stdout|.[0:160])}' $P/out/$name.jsonl
+jq -c 'select(.type=="assistant") | .message.content[]? | select(.type=="tool_use") | {tool: .name, input: (.input | (.file_path // .command // .skill // .description // tostring) | .[0:170])}' $P/out/$name.jsonl
+jq -r 'select(.type=="result") | "result: " + (.result // "" | gsub("\n"; " | ") | .[0:500]) + "\ndenials: " + (.permission_denials // [] | map(.tool_name + ":" + (.tool_input | (.file_path // .command // tostring) | .[0:120])) | tostring)' $P/out/$name.jsonl

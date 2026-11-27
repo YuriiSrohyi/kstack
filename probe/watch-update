@@ -1,0 +1,6 @@
+#!/bin/sh
+# Usage: watch-update <label> <max-seconds>. Exits when the installed kstack version changes.
+start=$(jq -r '.plugins["kstack@kstack"][0].version' ~/.claude/plugins/installed_plugins.json); t0=$(date +%s)
+while :; do now=$(jq -r '.plugins["kstack@kstack"][0].version' ~/.claude/plugins/installed_plugins.json); el=$(( $(date +%s) - t0 ))
+  if [ "$now" != "$start" ]; then echo "$1: UPDATED $start -> $now after ${el}s at $(date -u +%H:%M:%SZ)"; exit 0; fi
+  if [ $el -ge $2 ]; then echo "$1: NO UPDATE after ${el}s, still $start"; exit 0; fi; sleep 10; done

@@ -1,0 +1,6 @@
+#!/bin/sh
+# Run claude without this session's Orca and Claude identity. Usage: cc <config-dir|real> <args...>
+cfg="$1"; shift
+for v in $(env | grep -E '^(ORCA_|CLAUDE_CODE_|CLAUDECODE|CLAUDE_PID|CLAUDE_EFFORT|CLAUDE_AGENT_SDK)' | cut -d= -f1); do unset "$v"; done
+if [ "$cfg" != "real" ]; then export CLAUDE_CONFIG_DIR="$cfg"; else unset CLAUDE_CONFIG_DIR; fi
+exec $HOME/.local/bin/claude "$@"

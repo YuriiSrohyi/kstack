@@ -1,0 +1,11 @@
+#!/bin/sh
+# Usage: run-case <name> <mode> <settings-json|none> <prompt> [extra claude args...]
+# Writes the settings to the main checkout's .claude/settings.local.json, runs claude -p in the child worktree.
+P=$HOME/kstack-probe; name="$1"; mode="$2"; settings="$3"; prompt="$4"; shift 4
+mkdir -p $P/project/.claude $P/out
+if [ "$settings" = "none" ]; then rm -f $P/project/.claude/settings.local.json; else printf '%s\n' "$settings" > $P/project/.claude/settings.local.json; fi
+cd $P/project-wt
+$P/bin/cc real -p "$prompt" --permission-mode "$mode" --model claude-haiku-5-5 --output-format json --max-turns 12 "$@" > $P/out/$name.json 2> $P/out/$name.err
+echo "== $name (mode $mode)"
+jq -r '"result: " + (.result // "" | gsub("\n"; " | ") | .[0:600])' $P/out/$name.json
+jq -c '.permission_denials // [] | map({tool: .tool_name, input: (.tool_input | (.file_path // .command // tostring) | .[0:160])})' $P/out/$name.json
