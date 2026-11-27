@@ -1,0 +1,108 @@
+---
+name: code-review
+description: "Review the changes since a fixed point (commit, branch, tag, or merge-base), then fix what the review found. Three axes, each in a fresh subagent: Standards (the repo's documented coding standards), Spec (the originating issue/spec) and Risk (when the diff touches the project's risk list). Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
+argument-hint: "<fixed point> [#ticket]"
+---
+
+The Review Stage: review the commits since a fixed point, then fix what the review found. Three axes, each a **leaf reviewer** in its own fresh subagent so they don't pollute each other's context:
+
+- **Standards**: does the code follow the repo's documented standards, and does it hold the bar?
+- **Spec**: does the code faithfully implement the ticket and its spec?
+- **Risk**: what could it break at a trust boundary or for deployed code? Runs only when the diff touches the project's risk list.
+
+You are the **lead**: the axes report, you sort every finding, and you make the fix commits. Review doesn't stop for the dev, except at the Risk cycle bound in step 6.
+
+The axis briefs are in [AXES.md](AXES.md). Read it now; you paste from it in step 4.
+
+## 1. Pin the fixed point
+
+The fixed point is what the caller gave: a SHA, a branch, a tag, `main`, `HEAD~5`. `bq:implement` passes the last Checkpoint. "Since the branch point" means `git merge-base <base> HEAD`, with `main` as the base unless one is named. Run by hand with none given, ask.
+
+Capture the diff command once: `git diff <fixed-point>...HEAD` (three-dot, so it compares against the merge-base), and the commit list: `git log <fixed-point>..HEAD --oneline`. Check that the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty, so a bad ref fails here, not inside three subagents.
+
+**Done when** the chat holds the resolved SHA, the diff command, the commit list and `git diff --stat`.
+
+## 2. Find the contract
+
+The **contract** is the ticket and its spec. Look in this order:
+
+1. A ticket the caller passed.
+2. Issue references in the commit messages (`#123`, `Closes #45`), read through the issue tracker doc `CLAUDE.md` names.
+3. A spec file under `docs/`, `specs/` or `.scratch/` matching the branch or feature.
+
+Then read the ticket's parent issue, when it has one: that's its spec. With no contract found, the Spec axis skips and the report says "no spec available".
+
+**Done when** the chat names the ticket and its spec by number or path, or says none was found.
+
+## 3. Read the project
+
+1. **Standards sources**: every file in the repo that documents how code is written. `CODING_STANDARDS.md`, `CONTRIBUTING.md`, the Code rules in `CLAUDE.md` and the docs `CLAUDE.md` points at for code are on the list whenever they exist.
+2. **The review doc** `CLAUDE.md` names: its risk list. Match the diff's files against it. A match runs the Risk axis. A migration or a **contract change**, which adds, renames, removes or retypes a procedure, an input field or an output field, additive ones included, loads `deprecation-and-migration`: on the Risk axis when it runs, otherwise on the Standards axis. With no review doc, Risk doesn't run, and the report says why.
+3. **Dependencies**: when the diff changes the lockfile or a pin, the Standards axis takes its dependency branch. Its references are `${CLAUDE_PLUGIN_ROOT}/references/dependency-upgrades.md` and the project's dependencies doc, which `CLAUDE.md` names, when it has one. Note the paths for the brief.
+4. **The full check**: the command the testing doc `CLAUDE.md` names runs before push; with none named, the check CI runs.
+
+**Done when** the chat lists the standards sources, each risk-list item the diff touches with the file that touches it (or why Risk doesn't run), whether the dependency branch applies, and the full check's command.
+
+## 4. Run the axes
+
+Spawn every axis that runs in one message, in the foreground, as general-purpose subagents. Build each prompt from its brief in [AXES.md](AXES.md), filled in as it says. Each brief opens with the leaf line, so a subagent does its review itself instead of rediscovering this skill and fanning out.
+
+The Risk reviewer works from the diff and the contract, never the author's account of what the change does. An account hands it your conclusion, and it comes back validated.
+
+**Done when** each axis that runs has returned its report.
+
+## 5. Sort
+
+Put every finding in one bucket, with its axis and a one-line rationale:
+
+- **Act on**: a real issue in correctness, security or maintainability given the contract. It would block a real PR.
+- **Consider**: legitimate, but not clearly worth fixing now. Worth the dev's attention.
+- **Noted**: valid but not actionable here: low impact, premature, or context-dependent.
+- **Dismissed**: wrong, a nit, or missing context. Give the reason.
+
+Filters, before a finding lands in Act on:
+
+- **Trace the call site.** "What if this is null?" is a finding only when a caller can pass null. Reviewers work from a diff; you can follow the chain.
+- **"I'd have done it differently" isn't a finding** unless it shows a concrete problem with the current code.
+- **Missing context**: a finding on code the diff didn't touch, on a pattern the rest of the codebase uses, or recommending an approach that conflicts with a constraint you know about, is usually the reviewer not knowing.
+- **Premature abstraction**: an extraction is worth it only when the code needs to change in a second way.
+- **Nitpick gravity**: a report of only nits means the code is probably fine. Say so.
+- **The bar**: a bar-guard finding is Act on unless the contract asks for the lower bar.
+
+Be slowest to dismiss security and correctness findings, and findings two axes raised independently.
+
+A finding about code outside the ticket's scope, such as a bug the diff didn't introduce, becomes a new `needs-triage` issue, linked from the report, instead of a bucket entry.
+
+**Done when** the chat, before any fix, lists the four buckets under their names (Act on, Consider, Noted, Dismissed), with every finding from every report in one of them or in a filed issue.
+
+## 6. Act
+
+Make one fix commit per Act on finding, simplifications included. Every fix is **one change, then the tests** for the code it touched; on red, revert it and move the finding to Consider with why.
+
+- **A simplification**, a structural fix included, keeps behaviour exactly, touches only what the diff touched, and leaves the tests as they are. One that needs a test changed moves to Consider: it changes behaviour.
+- **A structural finding** gets the structural fix the finding names.
+- **A fix that adds behaviour**, such as a requirement Spec found missing, goes test first with `tdd`.
+- **A bar fix** restores the bar: the test runs again, the checker speaks again, the stale doc tells the truth.
+
+Then run the project's full check, the one its testing doc names. A red check is fixed or its cause reverted before you go on.
+
+**Risk cycle**: when Act on held Risk findings, run the Risk axis again in a fresh subagent on the new diff, then sort and act on what it returns. Three cycles is the bound. After the third with Risk findings still in Act on, stop and escalate to the dev with them; under `bq:effort` that stop is a Runner gate.
+
+**Done when** `git log` shows one fix commit per Act on finding, the full check's last run, after the last commit, is green, and the last Risk run returned no Act on finding or the dev has the escalation.
+
+## 7. Report
+
+Load `technical-writing` for the prose. The bucket names are the report's headings, word for word: `bq:implement` and `pr` find Consider and Noted by them. Report:
+
+- the fixed point and the contract;
+- the axes that ran, and why Risk did or didn't;
+- **Act on**: each finding with its fix commit's SHA;
+- **Consider** and **Noted**, each finding with its location and rationale;
+- **Dismissed**, each with its reason, in the chat only;
+- the issues filed, with links;
+- the full check's result;
+- **Not done**: every step you skipped or did differently, with why.
+
+Consider and Noted belong to the ticket. Called from `bq:implement`, hand the report back: it puts them in the ticket's closing comment, and `pr` gathers them into Noted in review. Run by hand, post the report, Dismissed left out, as one comment on the ticket step 2 found.
+
+**Done when** the report is in the chat with every item, its Not done list included; run by hand with a ticket, it's also a comment on that ticket.

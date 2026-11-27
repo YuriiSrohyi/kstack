@@ -1,0 +1,5 @@
+interface:
+  display_name: "Retro"
+  short_description: "Turn a session's lessons into checks and docs"
+policy:
+  allow_implicit_invocation: false

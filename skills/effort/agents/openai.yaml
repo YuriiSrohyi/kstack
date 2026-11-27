@@ -1,0 +1,5 @@
+interface:
+  display_name: "Effort"
+  short_description: "Run one whole Effort, from an idea or an issue to a healthy deploy"
+policy:
+  allow_implicit_invocation: false

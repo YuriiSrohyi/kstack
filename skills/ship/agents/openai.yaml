@@ -1,0 +1,3 @@
+interface:
+  display_name: "Ship"
+  short_description: "Run an Effort's tail, from full Verify to a healthy deploy"

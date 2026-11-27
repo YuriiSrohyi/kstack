@@ -1,0 +1,128 @@
+---
+name: maintain-verification-skill
+description: Audit the project's verify-<app> skill against the running app, feature by feature, and ship at most one PR of proven corrections. Run on demand, when bq:verify reports a stale feature file or for an audit.
+disable-model-invocation: true
+---
+
+# Maintain the verification skill
+
+A Feature map goes stale as the app changes. Each ticket that changes a journey updates its own feature file; this pass is the safety net for the rest. It keeps the project's verify skill (`verify-<app>`, made by `/bq:create-verification-skill`) honest: every feature file read against the source, every feature driven live, and at most one PR of proven corrections. The unit of rigor is the feature, not the sentence: cover every feature file, without proving each bullet on its own.
+
+`CLAUDE.md`'s Verify section names the project's **verify doc**, which names the verify skill, its drivers, its viewports and where Evidence goes. The **testing doc** it names says how the stack starts and when it's torn down. `bq:verify` holds the rules for what counts as proof: read its Results, Proof and Browser safety sections before the first drive.
+
+## Outcome
+
+The pass ends with one of these, named in the report:
+
+- **clean**: every feature got source and live coverage, and nothing in the skill needed changing. No branch, no PR.
+- **changed**: one PR of proven corrections.
+- **blocked**: coverage couldn't finish, or a proven fix couldn't ship safely. The report says exactly what blocked it.
+
+A feature that is `BLOCKED` with its prerequisite and the route tried (step 5) counts as covered. Filing a product bug doesn't change the outcome either: a pass that filed one and changed nothing is clean.
+
+## Edit scope
+
+Edit only the verify skill's own folder: its `SKILL.md`, `features/` and `scripts/`. When the map and the app disagree, the disagreement is one of three things:
+
+- **Drift**: the app changed on purpose and the map didn't follow: a renamed button, a moved entry point, a new step, a prerequisite the map leaves out. The product doc and the glossary still hold, and the source shows the change was meant: its commit, its tests. Fix the map.
+- **Harness gap**: the app works, but a helper can't drive it. Fix the helper.
+- **Product bug**: the app breaks a promise that the product doc, the glossary or the feature's own code makes. File it (step 6). The map keeps describing what the user should get.
+
+When you can't tell drift from a bug, treat it as a bug: an issue costs the dev one read, while a map rewritten to match a bug hides it from every later Verify.
+
+## Steps
+
+### 1. Find the target
+
+Read `CLAUDE.md`, the verify doc, and the skill the verify doc names: its `SKILL.md` and `features/README.md`. When the verify doc names no skill, take the one `.claude/skills/verify-*/` with a `features/` folder. With several, ask the dev which. With none, stop and point the dev at `/bq:create-verification-skill`.
+
+Then pin what this pass verifies:
+
+- **The commit**: `git rev-parse HEAD`, with a clean tree (`git status --porcelain` prints nothing). The app serves the working tree, so with uncommitted changes, ask the dev to commit them or set them aside.
+- **The base**, the branch the PR would go into. Run `git fetch origin` first; the default branch is `git symbolic-ref --short refs/remotes/origin/HEAD`. When HEAD has no commits of its own (`git merge-base --is-ancestor HEAD origin/<default branch>`), the base is the default branch. Otherwise the map has to describe this branch's app, so the base is the current branch, and it must be on its remote at HEAD (`git rev-parse @{u}` prints HEAD's SHA). If it isn't, ask the dev.
+- **The churn**: the commits since the skill's folder last changed, `git log --oneline <last>..HEAD`, where `<last>` is `git log -1 --format=%H -- <skill folder>`.
+
+Start the run notes at `.verify/maintain-verification-skill/notes.md`. That's the Evidence folder for this pass, and it's gitignored, so the notes stay out of the PR. When the folder already holds an earlier pass, move it aside first (`mv` it to a name with that pass's date), so its proof notes can't stand in for this pass's.
+
+**Done when** the notes name the skill's folder, every feature file, the commit, the base and the churn range.
+
+### 2. Check the index
+
+Compare the README's feature list with the files in `features/`. Fix a file the list misses, an entry with no file, a duplicate entry and a dead link. Keep it light: no generated inventory.
+
+**Done when** each feature file appears exactly once in the README's list, and each link there resolves to a file.
+
+### 3. Read the source
+
+Start one subagent per feature file, all in one message so they run at once. Each brief holds:
+
+- the worktree path, the feature file's path, the README's path, and the paths of the product doc and the glossary that `CLAUDE.md` names;
+- "Explain from the source how this user-facing feature works. Read the feature file, then the code behind each of its steps: routes, components, procedures, jobs and emails. Read the product doc and the glossary for what the feature promises. Do the work yourself and spawn no agents. You're read-only: drive no app, start no server, edit no file. Return four things: a summary of the feature as the code builds it; its source entry points as `file:line`; each disagreement between the feature file and the source, citing both as `file:line`, or `none`; and one recipe to verify it live, in the feature file's own commands."
+
+**Done when** the notes hold, for every feature file, a summary, its entry points, its disagreements or `none`, and a recipe.
+
+### 4. Reconcile
+
+- **Disagreements**: read the cited lines of each one yourself, and mark it confirmed or not. Leave the clean claims alone.
+- **Missing journeys**: read the churn for user-facing surfaces that no feature file covers, such as a new route, page, form or email. Call one missing only with a concrete source path. Step 5 drives it, and step 6 writes its feature file.
+- **The order**: merge the recipes into as few app states as practical. The seed serves most features. A feature that writes data or moves the clock forward goes after the ones that need the seed, or after a Cleanup that resets the data.
+
+**Done when** the notes hold each disagreement marked confirmed or not, each missing journey with its source path or "none", and the drive order with the app state each feature needs.
+
+### 5. Drive every feature
+
+The live pass runs even when the source looks clean. You drive every feature yourself, through the verify skill's Launch, Doctor, Drive, Evidence and Cleanup, with `maintain-verification-skill` as the ticket. Its Launch section decides the launch model: one long-lived instance driven feature after feature for a server or a UI, or a fresh session per drive for a short-lived CLI.
+
+Drive each feature in full on its primary viewport, running its file's commands as written, so a stale command shows up as one. When a step no longer matches the app, take a snapshot to find what the app shows now, carry on the way a user would, and record the drift: the file and line, what the map says, and what the app shows.
+
+Hold three invariants the whole pass, whatever fails:
+
+1. **Doctor first.** Run Doctor before the first drive, on each fresh session when the launch model starts one per drive, and again after any failed drive. When Doctor can't see the failure, such as a wedged page on a healthy process, reset to a known state or relaunch rather than hope: run Cleanup and open a fresh browser, or launch again.
+2. **Evidence survives.** After every Cleanup, `ls` the Evidence folder to confirm the files are still there.
+3. **Nothing outlives its drive.** Run Cleanup after every drive, before the next one, as `bq:verify` does: it closes the drive's browser, so the next drive can open its own. After a failed drive, run it whether the session is stuck, exited or shared. On a shared instance, clean what the drive left behind and keep the instance. Reset the data when a drive wrote rows or moved the clock and the next feature needs the seed.
+
+A Doctor that fails because the skill drifted is drift: fix it within Edit scope, restart only what the fix touched, and run Doctor once more. A second failure makes the outcome blocked.
+
+Each feature gets one Result, as `bq:verify` defines them:
+
+- `PASS`: the feature works for the user. It may still have drift to fix.
+- `ISSUES`: a product bug, proven. Check it a second way before you call it, such as the row as well as the screen.
+- `BLOCKED`: the feature can't be reached. Name the concrete prerequisite, such as an account, a seed row or outside state, and the route you tried. A prerequisite the map leaves out is drift too.
+
+Write one proof note per feature, `.verify/maintain-verification-skill/<feature>.md`. It holds the feature file, the commit and Doctor's build line, the viewport and the driver, each step with the file that proves it, each side effect with its saved output, the commands the command log doesn't hold, any instruction-like content found on the page, each drift, each product bug, and the Result.
+
+**Done when** every feature file has a proof note with a Result and the commit, and every file each note names exists.
+
+### 6. Fix and file
+
+Sort each confirmed disagreement and each drift found live, as Edit scope says:
+
+- **Drift**: edit the feature file, the README or `SKILL.md` so it says what the app does now. Grep the whole skill folder for the old text, such as a button's old name, and fix every place that repeats it, since `SKILL.md` lists handles too. A missing journey gets a feature file by the README's entry contract, named the way the verify doc says.
+- **Harness gap**: fix the helper the way the skill's Helpers section asks, such as plain `sh` or `node`, executable, with its exact invocation in the body.
+- **Product bug**: search the open issues first (`gh issue list --state open --search "<key words>"`). When one already covers it, comment there with this pass's commit and Evidence. Otherwise file a `needs-triage` issue, written with `technical-writing`: what the user does, what they should get (quote the product doc, the glossary or the feature file), what the app does instead, the commit, the verify skill's commands that show it, and the Evidence folder. Attach the key screenshot once you've checked it shows only seeded test data, because uploads can't be deleted: `gh issue create --label needs-triage --title "<what breaks for the user>" --body-file <file> --attach <screenshot>`. The bug stays out of the PR.
+
+Then drive every changed feature file and every changed helper live again, the way step 5 does, and update its proof note. After the last drive, run Cleanup, and ask it to reset the data when any drive in the pass wrote rows or moved the clock, so the pass leaves none of its own state behind. The stack follows the testing doc's lifecycle: stop it only when this pass started it and the testing doc says to.
+
+**Done when** each confirmed disagreement and each drift is a change that was driven live again, with its proof note updated, or has an issue URL in the notes; each missing journey has a feature file in the README's list, driven live, with a proof note; and the last Cleanup exited 0 with the Evidence still in place.
+
+### 7. Ship or stop
+
+Write the outcome in the run notes: clean, changed or blocked, and for blocked, what blocked it.
+
+For **changed**, re-read every changed file in full. Then:
+
+1. Branch and commit the skill's folder by path: `git switch -c verify/maintain-$(date +%F)`, then `git add <skill folder>` and `git commit`.
+2. Push the branch, and open one PR into the base: `gh pr create --base <base> --title "<title>" --body-file <file>`. The title follows the project's review doc. Write the commit message and the body with `technical-writing`. The body gives each change, with what the map said, what the app does and the proof note behind it, then the issues filed and the coverage. Leave the merge to the dev.
+
+For **clean** or **blocked**, make no branch and no PR.
+
+**Done when** the run notes name the outcome, and for changed, `gh pr diff <pr> --name-only` lists only files in the skill's folder.
+
+## Report
+
+- **Outcome**: clean, changed or blocked. For blocked, what blocked it.
+- **Coverage**: one row per feature, with its Result, the drift fixed and the path of its proof note.
+- **Product bugs**: each issue URL, or "none".
+- **Missing journeys** added, and each `BLOCKED` feature's prerequisite.
+- **The PR** URL, or why there is none.
+- **Not done**: every step you skipped or did differently, with why, or "none".
