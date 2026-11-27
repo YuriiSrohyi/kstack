@@ -40,7 +40,7 @@ How a `planned` entry becomes `live`, and how a change to kstack is proven. Ever
   - **A case loads the working copy**, the files in the branch being proven: `claude --plugin-dir <the branch's folder>` in a `claude -p` child. The installed copy is `main`, so it can't prove a branch before the merge. Every proof after v1 loads the working copy too.
   - **The v1 build's four scenario runs load the installed copy**: Hands-on, Unattended, One-command, and Land with a good and a bad deploy. They run after `claude plugin update kstack@kstack` at the end of [Catch-up with bq](https://github.com/YuriiSrohyi/kstack/issues/34).
 - **The fixture project**, `YuriiSrohyi/kstack-fixture`, is where every run happens. Its `cases/README.md` holds the standing cases, the plants and the notes on driving a run. `scripts/case.sh <name>` files a standing case, and `scripts/plant/<name>.sh` sets up a plant and `--reset` undoes it.
-- **The Test run section** of the build issue lists the cases. Each one has:
+- **The Test run section** of the issue that the PR works, such as the build issue, lists the cases. Each one has:
   - the Case and the prompt a dev would type;
   - **Driven by**:
     - `worker`: a `claude -p` child that the fixture's `scripts/drive.sh` starts with `--plugin-dir` in a fresh fixture worktree: `scripts/drive.sh start --plugin-dir <the branch's folder> <stage> <prompt-file>`. The stage keeps the folder, so `scripts/drive.sh answer` loads the same copy. The script's header has its other commands. An Orca worker can't take `--plugin-dir`, because `orca worktree create` has no option that passes it, so an Orca worker never drives a case.
@@ -54,7 +54,7 @@ How a `planned` entry becomes `live`, and how a change to kstack is proven. Ever
   - A check's Result is its worst clause's: `FAIL`, then `NOT PROVEN`, then `PASS`. Every miss the judge found goes beside the Result, such as a target missed in 3 of 15 rounds.
   - The driver posts the judge's Results as given, with any disagreement below them. The dev settles it in person: a session answering as the dev doesn't.
   - One run with every check `PASS` passes the case. A failing check gets a fix to the skill, and that case runs again. A `NOT PROVEN` check gets a case or plant that reaches it, and the case or the whole scenario runs again, or the dev, in person, drops the clause. There are no repeated runs for statistics.
-  - Each case gets one comment on the issue that the PR works, such as the build issue: its Result, the session id, and links to the fixture issue or PR.
+  - Each case gets one comment on that issue: its Result, the session id, and links to the fixture issue or PR.
 - **Adopts** get a load check: `kstack:<name>` resolves, and a bare-name call from another skill reaches kstack's copy. Their behaviour is proven where other skills use them.
 - **Live**: the build PR flips Status to `live` once every case has passed, and it merges on the dev's yes.
 - **Proof after v1** is sized to the change:
