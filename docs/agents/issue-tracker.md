@@ -1,0 +1,109 @@
+# Tracker: GitHub Issues
+
+Specs, tickets and Efforts for kstack live as issues in `YuriiSrohyi/kstack`. Every operation runs through the `gh` CLI, which infers the repo from `git remote -v` inside a clone. Write a multi-line body or comment to a file and pass it with `--body-file`. `gh` 2.99 or later is needed for `--attach`.
+
+## Create
+
+`gh issue create --title "<title>" --body-file <file>`. It prints the issue's URL. The id is the number, `#<n>`, and a branch starts with it: `<n>-<short-name>`.
+
+## Read
+
+`gh issue view <n> --json number,title,body,state,stateReason,labels,assignees,comments,url`. The parent is in `gh api repos/{owner}/{repo}/issues/<n>/parent` (a 404 means none).
+
+## Edit
+
+`gh issue edit <n> --body-file <file>` replaces the body.
+
+## Children
+
+- **Make a ticket a child**: `gh issue create --parent <effort> ...`, or `gh issue edit <effort> --add-sub-issue <ticket>` afterwards. With an older `gh`: `gh api --method POST repos/{owner}/{repo}/issues/<effort>/sub_issues -F sub_issue_id=<ticket's database id>`, where the database id is `gh api repos/{owner}/{repo}/issues/<ticket> --jq .id`.
+- **List an Effort's tickets**, open and closed: `gh api repos/{owner}/{repo}/issues/<effort>/sub_issues`.
+
+## Comment
+
+`gh issue comment <n> --body-file <file>`. GitHub records the time and the author. A comment the run posts starts with its own bold marker, such as `**Parked:` or `## Checkpoint`, so a later comment can tell the run's from the dev's. Refer to a comment by its URL.
+
+## Claim
+
+- **Take**: `gh issue edit <n> --add-assignee @me`, as the session's first write.
+- **Read who holds it**: `gh issue view <n> --json assignees`.
+- **Release**: `gh issue edit <n> --remove-assignee @me`, then read the assignees back.
+
+A ticket assigned to someone else is theirs: leave it.
+
+## Close
+
+- **Done**: `gh issue close <n>`, or `gh issue close <n> --comment "<text>"`.
+- **Dropped**: `gh issue close <n> --reason "not planned"`.
+- **Reopen**: `gh issue reopen <n>`.
+- **Which kind**: `gh issue view <n> --json state,stateReason`. `COMPLETED` is done. `NOT_PLANNED` and `DUPLICATE` are dropped.
+
+## Triage labels
+
+The five state roles use the default label names, and all five exist in the repo:
+
+| Role | Label | Meaning |
+|---|---|---|
+| `needs-triage` | `needs-triage` | The maintainer needs to evaluate this issue |
+| `needs-info` | `needs-info` | Waiting on the reporter for more information |
+| `ready-for-agent` | `ready-for-agent` | Fully specified, ready for an agent |
+| `ready-for-human` | `ready-for-human` | Needs a person to do it |
+| `wontfix` | `wontfix` | Will not be actioned |
+
+- **Set or clear a role**: `gh issue edit <n> --add-label <label>` / `--remove-label <label>`.
+- **The `parked` mark** is the `parked` label: `gh issue edit <n> --add-label parked` to set, `--remove-label parked` to clear, and `gh issue view <n> --json labels` to read.
+
+## Blocking
+
+GitHub's native issue dependencies.
+
+- **Add**: `gh api --method POST repos/{owner}/{repo}/issues/<ticket>/dependencies/blocked_by -F issue_id=<blocker's database id>`. The database id is `gh api repos/{owner}/{repo}/issues/<blocker> --jq .id`, not the number or the `node_id`. The blocker can belong to another Effort.
+- **Remove**: `gh api --method DELETE repos/{owner}/{repo}/issues/<ticket>/dependencies/blocked_by/<blocker's database id>`.
+- **Read**: `gh api repos/{owner}/{repo}/issues/<ticket>/dependencies/blocked_by` lists the blockers. `issue_dependencies_summary.blocked_by` on the issue counts the open ones. A ticket is unblocked when every blocker is closed.
+
+## Effort state
+
+`skills/effort/scripts/state.sh <effort> [<effort branch>]`, run in the Effort worktree. It reads the tracker through GraphQL and prints the JSON that `state.jq` reads.
+
+## Attachments
+
+`gh issue comment <n> --body-file <file> --attach <file>`, one `--attach` per file. A file is capped at 10 MB, and an upload can't be deleted.
+
+## List and search
+
+`gh issue list --state open --json number,title,labels,assignees`, with `--label <label>`, `--state closed|all` and `--search "<words>"` as needed.
+
+## Category label
+
+`bug` and `enhancement`: `gh issue edit <n> --add-label bug`.
+
+## Shareable link
+
+The issue's URL: `gh issue view <n> --json url --jq .url`. The repo is private until [Open the repo](https://github.com/YuriiSrohyi/kstack/issues/40), so only collaborators can open it.
+
+## PR link
+
+The PR body carries `Closes #<effort>`. The merge closes the Effort.
+
+## Source item
+
+None: kstack's work starts in this tracker. There is no other team tracker.
+
+## Follow-ups
+
+`gh issue create --title "<title>" --body-file <file> --label needs-triage`, linking the PR or issue that found it.
+
+## PRs as a request surface
+
+No. A PR in this repo is the maintainer's own change, never a feature request.
+
+## Wayfinding operations
+
+Used by `kstack:wayfinder`. The **map** is a single issue, with **child** issues as tickets.
+
+- **Map**: an issue labelled `wayfinder:map`, holding the Notes, Decisions-so-far and Fog body: `gh issue create --label wayfinder:map`.
+- **Child ticket**: a sub-issue of the map, as Children says, labelled `wayfinder:<type>` (`research`, `prototype`, `grilling` or `task`). Once claimed, it is assigned to the driving dev.
+- **Blocking**: native dependencies, as Blocking says.
+- **Frontier**: the map's open sub-issues, minus any with an open blocker (`issue_dependencies_summary.blocked_by > 0`) or an assignee. The first in map order wins.
+- **Claim**: `gh issue edit <n> --add-assignee @me`, the session's first write.
+- **Resolve**: `gh issue comment <n> --body-file <answer>`, then `gh issue close <n>`, then add a pointer, the gist and the link, to the map's Decisions-so-far.
