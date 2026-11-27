@@ -22,10 +22,10 @@ How to read a row:
 | `scope` | Product doc | the whole doc | an idea | the actors and principles the idea touches |
 | `scope` | Glossary | the whole doc | an idea | the terms the idea uses |
 | `scope` | ADRs | the whole doc | an idea | the decisions in the area |
-| `scope` | Tracker doc | Create, Read, Edit, Triage labels | the one-issue route, or an upgrade | filing the issue with `ready-for-agent`, and editing it until its check passes |
+| `scope` | Tracker doc | Create, Read, Edit, Claim, Triage labels | the one-issue route, or an upgrade | filing the issue unassigned with `ready-for-agent`, and editing it until its check passes |
 | `scope` | Dependencies doc | Pins, Finding upgrades, Reach, Guard, Fix forward | an upgrade or a security alert | listing what is outdated and shaping the upgrade issues |
 | `scope` | Testing doc | Checks | an upgrade of dev tooling | its Verify: line, which names the full check |
-| `scope` | Verify doc | Verify skill, Viewports | an upgrade of a cross-cutting dependency | its Verify: line over the whole feature map |
+| `scope` | Verify doc | Verify skill, Viewports | an upgrade | its Verify: line by reach: the features that import the dependency, or the whole feature map on every viewport |
 | `scope` | Review-and-land doc | Risk list | an upgrade or a security alert | marking an override's issue important |
 | `to-spec` | Product doc | the whole doc | always | the actors, and each user story's actor |
 | `to-spec` | Glossary | the whole doc | always | the spec's terms |
@@ -39,7 +39,7 @@ How to read a row:
 | `to-tickets` | ADRs | the whole doc | always | the decisions in the area |
 | `to-tickets` | Local notes | the whole doc | always | the code rules that name the collision points |
 | `to-tickets` | Coding standards | the whole doc | always | the collision points the code rules' docs name |
-| `to-tickets` | Tracker doc | Read, Create, Edit, Children, Blocking, Triage labels | always | reading the spec, filing the tickets as its children with their edges and `ready-for-agent`, and editing a ticket with a gap |
+| `to-tickets` | Tracker doc | Read, Create, Edit, Children, Blocking, Claim, Triage labels | always | reading the spec, filing the tickets unassigned as its children with their edges and `ready-for-agent`, and editing a ticket with a gap |
 | `to-tickets` | Verify doc | Driving the app | always | the seed records each Verify: line names |
 | `agent-ready` | Verify doc | Verify skill, Driving the app | always | which skill proves a Verify: line, and where the seed lives |
 | `agent-ready` | Testing doc | Local stack | a count read from a freshly seeded stack | starting the stack |
@@ -59,9 +59,10 @@ How to read a row:
 | `wayfinder` | Tracker doc | Claim, Comment, Close | working through the map | claiming and resolving a ticket |
 | `wayfinder` | Review-and-land doc | PR | a research ticket | its `research/<name>` branch |
 | `implement` | Local notes | the whole doc | always | the code rules |
+| `implement` | Coding standards | the whole doc | always | the code rules in the docs `CLAUDE.md` names |
 | `implement` | Testing doc | Layers, Checks, Local stack | always | the loop's commands, the full check, and starting the stack |
 | `implement` | Tracker doc | Read, Claim, Comment, Attachments, Close, Triage labels, Blocking, PR link | always | claiming the ticket, parking it, the closing comment with its Evidence, and closing it |
-| `implement` | Tracker doc | Follow-ups | it notices work outside the ticket | filing it as `needs-triage` |
+| `implement` | Tracker doc | Follow-ups, Create, Triage labels | it notices work outside the ticket | filing it as `needs-triage` |
 | `implement` | Review-and-land doc | Risk list | always | the flags in the closing comment |
 | `implement` | Review-and-land doc | PR, Merge | always | the Effort branch's name, and the base branch it merges in |
 | `implement` | Dependencies doc | Pins, Reach, Guard, Fix forward | an upgrade ticket | bumping each pin in its one place, its Verify by reach, and the release-age guard |
@@ -76,10 +77,10 @@ How to read a row:
 | `code-review` | Testing doc | Checks | always | the full check after the fixes |
 | `code-review` | Tracker doc | Read | a ticket is passed, or the commits name an issue | the spec for the Spec axis, and its parent |
 | `code-review` | Tracker doc | Comment | run by hand on a ticket | posting the report |
-| `code-review` | Tracker doc | Follow-ups | a finding outside the diff | filing it as `needs-triage` |
+| `code-review` | Tracker doc | Follow-ups, Create, Triage labels | a finding outside the diff | filing it as `needs-triage` |
 | `code-review` | Dependencies doc | Pins, Guard, Fix forward | the diff changes a lockfile or a pin | the dependency branch of the Standards axis |
 | `code-review` | Glossary | the whole doc | always | finding a doc the diff made wrong |
-| `code-review` | Review-and-land doc | Merge | no fixed point given | the base branch it reviews since |
+| `code-review` | Review-and-land doc | Merge | "since the branch point" with no base named | the base branch it reviews since |
 | `verify` | Verify doc | Verify skill, Driving the app, Viewports, Evidence, Keeping it current | always | the verify skill's path, the drivers, the viewports, what to capture, and who updates a feature file |
 | `verify` | Tracker doc | Read | a light or full run | the ticket's Verify: line, or the spec's How we'll verify |
 | `verify` | Tracker doc | PR link | a full run | the Effort issue and its PR |
@@ -90,7 +91,7 @@ How to read a row:
 | `create-verification-skill` | Product doc | the whole doc | always | the users, their screens and the seeded accounts |
 | `create-verification-skill` | Glossary | the whole doc | always | the feature files' names |
 | `create-verification-skill` | Review-and-land doc | Production smoke | the verify doc gives the skill a production smoke | the smoke's lines |
-| `create-verification-skill` | Review-and-land doc | PR | always | the branch it commits the skill on |
+| `create-verification-skill` | Review-and-land doc | PR, Merge | always | the branch it commits the skill on, off the default branch |
 | `maintain-verification-skill` | Verify doc | Verify skill, Driving the app, Viewports, Evidence, Keeping it current | always | the skill to maintain, its drivers, its viewports and its Evidence |
 | `maintain-verification-skill` | Testing doc | Local stack | always | when the stack starts and is torn down |
 | `maintain-verification-skill` | Product doc | the whole doc | always | what a feature promises, to tell drift from a product bug |
@@ -130,18 +131,21 @@ How to read a row:
 | `handoff` | Glossary | the whole doc | always | the note's terms |
 | `ketchup` | Tracker doc | Read | always | the current state of each issue |
 | `prototype` | Tracker doc | Comment | a prototype for an issue | the pointer to the prototype's branch |
+| `prototype` | Review-and-land doc | Merge | always | the default branch the prototype stays out of |
 | `blast-radius` | Tracker doc | Read, PR link | always | the PR's ticket |
 | `blast-radius` | Dependencies doc | Pins | always | the pinned version of a library the change calls |
 | `blast-radius` | Review-and-land doc | Merge | always | the merge method, for whether a revert undoes the change |
 | `source-driven-development` | Dependencies doc | Pins | always | the exact version the lockfile pins |
 | `source-driven-development` | Review-and-land doc | Merge | always | the merge method, for what the merged history keeps |
+| `source-driven-development` | Testing doc | Checks | always | the build and tests that end the change |
+| `benchmark-checklist` | Testing doc | Checks | a change to keep or revert | the tests that must stay green |
 | `upstream` | Tracker doc | Create, Triage labels | always | filing `needs-triage` issues |
 | `upstream` | Review-and-land doc | PR, Merge | always | its branch, its PR's body, and the base branch |
 | `retro` | Coding standards | the whole doc | always | the guardrails, and where a judgement-call lesson goes |
 | `retro` | Local notes | the whole doc | always | the guardrails, and where a lesson goes |
-| `retro` | Testing doc | Checks | always | the check command a lesson can add to |
-| `retro` | Tracker doc | Read, List and search, Follow-ups | always | the session's issues, and filing work too big for the session |
-| `retro` | Review-and-land doc | PR, Merge | always | its branch off the default branch, and its PR's body |
+| `retro` | Testing doc | Layers, Checks, Local stack | always | the guardrails it holds, and the check command a lesson can add to |
+| `retro` | Tracker doc | every heading | always | the guardrails it holds, the session's issues, and filing work too big for the session |
+| `retro` | Review-and-land doc | Risk list, The important flag, PR, Merge, Healthy, Production smoke, Watch, Rollback, Land's record | always | the guardrails it holds, its branch off the default branch, and its PR's body |
 | `retro` | Verify doc | Verify skill, Driving the app, Viewports, Evidence, Keeping it current | always | the guardrails it holds |
 | `retro` | Dependencies doc | Pins, Finding upgrades, Reach, Guard, Fix forward | always | the guardrails it holds |
 | `retro` | Product doc | the whole doc | always | the guardrails it holds |
