@@ -89,7 +89,7 @@ Ask for a yes, or for corrections. The dev can answer an Open heading now, or le
 
 ### 5. Write
 
-Write each file as the draft showed it, word for word with the dev's corrections in: the dev said yes to that text. Then run `sh "${CLAUDE_PLUGIN_ROOT}/scripts/index.sh"` from the repo root and read that its output names the Local home and links `.scratch`. Create the labels the draft listed. For local files, create the `tracker/` folder as [TRACKER.md](TRACKER.md) says.
+Write each file as the draft showed it, word for word with the dev's corrections in, and with the template's text under each heading the draft only named: the dev said yes to that text. Then run `sh "${CLAUDE_PLUGIN_ROOT}/scripts/index.sh"` from the repo root and read that its output names the Local home and links `.scratch`. Create the labels the draft listed. For local files, create the `tracker/` folder as [TRACKER.md](TRACKER.md) says.
 
 **Done when** every file in the draft exists with its content, `.scratch` links to the Local home, and each label in the draft shows in `gh label list`.
 
