@@ -1,0 +1,19 @@
+{
+  "description": "Print kstack's routing lines and the project's index at the start of each session and subagent.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/index.sh\"" }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/index.sh\" SubagentStart" }
+        ]
+      }
+    ]
+  }
+}
