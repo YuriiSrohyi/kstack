@@ -136,11 +136,13 @@ A ticket's Evidence stays in `.scratch/verify/<ticket id>/`. The comment names t
 
 ## List and search
 
-A scan of the tracker folder, open items outside `done/`:
+A scan of the tracker folder. `done/` holds closed Efforts, so a search for open items leaves it out:
 
-- **By state**: `grep -rl '^State: open' .scratch/tracker/ --include='*.md'`.
-- **By label**: `grep -rl '^Label: needs-triage' .scratch/tracker/ --include='*.md'`.
-- **By text**: `grep -rli '<words>' .scratch/tracker/ --include='*.md'`.
+- **By state**: `grep -rl --include='*.md' --exclude-dir=done '^State: open' .scratch/tracker/`.
+- **By label**: the open items, piped through `xargs -r grep -l '^Label: needs-triage'`.
+- **By text**: the open items, piped through `xargs -r grep -li '<words>'`.
+
+To search closed items too, write `^State: done` or `^State: dropped`, and drop `--exclude-dir=done`.
 
 ## Category label
 
