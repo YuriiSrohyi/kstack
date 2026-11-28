@@ -1,0 +1,56 @@
+# The check
+
+Read when `/kstack:setup` runs in a repo that is already set up. It takes the place of the full form's steps 3 to 5. Step 2's reading still runs, for what the repo shows today.
+
+The check adds what is missing, shows what no longer matches, and lists the Open headings again. Every written answer stays as it is until the dev says yes to a change.
+
+## 1. Read what is written
+
+Read the index in each home: the Local home's `index.md`, and the `## kstack` section of `CLAUDE.md` or `AGENTS.md`. A doc in both homes is read from the Local home, which wins. Read each doc the index names. The home of the written docs is the home for anything you add.
+
+**Done when** you hold every index line and every written shaped doc, with its path.
+
+## 2. Find what is missing
+
+- **A doc**: a shaped doc that no index names, or whose file is gone. Fill it as the full form's step 2 says. A missing tracker doc needs the tracker question first, as the one-doc form asks it.
+- **A heading**: a heading in a template that the written doc lacks, such as one that a newer kstack added. Fill it the same way, and place it where the template puts it.
+- **An index line**: a Project doc with no line, such as an own doc the repo has gained.
+
+**Done when** every template heading and every index line is either in place or on your list of additions.
+
+## 3. Find what no longer matches
+
+Check each written answer against the repo, by reading:
+
+- **A command** a doc names: the script is still in `package.json` or the Makefile, and the file it runs still exists. A doc names `pnpm test` and the `test` script is gone: that no longer matches.
+- **A path** a doc or the index names: the file or folder is still there. A doc the index names that was moved: that no longer matches. An own doc marked "(not written yet)" that now exists gets its mark dropped.
+- **A fact**, such as the merge method or the default branch, against the read-only `gh` calls.
+- **The tracker doc**: its eight core headings, as [TRACKER.md](TRACKER.md), The core headings, says. A tracker doc came from a template when its text under the title matches that template's opening paragraph. A refused doc stays as it is.
+
+For each, write the proposed fix: the new line, with what you found that backs it. A stale command whose replacement the repo doesn't show becomes Open, with where you looked.
+
+**Done when** each answer that names a command, a path or a fact is either confirmed or on your list of fixes.
+
+## 4. Show the draft
+
+Show one message, as the turn's last reply:
+
+- **The additions**: each doc, heading or index line, with its text.
+- **The fixes**: each stale answer, what it says now, the fix and why.
+- **A refused tracker doc**: each missing core heading, and the template's text for it when there is one.
+- **The Open headings**, every one, with what each holds back, as the full form's step 4 says.
+- **The labels** a GitHub tracker still lacks.
+
+Ask for a yes, which can take some items and leave others.
+
+**Done when** the dev has answered. With nothing to add, nothing to fix and no label to create, the draft is the list of Open headings, and no yes is needed: go to step 6.
+
+## 5. Write what the dev took
+
+Write each addition and fix the dev said yes to, and create the labels they took. Leave every other line as it is. Then run `sh "${CLAUDE_PLUGIN_ROOT}/scripts/index.sh"` from the repo root.
+
+**Done when** each item the dev took is in its file, and nothing else in the docs changed.
+
+## 6. Report
+
+The full form's report: what it wrote, what is still Open, and what it created outside the docs, then the Not done list. Add the fixes the dev turned down, as still stale.

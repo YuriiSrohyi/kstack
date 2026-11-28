@@ -3,6 +3,7 @@
 # for kstack, the index of its Project docs. Run from anywhere inside the repo.
 #   scripts/index.sh                  plain text, for the SessionStart hook or a skill's Bash call
 #   scripts/index.sh <hook event>     the same text as that hook's additionalContext, in JSON
+#   scripts/index.sh --home           only this repo's Local home path, for kstack:setup; creates nothing
 # Set up means an index.md in the Local home, or a `## kstack` section in the repo's CLAUDE.md or
 # AGENTS.md. In a set-up repo it also makes the Local home folder, and the .scratch link to it in
 # this worktree, hidden through .git/info/exclude. In any other repo it creates nothing.
@@ -130,6 +131,12 @@ docs() {
     printf '%s\n' "$local_lines" | sed 's/^/L /'
   } | merge
 }
+
+if [ "$event" = --home ]; then
+  top="$(git rev-parse --show-toplevel 2>/dev/null)" || { echo "Not inside a git repo." >&2; exit 1; }
+  cd "$top" && printf '%s/.kstack/projects/%s\n' "$HOME" "$(key)"
+  exit 0
+fi
 
 out="$(stack; docs)"
 # Cut by the length the JSON form will have: a quote, a backslash or a tab doubles, a newline is \n.
