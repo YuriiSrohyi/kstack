@@ -44,7 +44,7 @@ Show one message, as the turn's last reply:
 
 Ask for a yes, which can take some items and leave others, or for corrections. The dev can also answer an Open heading now, or leave it.
 
-**Done when** the dev has answered the latest draft. A correction you can't fit in gets a new draft, shown the same way. With nothing to add, nothing to fix and no label to create, the draft is the list of Open headings, and no yes is needed: go to step 6. The report asks for an answer to any Open heading, and an answer that comes back is written as step 5 says.
+**Done when** the dev has answered the latest draft. A correction you can't fit in gets a new draft, shown the same way. With nothing to add, nothing to fix and no label to create, the draft is the list of Open headings, and no yes is needed: go to step 6.
 
 ## 5. Write what the dev took
 
@@ -54,6 +54,6 @@ Write each addition and fix the dev said yes to, word for word as the draft show
 
 ## 6. Report
 
-The full form's report: what it wrote, what is still Open, and what it created outside the docs, then the Not done list. Add the fixes the dev turned down, as still stale.
+The full form's report: what it wrote, what is still Open, and what it created outside the docs, then the Not done list. Add the fixes the dev turned down, as still stale. When step 4 came straight here, with no draft shown, the report also asks for an answer to any Open heading, which the dev can give or leave. Write an answer that comes back as step 5 says, then report what you wrote, what is still Open and the Not done list, and ask nothing more.
 
-**Done when** the report, its Not done list included, is the turn's last reply.
+**Done when** the report, its Not done list included, is the turn's last reply, and each answer the dev gave to its ask is in its file and in a report of its own.
