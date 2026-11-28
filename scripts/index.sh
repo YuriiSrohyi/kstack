@@ -129,8 +129,10 @@ docs() {
 }
 
 out="$(stack; docs)"
-if [ "$(printf '%s' "$out" | wc -c)" -gt "$max" ]; then
-  out="$(printf '%s\n' "$out" | awk -v max="$((max - 300))" '{ n += length($0) + 1; if (n > max) exit; print }')
+# Cut by the length the JSON form will have: a quote, a backslash or a tab doubles, a newline is \n.
+cut="$(printf '%s\n' "$out" | awk -v max="$((max - 300))" '{ n += length($0) + 2 + gsub(/[\\"\t]/, "&"); if (n > max) exit; print }')"
+if [ "$cut" != "$out" ]; then
+  out="$cut
 The index is cut short here, to fit what a hook can print. Read the rest in the Local home's \`index.md\` or the \`## kstack\` section of \`CLAUDE.md\` or \`AGENTS.md\`."
 fi
 

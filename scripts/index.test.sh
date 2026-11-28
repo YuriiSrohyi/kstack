@@ -160,4 +160,12 @@ out="$(cd "$tmp/long" && index)"
 printf '%s\n' "$out" | grep -q 'cut short' || fail "long: no note that the index was cut"
 printf '%s\n' "$out" | grep -q 'Prefer `kstack:<skill>`' || fail "long: lost the stack lines"
 
+# Quotes grow when the JSON escapes them, so the cut counts them twice.
+repo "$tmp/quotes" https://github.com/acme/quotes.git
+q='""""""""""'; { echo '## kstack'; i=0; while [ $i -lt 70 ]; do echo "- **Doc $i**: \`d.md\`. Read before $q$q$q$q$q$q."; i=$((i + 1)); done; } > "$tmp/quotes/CLAUDE.md"
+[ "$(wc -c < "$tmp/quotes/CLAUDE.md")" -lt 9000 ] || fail "quotes: the case is too long to test the escaping"
+json="$(cd "$tmp/quotes" && index SubagentStart)"
+[ "$(printf '%s\n' "$json" | wc -c)" -lt 10000 ] || fail "quotes: JSON over the cap"
+[ "$(printf '%s' "$json" | jq -r .hookSpecificOutput.additionalContext)" = "$(cd "$tmp/quotes" && index)" ] || fail "quotes: JSON text differs from the plain text"
+
 echo "ok: index.sh"
