@@ -84,7 +84,7 @@ It returns the id, `k<n>`, which is unique in the repo and safe in a branch name
 
 ## Read
 
-Find the file by its id with `find .scratch/tracker/ -name 'k<n>-*'`, and read it. The top lines give the state, the label, the park and the claim. The parent of a ticket is the `spec.md` of the folder it sits in. An Effort or a follow-up has no parent.
+Find the item by its id with `find .scratch/tracker/ -name 'k<n>-*'`, and read it. For an Effort, `find` returns its folder: read the folder's `spec.md`. The top lines give the state, the label, the park and the claim. The parent of a ticket is the `spec.md` of the folder it sits in. An Effort or a follow-up has no parent.
 
 ## Edit
 
