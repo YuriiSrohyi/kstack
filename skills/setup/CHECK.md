@@ -34,7 +34,7 @@ For each, write the proposed fix: the new line, with what you found that backs i
 
 ## 4. Show the draft
 
-With nothing to add, nothing to fix and no label to create, show no draft and go to step 6, which lists the Open headings. Otherwise show one message, as the turn's last reply:
+With nothing to add, nothing to fix, no refused tracker doc and no label to create, show no draft and go to step 6, which lists the Open headings. Otherwise show one message, as the turn's last reply:
 
 - **The additions**: each doc, heading or index line, with its text.
 - **The fixes**: each stale answer, what it says now, the fix and why.
@@ -54,6 +54,6 @@ Write each addition and fix the dev said yes to, word for word as the draft show
 
 ## 6. Report
 
-The full form's report: what it wrote, what is still Open, and what it created outside the docs, then the Not done list. Add the fixes the dev turned down, as still stale. When step 4 came straight here, with no draft shown, the report also asks for an answer to any Open heading, which the dev can give or leave. Write an answer that comes back as step 5 says, then give the full form's report again, for what you wrote, and ask nothing more.
+The full form's report: what it wrote, what is still Open, and what it created outside the docs, then the Not done list. Add the fixes the dev turned down, as still stale, and a refused tracker doc with each core heading it lacks. When step 4 came straight here, with no draft shown, the report also asks for an answer to any Open heading, which the dev can give or leave. Write an answer that comes back as step 5 says, then give the full form's report again, every part of it and the Not done list, with the answers you just wrote under what it wrote, and ask nothing more.
 
-**Done when** the report, its Not done list included, is the turn's last reply, and the answers the dev gave to its ask are in their files and in one follow-up report.
+**Done when** the report, its Not done list included, is the turn's last reply, and the answers the dev gave to its ask are in their files and in one more report, which is the last reply.
