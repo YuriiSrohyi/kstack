@@ -48,7 +48,7 @@ Ask for a yes, which can take some items and leave others.
 
 ## 5. Write what the dev took
 
-Write each addition and fix the dev said yes to, and create the labels they took. A tracker doc on local files that you add gets its `tracker/` folder, as [TRACKER.md](TRACKER.md) says. Leave every other line as it is. Then run `sh "${CLAUDE_PLUGIN_ROOT}/scripts/index.sh"` from the repo root.
+Write each addition and fix the dev said yes to, word for word as the draft showed it, and create the labels they took. A tracker doc on local files that you add gets its `tracker/` folder, as [TRACKER.md](TRACKER.md) says. Leave every other line as it is. Then run `sh "${CLAUDE_PLUGIN_ROOT}/scripts/index.sh"` from the repo root.
 
 **Done when** each item the dev took is in its file, and nothing else in the docs changed.
 
