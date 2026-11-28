@@ -136,7 +136,7 @@ One `### kstack:<name>` section per skill.
     - A second run shows its additions and fixes in one draft and writes the ones the dev takes. A refused tracker doc that came from a kstack template gets the template's text for the missing heading as the proposed fix.
 - **Not taken**: none
 - **Decided in**: [Setup skill](https://github.com/YuriiSrohyi/kstack/issues/12#issuecomment-7220267362); built in [Build kstack:setup](https://github.com/YuriiSrohyi/kstack/issues/25)
-- **Status**: planned
+- **Status**: live
 
 ### kstack:scope
 
