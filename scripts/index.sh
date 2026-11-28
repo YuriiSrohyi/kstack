@@ -101,7 +101,8 @@ docs() {
     link="\`.scratch\` in this worktree is not a link to it, so read each \`.scratch/\` path below under the Local home."
   else
     # A session and its subagents can start at once, so another run may have just made the link.
-    ln -s "$home" .scratch 2>/dev/null || [ "$(readlink .scratch 2>/dev/null)" = "$home" ] || link="\`.scratch\` could not be made here, so read each \`.scratch/\` path below under the Local home."
+    # -n keeps ln from following that link and making a second one inside the Local home.
+    ln -sn "$home" .scratch 2>/dev/null || [ "$(readlink .scratch 2>/dev/null)" = "$home" ] || link="\`.scratch\` could not be made here, so read each \`.scratch/\` path below under the Local home."
   fi
   exclude="$(git rev-parse --git-path info/exclude)"
   mkdir -p "$(dirname "$exclude")"

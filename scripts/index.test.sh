@@ -108,6 +108,17 @@ out="$(cd "$tmp/agents" && index)"
 printf '%s\n' "$out" | grep -qF '**Testing doc**: `docs/agents/testing.md`' || fail "AGENTS.md: section not read"
 [ -L "$tmp/agents/.scratch" ] && [ -d "$projects/acme/agents" ] || fail "AGENTS.md: no Local home or link"
 
+# Another run makes the .scratch link just before this run's ln: the link stands, and the Local home stays empty.
+repo "$tmp/race" https://github.com/acme/race.git
+printf '%s\n' "$section" > "$tmp/race/CLAUDE.md"
+mkdir "$tmp/race-bin"
+printf '#!/bin/sh\n"%s" -s "$2" "$3"\nexec "%s" "$@"\n' "$(command -v ln)" "$(command -v ln)" > "$tmp/race-bin/ln"
+chmod +x "$tmp/race-bin/ln"
+out="$(cd "$tmp/race" && PATH="$tmp/race-bin:$PATH" index)"
+printf '%s\n' "$out" | grep -qF '`.scratch` in this worktree links to it.' || fail "race: says the link wasn't made: $out"
+[ "$(readlink "$tmp/race/.scratch")" = "$projects/acme/race" ] || fail "race: .scratch doesn't link to the Local home"
+[ -z "$(ls -A "$projects/acme/race")" ] || fail "race: ln made a link inside the Local home: $(ls -A "$projects/acme/race")"
+
 # A repo name that starts with a dot is still keyed by its origin; a ".." part never is.
 repo "$tmp/dotgithub" https://github.com/acme/.github.git
 printf '%s\n' "$section" > "$tmp/dotgithub/CLAUDE.md"
