@@ -7,7 +7,7 @@
 > - **None** with a reason, when the tracker has none. The eight core headings, Create through Triage labels, never say None. Under any other heading, None means a skill uses kstack's fallback for it and says so in its report.
 > - **Open** with where setup looked, when nobody has answered yet.
 >
-> A heading with a guide line, in italics, needs the project's answer: replace the guide line with it. Keep a written line below it as the default where the project shows no other rule.
+> A heading with a guide line, in italics, needs the project's answer: replace the guide line with it. Keep a written line below it as the default where the project shows no other rule. A line that has a default is never Open.
 >
 > Drop this note from the written doc.
 
