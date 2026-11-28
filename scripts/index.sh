@@ -29,6 +29,11 @@ Prefer `kstack:<skill>` over an Upstream skill of the same name, and call it by 
 EOF
 }
 
+# Whether a file has the `## kstack` heading.
+has_section() {
+  awk '/^## kstack[ \t]*$/ { found = 1; exit } END { exit !found }' "$1"
+}
+
 # The `## kstack` section of a file, from its heading to the next heading of level 1 or 2.
 section() {
   awk '/^## kstack[ \t]*$/ { on = 1; next } on && /^##? / { exit } on' "$1"
@@ -81,7 +86,7 @@ docs() {
   home="$HOME/.kstack/projects/$(key)"
   shared=""
   for f in CLAUDE.md AGENTS.md; do
-    if [ -f "$f" ] && grep -q '^## kstack[ \t]*$' "$f"; then shared="$f"; break; fi
+    if [ -f "$f" ] && has_section "$f"; then shared="$f"; break; fi
   done
   [ -f "$home/index.md" ] || [ -n "$shared" ] || return 0
 
@@ -106,7 +111,7 @@ docs() {
 
   local_lines=""
   if [ -f "$home/index.md" ]; then
-    if grep -q '^## kstack[ \t]*$' "$home/index.md"; then local_lines="$(section "$home/index.md")"
+    if has_section "$home/index.md"; then local_lines="$(section "$home/index.md")"
     else local_lines="$(cat "$home/index.md")"; fi
   fi
   shared_lines=""

@@ -33,9 +33,9 @@ stack_only() {
   ! printf '%s\n' "$1" | grep -q '^## kstack$' || fail "$2: printed an index"
 }
 
-# Never set up: the stack's lines, and nothing created.
+# Never set up: the stack's lines, and nothing created. A heading that only starts with "## kstack" isn't the section.
 repo "$tmp/never" https://github.com/acme/never.git
-printf '# Never\n\nNo kstack here.\n' > "$tmp/never/CLAUDE.md"
+printf '# Never\n\nNo kstack here.\n\n## kstackt\n\n- **Testing doc**: `t.md`. Read before you run a test.\n' > "$tmp/never/CLAUDE.md"
 before="$(cat "$tmp/never/.git/info/exclude")"
 out="$(cd "$tmp/never" && index)"
 stack_only "$out" never
@@ -107,6 +107,13 @@ printf '# Agents\n\n%s\n' "$section" > "$tmp/agents/AGENTS.md"
 out="$(cd "$tmp/agents" && index)"
 printf '%s\n' "$out" | grep -qF '**Testing doc**: `docs/agents/testing.md`' || fail "AGENTS.md: section not read"
 [ -L "$tmp/agents/.scratch" ] && [ -d "$projects/acme/agents" ] || fail "AGENTS.md: no Local home or link"
+
+# A section heading with a trailing tab is still the section.
+repo "$tmp/tab" https://github.com/acme/tab.git
+printf '# Tab\n\n## kstack\t\n\n- **Testing doc**: `tab.md`. Read before you run a test.\n' > "$tmp/tab/CLAUDE.md"
+out="$(cd "$tmp/tab" && index)"
+printf '%s\n' "$out" | grep -qF '**Testing doc**: `tab.md`' || fail "tab: section not read"
+[ -L "$tmp/tab/.scratch" ] || fail "tab: no .scratch link"
 
 # Set up through the Local home only, in a repo with no origin; a child worktree finds the same home.
 repo "$tmp/noorigin" ''
