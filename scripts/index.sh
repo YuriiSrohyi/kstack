@@ -29,14 +29,14 @@ Prefer `kstack:<skill>` over an Upstream skill of the same name, and call it by 
 EOF
 }
 
-# Whether a file has the `## kstack` heading.
+# Whether a file has the `## kstack` heading. A file saved with CRLF line ends counts too.
 has_section() {
-  awk '/^## kstack[ \t]*$/ { found = 1; exit } END { exit !found }' "$1"
+  awk '/^## kstack[ \t\r]*$/ { found = 1; exit } END { exit !found }' "$1"
 }
 
 # The `## kstack` section of a file, from its heading to the next heading of level 1 or 2.
 section() {
-  awk '/^## kstack[ \t]*$/ { on = 1; next } on && /^##? / { exit } on' "$1"
+  awk '/^## kstack[ \t\r]*$/ { on = 1; next } on && /^##? / { exit } on' "$1"
 }
 
 # The Local home's key: the origin's last two path parts, or the main checkout's path.
@@ -64,7 +64,7 @@ key() {
 # A Local line marked "(not written yet)" gives way to a Shared line that names a written doc.
 merge() {
   awk '
-    { src = substr($0, 1, 1); line = substr($0, 3) }
+    { sub(/\r$/, ""); src = substr($0, 1, 1); line = substr($0, 3) }
     line !~ /^- \*\*[^*]+\*\*:/ { next }
     {
       name = line; sub(/^- \*\*/, "", name); sub(/\*\*:.*/, "", name)

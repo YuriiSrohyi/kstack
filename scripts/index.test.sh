@@ -131,6 +131,12 @@ out="$(cd "$tmp/tab" && index)"
 printf '%s\n' "$out" | grep -qF '**Testing doc**: `tab.md`' || fail "tab: section not read"
 [ -L "$tmp/tab/.scratch" ] || fail "tab: no .scratch link"
 
+# A CLAUDE.md saved with CRLF line ends is read the same, and no carriage return reaches the index.
+repo "$tmp/crlf" https://github.com/acme/crlf.git
+printf '# Crlf\r\n\r\n## kstack\r\n\r\n- **Testing doc**: `crlf.md`. Read before you run a test.\r\n' > "$tmp/crlf/CLAUDE.md"
+out="$(cd "$tmp/crlf" && index)"
+printf '%s\n' "$out" | grep -qx -- '- \*\*Testing doc\*\*: `crlf.md`. Read before you run a test.' || fail "crlf: section not read: $out"
+
 # Set up through the Local home only, in a repo with no origin; a child worktree finds the same home.
 repo "$tmp/noorigin" ''
 key="local/$(printf '%s' "${tmp#/}/noorigin" | tr / -)"
