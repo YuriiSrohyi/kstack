@@ -47,7 +47,7 @@ same="$(start Orca "$top" 1-effort)"
 back='**Sent back** by `kstack:effort`: conflict'
 park='**Parked: irreversible** Which option?'
 
-# Blockers: an open follow-up, a done one, a closed Effort in done/, and k8, which names no item.
+# Blockers: an open follow-up, a done one, a dropped one, a closed Effort in done/, and k8, which names no item.
 item() { # <file> <id> <State:> <Parked:> <Claim:> <Blocked by:> <comment>…: one tracker file.
   f="$1" id="$2"
   printf '# %s: t\n\nState: %s\nLabel: ready-for-agent\nParked: %s\nClaim: %s\nBlocked by: %s\n\n## What to build\n\nState: dropped\n\n## Comments\n' \
@@ -64,6 +64,7 @@ item() { # <file> <id> <State:> <Parked:> <Claim:> <Blocked by:> <comment>…: o
 at='2026-02-02 09:00' utc=2026-02-02T00:00:00Z
 item "$tracker/inbox/k5-open.md" k5 open no none none
 item "$tracker/inbox/k6-done.md" k6 done no none none
+item "$tracker/inbox/k9-dropped.md" k9 dropped no none none
 mkdir "$tracker/done/k7-old"
 item "$tracker/done/k7-old/spec.md" k7 done no none none
 
@@ -119,7 +120,7 @@ check() { # <state>…: the rows state.sh prints, the tickets then the Effort's,
 # One sample folder for each state that state.test.sh covers.
 effort open no; ticket open no none none 0;                                       check frontier effort
 effort open no; ticket open no none k5 1;                                         check blocked effort
-effort open no; ticket open no none 'k6, k7' 0;                                   check frontier effort
+effort open no; ticket open no none 'k6, k7, k9' 0;                               check frontier effort
 effort open no; ticket open no none 'k6, k8' 1;                                   check blocked effort
 # Every claim is this dev's, as the one login is on GitHub: theirs can't happen on local files.
 effort open no; ticket open no wt-a none 0;                                       check claimed effort
@@ -174,6 +175,10 @@ sh "$here/state-local.sh" "k$n" > "$tmp/local.json"
 [ "$(states "k$n" "$tmp/local.json")" = 'answered effort' ]
 grep -q "^    answer k$t c3\$" "$tmp/out"
 cases=$((cases + 1))
+
+# A comment header that isn't one fails, rather than joining the comment above it.
+printf '\n### c4 · 2026-02-02 10:00:00 · dev\ndo option 2\n' >> "$dir/k$t-ticket.md"
+if sh "$here/state-local.sh" "k$n" > /dev/null 2>&1; then echo 'a bad header passed' >&2; exit 1; fi
 
 # An id with no folder fails.
 if sh "$here/state-local.sh" k999 > /dev/null 2>&1; then echo 'k999 has no folder, but state-local.sh passed' >&2; exit 1; fi

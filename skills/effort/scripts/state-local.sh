@@ -41,7 +41,9 @@ item='split("\n") | map(sub("\r$"; "")) as $l
    else error("\($id): State: is \($st), not open, done or dropped") end) as $state
 | (reduce $l[$c + 1:][] as $x ([];
     (($x | capture("^### (?<n>c[0-9]+) *· *(?<d>[0-9]{4}-[0-9]{2}-[0-9]{2}) (?<t>[0-9]{2}:[0-9]{2}) *· *(run|dev)\\s*$")) // null) as $h
-    | if $h != null then . + [$h + {lines: []}] elif length > 0 then .[-1].lines += [$x] else . end)) as $comments
+    | if $h != null then . + [$h + {lines: []}]
+      elif $x | test("^### c[0-9]") then error("\($id): \($x) is not a header such as ### c1 · 2026-11-26 11:15 · run")
+      elif length > 0 then .[-1].lines += [$x] else . end)) as $comments
 | {number: $id, title: ($l[0] | sub("^#\\s*"; "") | sub("^k[0-9]+:\\s*"; "")), state: $state,
    stateReason: (if $st == "done" then "COMPLETED" elif $st == "dropped" then "NOT_PLANNED"
      elif $landed != "" then "REOPENED" else null end),
@@ -57,11 +59,14 @@ item='split("\n") | map(sub("\r$"; "")) as $l
 parse() { jq -Rs --arg id "$1" --arg landed "$landed" --argjson states "$states" "$item" "$2"; }
 
 spec="$(parse "$effort" "$folder/spec.md")"
-tickets="$(for f in "$folder"/k*.md; do
+tickets='[]'
+for f in "$folder"/k*.md; do
   [ -f "$f" ] || continue
   id="${f##*/}" && id="${id%%-*}"
-  case "$id" in (k | k*[!0-9]*) continue ;; esac
-  parse "$id" "$f"
-done | jq -s 'sort_by(.number[1:] | tonumber)')"
-jq -n --argjson e "$spec" --argjson t "$tickets" --argjson m "$merged" '{data: {viewer: {login: "dev"},
-  repository: {issue: ($e + {closedByPullRequestsReferences: {nodes: $m}, subIssues: {totalCount: ($t | length), nodes: $t}})}}}'
+  case "$id" in k | k*[!0-9]*) continue ;; esac
+  ticket="$(parse "$id" "$f")"
+  tickets="$(jq -n --argjson t "$tickets" --argjson x "$ticket" '$t + [$x]')"
+done
+jq -n --argjson e "$spec" --argjson t "$tickets" --argjson m "$merged" '($t | sort_by(.number[1:] | tonumber)) as $t
+  | {data: {viewer: {login: "dev"}, repository: {issue: ($e + {closedByPullRequestsReferences: {nodes: $m},
+    subIssues: {totalCount: ($t | length), nodes: $t}})}}}'

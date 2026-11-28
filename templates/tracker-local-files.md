@@ -60,7 +60,7 @@ Blocked by: k13
 **Parked: seam** Should the discount apply before or after tax?
 
 ### c2 · 2026-11-26 13:30 · dev
-**Answered** Before tax.
+Before tax.
 ```
 
 - **`State:`** is `open`, `done` or `dropped`.
