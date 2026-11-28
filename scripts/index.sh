@@ -6,8 +6,8 @@
 # Set up means an index.md in the Local home, or a `## kstack` section in the repo's CLAUDE.md or
 # AGENTS.md. In a set-up repo it also makes the Local home folder, and the .scratch link to it in
 # this worktree, hidden through .git/info/exclude. In any other repo it creates nothing.
-# The Local home is ~/.kstack/projects/<owner>/<repo>/, keyed by the origin remote, or
-# ~/.kstack/projects/local/<the main checkout's path, each / made ->/ when the repo has no origin.
+# The Local home is ~/.kstack/projects/<owner>/<repo>/, keyed by the origin remote. A repo with no
+# origin uses ~/.kstack/projects/local/<path>/, where <path> is the main checkout's path with each / made -.
 # The output stays under the 10,000 characters a hook can print.
 set -u
 export LC_ALL=C
