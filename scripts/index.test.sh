@@ -116,6 +116,14 @@ repo "$tmp/dotdot" https://github.com/acme/..
 printf '%s\n' "$section" > "$tmp/dotdot/CLAUDE.md"
 (cd "$tmp/dotdot" && index) | grep -qF "Local home is \`$projects/local/" || fail "dot dot: keyed by origin"
 
+# A ".scratch/" line in info/exclude hides only a folder, so the link still gets its own line.
+repo "$tmp/slash" https://github.com/acme/slash.git
+printf '%s\n' "$section" > "$tmp/slash/CLAUDE.md"
+git -C "$tmp/slash" add CLAUDE.md && git -C "$tmp/slash" commit -q -m kstack
+printf '.scratch/\n' >> "$tmp/slash/.git/info/exclude"
+(cd "$tmp/slash" && index) > /dev/null
+[ -z "$(git -C "$tmp/slash" status --porcelain)" ] || fail "slash: git status isn't clean"
+
 # A section heading with a trailing tab is still the section.
 repo "$tmp/tab" https://github.com/acme/tab.git
 printf '# Tab\n\n## kstack\t\n\n- **Testing doc**: `tab.md`. Read before you run a test.\n' > "$tmp/tab/CLAUDE.md"

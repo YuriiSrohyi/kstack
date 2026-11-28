@@ -104,7 +104,7 @@ docs() {
   fi
   exclude="$(git rev-parse --git-path info/exclude)"
   mkdir -p "$(dirname "$exclude")"
-  if ! grep -qx '/*\.scratch/*' "$exclude" 2>/dev/null; then
+  if ! grep -qxE '/?\.scratch' "$exclude" 2>/dev/null; then
     if [ -s "$exclude" ] && [ -n "$(tail -c 1 "$exclude")" ]; then echo >> "$exclude"; fi
     echo .scratch >> "$exclude"
   fi
