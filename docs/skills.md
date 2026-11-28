@@ -128,6 +128,12 @@ One `### kstack:<name>` section per skill.
   - **A second run is the check.** It adds what is missing, shows what no longer matches with a proposed fix, lists the Open headings again, and changes no written answer without the dev's yes. No step moves a project from the Local home to the Shared home.
   - **Nothing on the dev's machine** outside `~/.kstack/`: no permission rule, named or added, nothing in `~/.claude/`, and no tooling, such as a test runner, CI, hooks or a verify skill.
   - **The report**: what it wrote, each doc with its path; what is still Open, with what each heading holds back; and what it created outside the docs: the labels, the Local home folder and the `.scratch` link.
+  - **Built** ([Build kstack:setup](https://github.com/YuriiSrohyi/kstack/issues/25)):
+    - `SKILL.md` holds the rules, both forms and the full form's six steps. Two files beside it: `TRACKER.md`, the tracker step and the core-heading check, and `CHECK.md`, the second run. Each step ends on a Done when, and the report ends with a Not done list.
+    - The Local home's path comes from `scripts/index.sh --home`, which prints it and creates nothing, so the key has one source. Running `scripts/index.sh` once the index is written makes the folder, the `.scratch` link and its `.git/info/exclude` line.
+    - The one-doc form writes the Local home's `index.md` with that doc's line only. When the doc is already in a home it says where and returns, and the full form checks it. On GitHub Issues it asks the dev's yes for the missing labels before it writes, since a label needs the yes.
+    - A file already at a path setup would write, such as a project's own `docs/agents/testing.md`, is the project's doc: the shaped doc links to it and goes at a free path the draft names.
+    - A second run shows its additions and fixes in one draft and writes the ones the dev takes. A refused tracker doc that came from a kstack template gets the template's text for the missing heading as the proposed fix.
 - **Not taken**: none
 - **Decided in**: [Setup skill](https://github.com/YuriiSrohyi/kstack/issues/12#issuecomment-7220267362); built in [Build kstack:setup](https://github.com/YuriiSrohyi/kstack/issues/25)
 - **Status**: planned

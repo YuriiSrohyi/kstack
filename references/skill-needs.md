@@ -167,6 +167,16 @@ How to read a row:
 | `domain-modeling` | Glossary | the whole doc | always | challenging a term, and writing it down |
 | `domain-modeling` | ADRs | the whole doc | recording a decision | numbering the new ADR |
 | `bro` | Glossary | the whole doc | always | the restatement's terms |
+| `setup` | Tracker doc | every heading | a set-up repo | the check: what is missing, what no longer matches, the core headings, and the Open list |
+| `setup` | Testing doc | every heading | a set-up repo | the check |
+| `setup` | Verify doc | every heading | a set-up repo | the check |
+| `setup` | Review-and-land doc | every heading | a set-up repo | the check |
+| `setup` | Dependencies doc | every heading | a set-up repo | the check |
+| `setup` | Product doc | the path only | always | its index line, and dropping "(not written yet)" once the doc exists |
+| `setup` | Glossary | the path only | always | its index line, and dropping "(not written yet)" once the doc exists |
+| `setup` | ADRs | the path only | always | its index line, and dropping "(not written yet)" once the doc exists |
+| `setup` | Coding standards | the path only | always | its index line, and dropping "(not written yet)" once the doc exists |
+| `setup` | Local notes | the path only | always | its index line, and dropping "(not written yet)" once the doc exists |
 
 ## Reads with no doc or heading
 
