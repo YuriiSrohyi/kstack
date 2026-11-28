@@ -16,6 +16,6 @@ The Project docs. Each line gives the doc's name, its path, and when to read it.
 
 ## Working on kstack
 
-- **Same PR.** A PR that changes what a skill does also updates the skill's entry in the Skill Ledger, `docs/skills.md`, and the Flow doc in `docs/flows/` that describes it. The skill is the source of truth.
+- **Same PR.** A PR that changes what a skill does also updates the skill's entry in the Skill Ledger, `docs/skills.md`, and the Flow doc in `docs/flows/` that describes it. When it changes which Project docs or headings the skill reads, it also updates the skill's rows in `references/skill-needs.md`. The skill is the source of truth.
 - **Reload after edits.** After you edit a `SKILL.md`, run `/reload-plugins` or start a new session.
 - **`kstack:<skill>` first.** Until [Catch-up with bq](https://github.com/YuriiSrohyi/kstack/issues/34) is merged, prefer `kstack:<skill>` over an Upstream skill of the same name. The installed copy has no index that prints this rule, and a bare name fails when an Upstream plugin has a skill of the same name.

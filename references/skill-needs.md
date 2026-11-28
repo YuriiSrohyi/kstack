@@ -66,7 +66,7 @@ How to read a row:
 | `implement` | Tracker doc | Follow-ups, Create, Triage labels | it notices work outside the ticket | filing it as `needs-triage` |
 | `implement` | Review-and-land doc | Risk list | always | the flags in the closing comment |
 | `implement` | Review-and-land doc | PR, Merge | always | the Effort branch's name, and the base branch it merges in |
-| `implement` | Dependencies doc | Pins, Reach, Guard, Fix forward | an upgrade ticket | bumping each pin in its one place, its Verify by reach, and the release-age guard |
+| `implement` | Dependencies doc | Pins, Finding upgrades, Reach, Guard, Fix forward | an upgrade ticket | bumping each pin in its one place, its Verify by reach, and the release-age guard |
 | `tdd` | Testing doc | Layers, Checks, Local stack | always | the layers and their seams, what is mocked, the loop's commands, and starting a stopped service |
 | `tdd` | Glossary | the whole doc | always | test names |
 | `tdd` | ADRs | the whole doc | always | the decisions in the area |
@@ -87,6 +87,7 @@ How to read a row:
 | `verify` | Tracker doc | PR link | a full run | the Effort issue and its PR |
 | `verify` | Tracker doc | Comment, Attachments, Close | a light `PASS`, without hand-back | the closing comment with its Evidence, and closing the ticket |
 | `verify` | Review-and-land doc | Merge | no base given | the base branch the change is measured from |
+| `verify` | Testing doc | Local stack | a light or full run | leaving the stack up for the next Checkpoint |
 | `create-verification-skill` | Verify doc | Verify skill, Driving the app, Viewports, Evidence, Keeping it current | always | where the skill goes and what it holds |
 | `create-verification-skill` | Testing doc | Local stack | always | Launch, the health check, the ports, the logs and the teardown |
 | `create-verification-skill` | Product doc | the whole doc | always | the users, their screens and the seeded accounts |
@@ -106,7 +107,7 @@ How to read a row:
 | `pr` | Tracker doc | Read, Children, Close, PR link | always | the ticket list, each ticket's state, and the closing line |
 | `pr` | Tracker doc | List and search | an Effort with no children | the issues that say they are part of it |
 | `ship` | Review-and-land doc | Risk list, The important flag, Merge, Healthy, Production smoke, Watch, Rollback, Land's record | always | the merge rules and every After merge step |
-| `ship` | Testing doc | Checks, Local stack | always | the full check, and stopping the stack |
+| `ship` | Testing doc | Layers, Checks, Local stack | always | which files are tests, the full check, and stopping the stack |
 | `ship` | Review-and-land doc | PR | a rollback | the revert PR's branch and body |
 | `ship` | Tracker doc | Read, Children, PR link | always | the Effort and its tickets |
 | `ship` | Tracker doc | List and search | an Effort with no children | the issues that say they are part of it |
