@@ -4,7 +4,7 @@
 >
 > - **The answer**, written out.
 > - **A link** to where the project already says it, such as "See `CONTRIBUTING.md`, Upgrading packages."
-> - **None** with a reason, when the project has none, such as "None: the project has no package manifest and no lockfile."
+> - **None** with a reason, only where the project's docs or the dev say it has none, citing them, such as "None: the README says the project has no dependencies." What setup didn't find is Open, not None.
 > - **Open** with where setup looked, when nobody has answered yet, such as "Open: looked in the package manager's config and the CI workflows, found no minimum release age."
 >
 > Drop this note from the written doc.

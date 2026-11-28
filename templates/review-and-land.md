@@ -4,7 +4,7 @@
 >
 > - **The answer**, written out.
 > - **A link** to where the project already says it, such as "See `CONTRIBUTING.md`, Releasing."
-> - **None** with a reason, when the project has none, such as "None: a merge deploys nothing."
+> - **None** with a reason, only where the project's docs or the dev say it has none, citing them, such as "None: `CONTRIBUTING.md` says a merge deploys nothing." What setup didn't find is Open, not None.
 > - **Open** with where setup looked, when nobody has answered yet, such as "Open: looked in the CI workflows and the README, found no rollback steps."
 >
 > A line written below with a value, such as "**Method**: squash.", is a **default**: the rule a skill follows until the project says otherwise. Under a heading with such lines, drop the guide line and keep each line: change its value where the repo shows another rule, and keep the default where it shows none. A line that has a default is never Open.
@@ -40,7 +40,7 @@ _Which branch a PR merges into, how it merges, what must hold first, and who cli
 
 ## After merge
 
-_What happens from the merge to a healthy release, in the project's own steps. A heading below has no default: it holds the project's steps, None with a reason, such as "None: a merge deploys nothing.", or Open. Look in the deploy workflows, the hosting config, the release scripts and the README._
+_What happens from the merge to a healthy release, in the project's own steps. A heading below has no default: it holds the project's steps, None with the reason the project's docs or the dev give, such as "None: `CONTRIBUTING.md` says a merge deploys nothing.", or Open. Look in the deploy workflows, the hosting config, the release scripts and the README._
 
 ### Healthy
 

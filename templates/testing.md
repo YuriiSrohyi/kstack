@@ -4,7 +4,7 @@
 >
 > - **The answer**, written out.
 > - **A link** to where the project already says it, such as "See `CONTRIBUTING.md`, Running tests."
-> - **None** with a reason, when the project has none, such as "None: the project has no app."
+> - **None** with a reason, only where the project's docs or the dev say it has none, citing them, such as "None: the README says this library has no app." What setup didn't find is Open, not None.
 > - **Open** with where setup looked, when nobody has answered yet, such as "Open: looked in `package.json`, the Makefile and the CI workflows, found no test command."
 >
 > Drop this note from the written doc.
