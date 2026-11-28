@@ -42,9 +42,9 @@ Show one message, as the turn's last reply:
 - **The Open headings**, every one, with what each holds back, as the full form's step 4 says.
 - **The labels** a GitHub tracker still lacks.
 
-Ask for a yes, which can take some items and leave others.
+Ask for a yes, which can take some items and leave others, or for corrections.
 
-**Done when** the dev has answered. With nothing to add, nothing to fix and no label to create, the draft is the list of Open headings, and no yes is needed: go to step 6.
+**Done when** the dev has answered. A correction you can't fit in gets a new draft. With nothing to add, nothing to fix and no label to create, the draft is the list of Open headings, and no yes is needed: go to step 6.
 
 ## 5. Write what the dev took
 
