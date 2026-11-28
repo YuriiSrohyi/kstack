@@ -41,7 +41,7 @@ Setup writes a project's Project docs: the five **shaped docs**, whose headings 
 
 ### 1. Find the state
 
-Run `index.sh --home`. The repo is **set up** when the Local home has `index.md`, or `CLAUDE.md` or `AGENTS.md` has a `## kstack` heading.
+Run `sh "${CLAUDE_PLUGIN_ROOT}/scripts/index.sh" --home`. The repo is **set up** when the Local home has `index.md`, or `CLAUDE.md` or `AGENTS.md` has a `## kstack` heading.
 
 **Done when** you have the Local home's path, and know whether the repo is set up. When it is, go to [`CHECK.md`](CHECK.md) now.
 
@@ -110,7 +110,7 @@ In the Shared home, add that the files are uncommitted, for the dev to land the 
 
 `kstack:setup <doc>` writes one shaped doc. The caller is a skill that found the doc in neither home, or the dev.
 
-1. **Find the doc.** Run `index.sh --home`, and look for the doc in both homes: the Local home's file, and the path that the index in either home gives. When it is there, say where, and return: the full form checks a written doc. **Done when** you know the doc is missing, or have returned.
+1. **Find the doc.** Run `sh "${CLAUDE_PLUGIN_ROOT}/scripts/index.sh" --home`, and look for the doc in both homes: the Local home's file, and the path that the index in either home gives. When it is there, say where, and return: the full form checks a written doc. **Done when** you know the doc is missing, or have returned.
 2. **For the tracker doc, ask the one tracker question**: this repo's GitHub Issues, or local files. Name both, say that the Local home suggests local files, and wait for the dev's answer: never pick one by yourself. Then run [The tracker step](TRACKER.md). **Done when** the dev has picked a tracker, and the tracker step's check has passed and the dev has answered the labels to create, or the dev has picked local files.
 3. **Read** only what that doc's template sends you to, as step 2 of the full form says, plus `CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md` and the README. **Done when** each of its headings has its value.
 4. **Write** the doc into the Local home, at the file name that [Where things go](#where-things-go) gives. Add the doc's line to the Local home's `index.md`, with its `.scratch/` path. When `index.md` doesn't exist, start it with the `## kstack` heading and the opening line from `templates/index.md`, and give it this doc's line only. For a tracker doc on local files, create the `tracker/` folder as [TRACKER.md](TRACKER.md) says. On GitHub Issues, create the labels the dev said yes to. Then run `sh "${CLAUDE_PLUGIN_ROOT}/scripts/index.sh"` from the repo root, which makes the `.scratch` link. **Done when** the doc and its index line exist, `.scratch` links to the Local home, each label the dev took shows in `gh label list`, and no other doc was written.
