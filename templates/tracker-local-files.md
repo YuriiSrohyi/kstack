@@ -60,7 +60,7 @@ Blocked by: k13
 **Parked: seam** Should the discount apply before or after tax?
 
 ### c2 · 2026-11-26 13:30 · dev
-**Answered** Before tax.
+Before tax.
 ```
 
 - **`State:`** is `open`, `done` or `dropped`.
@@ -97,7 +97,7 @@ Replace the body: everything between the top lines and `## Comments`. Leave the 
 
 ## Comment
 
-Append under `## Comments` a header `### c<n> · <YYYY-MM-DD HH:MM> · run` or `· dev`, with the next comment number in that file, then the text. `run` marks a comment a session posts, and `dev` one the dev writes. Refer to a comment by the item's id and its number, such as `k14 c2`.
+Append under `## Comments` a header `### c<n> · <YYYY-MM-DD HH:MM> · run` or `· dev`, with the next comment number in that file and the local time, then the text. `run` marks a comment a session posts, and `dev` one the dev writes. Refer to a comment by the item's id and its number, such as `k14 c2`.
 
 ## Claim
 
@@ -128,7 +128,11 @@ None: files have no native edges. kstack's fallback writes them in the `Blocked 
 
 ## Effort state
 
-`kstack:effort`'s `scripts/state-local.sh <effort>`. It reads the Effort's folder, in `.scratch/tracker/` or in `done/`, and prints the JSON that `state.jq` reads.
+`kstack:effort`'s `scripts/state-local.sh <effort>`. It reads the Effort's folder, in `.scratch/tracker/` or in `done/`, and the merged PRs of the Effort branch, and prints the JSON that `state.jq` reads. To print the states, hand that JSON to `state.sh`:
+
+```sh
+f="$(mktemp)" && sh state-local.sh k12 > "$f" && KSTACK_STATE_JSON="$f" sh state.sh k12 <effort branch>
+```
 
 ## Attachments
 
