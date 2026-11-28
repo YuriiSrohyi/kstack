@@ -24,12 +24,13 @@ Check each written answer against the repo, by reading:
 
 - **A command** a doc names: the script is still in `package.json` or the Makefile, and the file it runs still exists. A doc names `pnpm test` and the `test` script is gone: that no longer matches.
 - **A path** a doc or the index names: the file or folder is still there. A doc the index names that was moved: that no longer matches. An own doc marked "(not written yet)" that now exists gets its mark dropped.
+- **An index line's "Read before" text**: it matches `templates/index.md` word for word, since skills rely on it. A line that a newer kstack reworded no longer matches, and the template's text is the fix.
 - **A fact**, such as the merge method or the default branch, against the read-only `gh` calls.
 - **The tracker doc**: its eight core headings, as [TRACKER.md](TRACKER.md), The core headings, says. A tracker doc came from a template when its title is that template's title, `# Tracker: GitHub Issues` or `# Tracker: local files`. Its opening paragraph doesn't tell: setup fills in its path, and a newer kstack can reword it. A refused doc stays as it is.
 
 For each, write the proposed fix: the new line, with what you found that backs it. A stale command whose replacement the repo doesn't show becomes Open, with where you looked.
 
-**Done when** each answer that names a command, a path or a fact is either confirmed or on your list of fixes.
+**Done when** each answer that names a command, a path or a fact, and each index line's "Read before" text, is either confirmed or on your list of fixes.
 
 ## 4. Show the draft
 
