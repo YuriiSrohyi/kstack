@@ -50,7 +50,7 @@ key() {
         owner="${p%/*}"
         owner="${owner##*/}"
         case "$owner/$repo" in
-          */ | /* | .* | */.*) ;;
+          */ | /* | ./* | ../* | */. | */..) ;;
           *) printf '%s/%s' "$owner" "$repo"; return ;;
         esac ;;
     esac

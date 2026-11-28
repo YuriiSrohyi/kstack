@@ -108,6 +108,14 @@ out="$(cd "$tmp/agents" && index)"
 printf '%s\n' "$out" | grep -qF '**Testing doc**: `docs/agents/testing.md`' || fail "AGENTS.md: section not read"
 [ -L "$tmp/agents/.scratch" ] && [ -d "$projects/acme/agents" ] || fail "AGENTS.md: no Local home or link"
 
+# A repo name that starts with a dot is still keyed by its origin; a ".." part never is.
+repo "$tmp/dotgithub" https://github.com/acme/.github.git
+printf '%s\n' "$section" > "$tmp/dotgithub/CLAUDE.md"
+(cd "$tmp/dotgithub" && index) | grep -qF "Local home is \`$projects/acme/.github/\`" || fail "dot name: not keyed by origin"
+repo "$tmp/dotdot" https://github.com/acme/..
+printf '%s\n' "$section" > "$tmp/dotdot/CLAUDE.md"
+(cd "$tmp/dotdot" && index) | grep -qF "Local home is \`$projects/local/" || fail "dot dot: keyed by origin"
+
 # A section heading with a trailing tab is still the section.
 repo "$tmp/tab" https://github.com/acme/tab.git
 printf '# Tab\n\n## kstack\t\n\n- **Testing doc**: `tab.md`. Read before you run a test.\n' > "$tmp/tab/CLAUDE.md"
