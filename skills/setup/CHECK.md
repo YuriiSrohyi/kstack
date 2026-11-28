@@ -42,15 +42,15 @@ Show one message, as the turn's last reply:
 - **The Open headings**, every one, with what each holds back, as the full form's step 4 says.
 - **The labels** a GitHub tracker still lacks.
 
-Ask for a yes, which can take some items and leave others, or for corrections.
+Ask for a yes, which can take some items and leave others, or for corrections. The dev can also answer an Open heading now, or leave it.
 
-**Done when** the dev has answered the latest draft. A correction you can't fit in gets a new draft, shown the same way. With nothing to add, nothing to fix and no label to create, the draft is the list of Open headings, and no yes is needed: go to step 6.
+**Done when** the dev has answered the latest draft. A correction you can't fit in gets a new draft, shown the same way. With nothing to add, nothing to fix and no label to create, the draft is the list of Open headings, and no yes is needed: go to step 6. The report asks for an answer to any Open heading, and an answer that comes back is written as step 5 says.
 
 ## 5. Write what the dev took
 
-Write each addition and fix the dev said yes to, word for word as the draft showed it with the dev's corrections in, and create the labels they took. A tracker doc on local files that you add gets its `tracker/` folder, as [TRACKER.md](TRACKER.md) says. Leave every other line as it is. Then run `sh "${CLAUDE_PLUGIN_ROOT}/scripts/index.sh"` from the repo root.
+Write each addition and fix the dev said yes to, word for word as the draft showed it with the dev's corrections in, and each Open heading the dev answered, with that answer in place of the Open line. Create the labels they took. A tracker doc on local files that you add gets its `tracker/` folder, as [TRACKER.md](TRACKER.md) says. Leave every other line as it is. Then run `sh "${CLAUDE_PLUGIN_ROOT}/scripts/index.sh"` from the repo root.
 
-**Done when** each item the dev took is in its file, and nothing else in the docs changed.
+**Done when** each item the dev took and each answer the dev gave is in its file, and nothing else in the docs changed.
 
 ## 6. Report
 
