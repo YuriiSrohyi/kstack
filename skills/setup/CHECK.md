@@ -2,7 +2,7 @@
 
 Read when `/kstack:setup` runs in a repo that is already set up. It takes the place of the full form's steps 3 to 5. Step 2's reading still runs, for what the repo shows today.
 
-The check adds what is missing, shows what no longer matches, and lists the Open headings again. Every written answer stays as it is until the dev says yes to a change.
+The check adds what is missing, shows what no longer matches, lists the Open headings again, and writes in the ones the dev answers. Every written answer stays as it is until the dev says yes to a change.
 
 ## 1. Read what is written
 
@@ -44,7 +44,9 @@ Show one message, as the turn's last reply:
 
 Ask for a yes, which can take some items and leave others, or for corrections. The dev can also answer an Open heading now, or leave it.
 
-**Done when** the dev has answered the latest draft. A correction you can't fit in gets a new draft, shown the same way. With nothing to add, nothing to fix and no label to create, the draft is the list of Open headings, and no yes is needed: go to step 6.
+With nothing to add, nothing to fix and no label to create, show no draft and go to step 6, which lists the Open headings.
+
+**Done when** the dev has answered the latest draft, or you went to step 6 with nothing to show. A correction you can't fit in gets a new draft, shown the same way.
 
 ## 5. Write what the dev took
 
