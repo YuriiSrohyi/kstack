@@ -11,7 +11,7 @@
 >
 > Drop this note from the written doc.
 
-Specs, tickets and Efforts live as issues in this repo. Every operation runs through the `gh` CLI, which infers the repo from `git remote -v` inside a clone; `{owner}/{repo}` in a `gh api` path is filled in by `gh`. Write a multi-line body or comment to a file and pass it with `--body-file`.
+Specs, tickets and Efforts live as issues in this repo. Every operation runs through the `gh` CLI, which infers the repo from `git remote -v` inside a clone; `{owner}/{repo}` in a `gh api` path is filled in by `gh`. Write a multi-line body or comment to a file and pass it with `--body-file`. `gh` 2.99 or later is needed for `--attach`, and 2.94 or later for `--add-sub-issue`.
 
 ## Create
 
@@ -31,7 +31,7 @@ A title or body that would break a shell command, such as one with backticks, go
 
 ## Children
 
-- **Make a ticket a child**: `gh issue edit <effort> --add-sub-issue <ticket>`. With an older `gh`: `gh api --method POST repos/{owner}/{repo}/issues/<effort>/sub_issues -F sub_issue_id=<ticket's database id>`, where the database id is `gh api repos/{owner}/{repo}/issues/<ticket> --jq .id`.
+- **Make a ticket a child**: `gh issue edit <effort> --add-sub-issue <ticket>`. With a `gh` older than 2.94: `gh api --method POST repos/{owner}/{repo}/issues/<effort>/sub_issues -F sub_issue_id=<ticket's database id>`, where the database id is `gh api repos/{owner}/{repo}/issues/<ticket> --jq .id`.
 - **List an Effort's tickets**, open and closed: `gh api repos/{owner}/{repo}/issues/<effort>/sub_issues`.
 
 ## Comment
