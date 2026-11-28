@@ -104,6 +104,8 @@ End with three parts, then the Not done list:
 
 In the Shared home, add that the files are uncommitted, for the dev to land the way the project lands any change.
 
+**Done when** the report, its Not done list included, is the turn's last reply.
+
 ## One doc
 
 `kstack:setup <doc>` writes one shaped doc. The caller is a skill that found the doc in neither home, or the dev.

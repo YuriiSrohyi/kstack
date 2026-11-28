@@ -54,3 +54,5 @@ Write each addition and fix the dev said yes to, and create the labels they took
 ## 6. Report
 
 The full form's report: what it wrote, what is still Open, and what it created outside the docs, then the Not done list. Add the fixes the dev turned down, as still stale.
+
+**Done when** the report, its Not done list included, is the turn's last reply.
