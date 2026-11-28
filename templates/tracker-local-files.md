@@ -74,7 +74,7 @@ Blocked by: k13
 ## Create
 
 1. When `.scratch/tracker/` is missing, create it, with a `next-id` file that holds `1` and the folders `inbox/`, `maps/` and `done/`.
-2. Read the number in `next-id`, and write the number plus one back. The item's id is `k<number>`. Two sessions that create an item in the same second can take the same number, as two claims can; before you write, check that no file has the id yet, and take the next number if one does.
+2. Read the number in `next-id`. While `find .scratch/tracker/ -name 'k<number>-*'` finds an item, add one to the number. Write the number plus one back to `next-id`. The item's id is `k<number>`. Two sessions that create an item at the same moment can still take one number, as two claims can.
 3. Write the file with the title line, the top lines and the body, and an empty `## Comments` section:
    - **A spec, or a single-issue Effort**: `k<n>-<short-name>/spec.md`, a new folder.
    - **A ticket**: `k<n>-<short-name>.md` in its Effort's folder.
