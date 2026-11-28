@@ -60,6 +60,7 @@ printf '%s\n' "$out" | grep -qF "Local home is \`$home/\`" || fail "joiner: Loca
 lines="$(printf '%s\n' "$out" | grep '^- \*\*' | grep -v kstack:)"
 [ "$lines" = "$(printf '%s\n' "$section" | sed -n '5,7p')" ] || fail "joiner: index isn't the Shared section: $lines"
 stack_only "$(printf '%s\n' "$out" | sed '/^## kstack$/,$d')" joiner
+! printf '%s\n' "$out" | grep -q 'follow this list' || fail "joiner: says the list was merged"
 
 # Run twice: one line in info/exclude, same output.
 [ "$(cd "$tmp/shared" && index)" = "$out" ] || fail "rerun: output changed"
@@ -98,6 +99,7 @@ want='- **Testing doc**: `.scratch/testing.md`. Read before you write or run a t
 - **ADRs**: `.scratch/adr/`. Read the ADRs that touch the area.
 - **Local notes**: `.scratch/local-notes.md`. Read before you start work in this project.'
 [ "$lines" = "$want" ] || fail "local wins: got $lines"
+(cd "$tmp/shared" && index) | grep -q 'follow this list: the Local doc wins' || fail "local wins: no line saying the merged list wins over CLAUDE.md"
 
 # AGENTS.md holds the section when the project has no CLAUDE.md.
 repo "$tmp/agents" ssh://git@github.com:22/acme/agents.git

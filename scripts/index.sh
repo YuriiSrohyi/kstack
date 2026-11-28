@@ -112,7 +112,11 @@ docs() {
   shared_lines=""
   [ -n "$shared" ] && shared_lines="$(section "$shared")"
 
-  printf '\n## kstack\n\nThe Project docs. Each line gives the doc'\''s name, its path, and when to read it. This project'\''s Local home is `%s/`, and %s\n\n' "$home" "$link"
+  printf '\n## kstack\n\nThe Project docs. Each line gives the doc'\''s name, its path, and when to read it. This project'\''s Local home is `%s/`, and %s\n' "$home" "$link"
+  if [ -n "$local_lines" ] && [ -n "$shared_lines" ]; then
+    printf '\nThis list merges the Local home'\''s `index.md` with the `## kstack` section of `%s`. Where a line here differs from that section, follow this list: the Local doc wins.\n' "$shared"
+  fi
+  echo
   {
     printf '%s\n' "$shared_lines" | sed 's/^/S /'
     printf '%s\n' "$local_lines" | sed 's/^/L /'
