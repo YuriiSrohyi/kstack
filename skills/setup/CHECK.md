@@ -12,7 +12,7 @@ Read the index in each home: the Local home's `index.md`, and the `## kstack` se
 
 ## 2. Find what is missing
 
-- **A doc**: a shaped doc that no index names, or whose file is gone. Fill it as the full form's step 2 says. A missing tracker doc needs the tracker question first, as the one-doc form asks it.
+- **A doc**: a shaped doc that no index names, or whose file is gone. Fill it as the full form's step 2 says. A missing tracker doc needs the tracker question first, as the one-doc form asks it, and the full form's question 3, about the team's own tracker, in the same message.
 - **A heading**: a heading in a template that the written doc lacks, such as one that a newer kstack added. Fill it the same way, and place it where the template puts it.
 - **An index line**: a Project doc with no line, such as an own doc the repo has gained.
 

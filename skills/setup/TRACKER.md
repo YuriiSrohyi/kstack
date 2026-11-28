@@ -16,7 +16,7 @@ Create the tracker's folder when you write the tracker doc, never before: in the
 
 ## What the dev's answers fill
 
-- **Source item** and **Follow-ups**: from the full form's question about the team's own tracker. When the team keeps its work elsewhere, name it, and say how to read an item, through the team tracker's CLI or MCP server where the repo has one. When it doesn't, keep the template's line, "This tracker". The one-doc form asks no such question: keep the line where the template has one, and fill the rest from what the repo shows or as Open.
+- **Source item** and **Follow-ups**: from the question about the team's own tracker, which the full form asks, and the check asks when it adds a tracker doc. When the team keeps its work elsewhere, name it, and say how to read an item, through the team tracker's CLI or MCP server where the repo has one. When it doesn't, keep the template's line, "This tracker". The one-doc form asks no such question: keep the line where the template has one, and fill the rest from what the repo shows or as Open.
 - **Shareable link**, on GitHub Issues: from `gh repo view --json visibility`.
 - **PRs as a request surface**, on GitHub Issues: from `CONTRIBUTING.md` and whether people outside the team open PRs, or Open.
 
