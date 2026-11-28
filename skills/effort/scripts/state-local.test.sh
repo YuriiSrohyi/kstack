@@ -180,6 +180,14 @@ cases=$((cases + 1))
 printf '\n### c4 · 2026-02-02 10:00:00 · dev\ndo option 2\n' >> "$dir/k$t-ticket.md"
 if sh "$here/state-local.sh" "k$n" > /dev/null 2>&1; then echo 'a bad header passed' >&2; exit 1; fi
 
+# A ticket file that isn't named k<n>-<name>.md fails, and so does gh.
+rm "$dir/k$t-ticket.md"
+sh "$here/state-local.sh" "k$n" > /dev/null
+printf '# k1: t\n\nState: open\n\n## Comments\n' > "$dir/k1.md"
+if sh "$here/state-local.sh" "k$n" > /dev/null 2>&1; then echo 'a misnamed ticket passed' >&2; exit 1; fi
+rm "$dir/k1.md" "$tmp/merged"
+if sh "$here/state-local.sh" "k$n" 2>&1 > /dev/null | grep -q 'gh pr list failed'; then :; else echo 'a failing gh passed' >&2; exit 1; fi
+
 # An id with no folder fails.
 if sh "$here/state-local.sh" k999 > /dev/null 2>&1; then echo 'k999 has no folder, but state-local.sh passed' >&2; exit 1; fi
 echo "ok: $cases sample folders"

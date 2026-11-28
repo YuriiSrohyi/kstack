@@ -10,6 +10,7 @@
 # - The files keep no reopen. Every ticket is closed before its Effort's PR merges, so an item that is open
 #   after that merge reads as reopened: its comments from before it are history, unless it's parked.
 # - The merged PRs are the Effort branch's, the folder's name, since no PR closes a file.
+# - Each item gives its last 100 comments, as the GraphQL query does.
 set -eu
 effort="${1:?usage: state-local.sh <effort, such as k12>}"
 case "$effort" in k | k*[!0-9]* | [!k]*) echo "not an id such as k12: $effort" >&2; exit 2 ;; esac
@@ -23,8 +24,9 @@ for d in "$tracker/$effort"-* "$tracker/done/$effort"-*; do
 done
 [ -n "$folder" ] || { echo "no folder for $effort in $tracker or its done/" >&2; exit 1; }
 
-merged="$(gh pr list --head "${folder##*/}" --state merged --json mergedAt --limit 100 |
-  jq -c '[.[] | {state: "MERGED", mergedAt: (.mergedAt | fromdateiso8601 | strflocaltime("%Y-%m-%dT%H:%M:%S"))}]')"
+prs="$(gh pr list --head "${folder##*/}" --state merged --json mergedAt --limit 100)" ||
+  { echo "gh pr list failed for the branch ${folder##*/}" >&2; exit 1; }
+merged="$(printf '%s' "$prs" | jq -c '[.[] | {state: "MERGED", mergedAt: (.mergedAt | fromdateiso8601 | strflocaltime("%Y-%m-%dT%H:%M:%S"))}]')"
 landed="$(printf '%s' "$merged" | jq -r '[.[].mergedAt] | max // ""')"
 # Each item's State: line, by id, for the Blocked by: lines. An Effort's is its spec.md's.
 states="$(find -H "$tracker" \( -name 'k*.md' -o -name spec.md \) -exec grep -H -m 1 '^State:' {} + | jq -Rn '[inputs
@@ -43,7 +45,7 @@ item='split("\n") | map(sub("\r$"; "")) as $l
     (($x | capture("^### (?<n>c[0-9]+) *· *(?<d>[0-9]{4}-[0-9]{2}-[0-9]{2}) (?<t>[0-9]{2}:[0-9]{2}) *· *(run|dev)\\s*$")) // null) as $h
     | if $h != null then . + [$h + {lines: []}]
       elif $x | test("^### c[0-9]") then error("\($id): \($x) is not a header such as ### c1 · 2026-11-26 11:15 · run")
-      elif length > 0 then .[-1].lines += [$x] else . end)) as $comments
+      elif length > 0 then .[length - 1].lines += [$x] else . end)) as $comments
 | {number: $id, title: ($l[0] | sub("^#\\s*"; "") | sub("^k[0-9]+:\\s*"; "")), state: $state,
    stateReason: (if $st == "done" then "COMPLETED" elif $st == "dropped" then "NOT_PLANNED"
      elif $landed != "" then "REOPENED" else null end),
@@ -63,7 +65,7 @@ tickets='[]'
 for f in "$folder"/k*.md; do
   [ -f "$f" ] || continue
   id="${f##*/}" && id="${id%%-*}"
-  case "$id" in k | k*[!0-9]*) continue ;; esac
+  case "$id" in k | k*[!0-9]*) echo "$f isn't named k<n>-<name>.md" >&2; exit 1 ;; esac
   ticket="$(parse "$id" "$f")"
   tickets="$(jq -n --argjson t "$tickets" --argjson x "$ticket" '$t + [$x]')"
 done
