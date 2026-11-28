@@ -4,7 +4,9 @@ How a kstack change is checked before it merges. A skill's behaviour is proven b
 
 ## Layers
 
-- **Script tests**: a `<script>.test.sh` beside each script that has one, such as `skills/effort/scripts/state.test.sh`. Each runs with `sh`, builds a throwaway repo and made-up tickets in a temp folder, and prints `ok:` when it passes. They need `jq` and `git`. A new or changed script gets its script test in the same PR.
+- **Script tests**: a `<script>.test.sh` beside each script that has one. Each runs with `sh`, builds throwaway repos in a temp folder, and prints `ok:` when it passes. They need `jq` and `git`. A new or changed script gets its script test in the same PR. Today there are two:
+  - `skills/effort/scripts/state.test.sh` proves `state.sh` on made-up tickets.
+  - `scripts/index.test.sh` proves `scripts/index.sh` with `HOME` in the temp folder, so it never touches the real `~/.kstack/`.
 - **The plugin manifest**: `claude plugin validate .` reads `.claude-plugin/` and every skill's frontmatter.
 
 ## Checks

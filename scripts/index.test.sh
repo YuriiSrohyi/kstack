@@ -1,0 +1,138 @@
+#!/bin/sh
+# Proves index.sh on throwaway repos, with HOME in a temp folder. Needs jq and git. Usage: sh index.test.sh
+set -eu
+here="$(cd "$(dirname "$0")" && pwd)"
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+tmp="$(cd "$tmp" && pwd -P)"
+export HOME="$tmp/home" GIT_CONFIG_GLOBAL=/dev/null GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t
+mkdir -p "$HOME"
+projects="$HOME/.kstack/projects"
+fail() { echo "FAIL: $1" >&2; exit 1; }
+index() { sh "$here/index.sh" "$@"; }
+# repo <folder> <origin url or "">: a repo with one commit.
+repo() {
+  git init -q "$1"
+  [ -z "$2" ] || git -C "$1" remote add origin "$2"
+  git -C "$1" commit -q --allow-empty -m base
+}
+section='## kstack
+
+The Project docs.
+
+- **Testing doc**: `docs/agents/testing.md`. Read before you write or run a test.
+- **Glossary**: `GLOSSARY.md`. Read before you name a concept.
+- **ADRs**: `docs/adr/` (not written yet). Read the ADRs that touch the area.
+
+## Other
+
+- **Coding standards**: `elsewhere.md`. Not in the section.'
+stack_only() {
+  printf '%s\n' "$1" | grep -q '/kstack:scope' || fail "$2: no routing lines"
+  printf '%s\n' "$1" | grep -q 'Prefer `kstack:<skill>`' || fail "$2: no prefer line"
+  ! printf '%s\n' "$1" | grep -q '^## kstack$' || fail "$2: printed an index"
+}
+
+# Never set up: the stack's lines, and nothing created.
+repo "$tmp/never" https://github.com/acme/never.git
+printf '# Never\n\nNo kstack here.\n' > "$tmp/never/CLAUDE.md"
+before="$(cat "$tmp/never/.git/info/exclude")"
+out="$(cd "$tmp/never" && index)"
+stack_only "$out" never
+[ ! -e "$projects" ] || fail "never: made a Local home"
+[ ! -e "$tmp/never/.scratch" ] && [ ! -L "$tmp/never/.scratch" ] || fail "never: made .scratch"
+[ "$(cat "$tmp/never/.git/info/exclude")" = "$before" ] || fail "never: changed info/exclude"
+
+# Outside a repo: the stack's lines.
+mkdir "$tmp/plain"
+stack_only "$(cd "$tmp/plain" && index)" plain
+
+# A dev who joins a Shared-home project: the Local home and the link are made, git stays clean.
+repo "$tmp/shared" git@github.com:acme/shared.git
+printf '# Shared\n\n%s\n' "$section" > "$tmp/shared/CLAUDE.md"
+git -C "$tmp/shared" add CLAUDE.md && git -C "$tmp/shared" commit -q -m kstack
+out="$(cd "$tmp/shared" && index)"
+home="$projects/acme/shared"
+[ -d "$home" ] || fail "joiner: no Local home"
+[ "$(readlink "$tmp/shared/.scratch")" = "$home" ] || fail "joiner: .scratch doesn't link to the Local home"
+[ -z "$(git -C "$tmp/shared" status --porcelain)" ] || fail "joiner: git status isn't clean"
+printf '%s\n' "$out" | grep -qF "Local home is \`$home/\`" || fail "joiner: Local home not named"
+lines="$(printf '%s\n' "$out" | grep '^- \*\*' | grep -v kstack:)"
+[ "$lines" = "$(printf '%s\n' "$section" | sed -n '5,7p')" ] || fail "joiner: index isn't the Shared section: $lines"
+stack_only "$(printf '%s\n' "$out" | sed '/^## kstack$/,$d')" joiner
+
+# Run twice: one line in info/exclude, same output.
+[ "$(cd "$tmp/shared" && index)" = "$out" ] || fail "rerun: output changed"
+[ "$(grep -cx '.scratch' "$tmp/shared/.git/info/exclude")" = 1 ] || fail "rerun: info/exclude has the line twice"
+
+# A subfolder, a child worktree and a second clone print the same index and resolve the same Local home.
+mkdir "$tmp/shared/sub"
+[ "$(cd "$tmp/shared/sub" && index)" = "$out" ] || fail "subfolder: output differs"
+git -C "$tmp/shared" worktree add -q "$tmp/child" -b child
+[ "$(cd "$tmp/child" && index)" = "$out" ] || fail "child worktree: output differs"
+[ "$(readlink "$tmp/child/.scratch")" = "$home" ] || fail "child worktree: no .scratch link"
+[ -z "$(git -C "$tmp/child" status --porcelain)" ] || fail "child worktree: git status isn't clean"
+[ "$(grep -cx '.scratch' "$tmp/shared/.git/info/exclude")" = 1 ] || fail "child worktree: info/exclude has the line twice"
+git clone -q "$tmp/shared" "$tmp/clone"
+git -C "$tmp/clone" remote set-url origin https://github.com/acme/shared
+[ "$(cd "$tmp/clone" && index)" = "$out" ] || fail "second clone: output differs"
+
+# The JSON form carries the same text as additionalContext.
+json="$(cd "$tmp/shared" && index SubagentStart)"
+[ "$(printf '%s' "$json" | jq -r .hookSpecificOutput.hookEventName)" = SubagentStart ] || fail "json: wrong event"
+[ "$(printf '%s' "$json" | jq -r .hookSpecificOutput.additionalContext)" = "$out" ] || fail "json: text differs"
+
+# Local wins: a doc in both homes gives the Local line. A Local doc not written yet gives way.
+mkdir -p "$home"
+cat > "$home/index.md" <<'MD'
+## kstack
+
+- **Testing doc**: `.scratch/testing.md`. Read before you write or run a test.
+- **Glossary**: `.scratch/GLOSSARY.md` (not written yet). Read before you name a concept.
+- **ADRs**: `.scratch/adr/`. Read the ADRs that touch the area.
+- **Local notes**: `.scratch/local-notes.md`. Read before you start work in this project.
+MD
+lines="$(cd "$tmp/shared" && index | grep '^- \*\*' | grep -v kstack:)"
+want='- **Testing doc**: `.scratch/testing.md`. Read before you write or run a test.
+- **Glossary**: `GLOSSARY.md`. Read before you name a concept.
+- **ADRs**: `.scratch/adr/`. Read the ADRs that touch the area.
+- **Local notes**: `.scratch/local-notes.md`. Read before you start work in this project.'
+[ "$lines" = "$want" ] || fail "local wins: got $lines"
+
+# AGENTS.md holds the section when the project has no CLAUDE.md.
+repo "$tmp/agents" ssh://git@github.com:22/acme/agents.git
+printf '# Agents\n\n%s\n' "$section" > "$tmp/agents/AGENTS.md"
+out="$(cd "$tmp/agents" && index)"
+printf '%s\n' "$out" | grep -qF '**Testing doc**: `docs/agents/testing.md`' || fail "AGENTS.md: section not read"
+[ -L "$tmp/agents/.scratch" ] && [ -d "$projects/acme/agents" ] || fail "AGENTS.md: no Local home or link"
+
+# Set up through the Local home only, in a repo with no origin; a child worktree finds the same home.
+repo "$tmp/noorigin" ''
+key="local/$(printf '%s' "${tmp#/}/noorigin" | tr / -)"
+mkdir -p "$projects/$key"
+printf '## kstack\n\n- **Testing doc**: `.scratch/testing.md`. Read before you write or run a test.\n' > "$projects/$key/index.md"
+out="$(cd "$tmp/noorigin" && index)"
+printf '%s\n' "$out" | grep -qF "Local home is \`$projects/$key/\`" || fail "no origin: wrong Local home: $out"
+printf '%s\n' "$out" | grep -qF '**Testing doc**: `.scratch/testing.md`' || fail "no origin: index.md not read"
+git -C "$tmp/noorigin" worktree add -q "$tmp/noorigin-child" -b child
+[ "$(cd "$tmp/noorigin-child" && index)" = "$out" ] || fail "no origin, child worktree: output differs"
+[ "$(readlink "$tmp/noorigin-child/.scratch")" = "$projects/$key" ] || fail "no origin, child worktree: no link"
+
+# A .scratch that isn't the link is left alone, and the index says where the Local home is.
+repo "$tmp/taken" https://github.com/acme/taken.git
+printf '%s\n' "$section" > "$tmp/taken/CLAUDE.md"
+mkdir "$tmp/taken/.scratch"
+out="$(cd "$tmp/taken" && index)"
+[ -d "$tmp/taken/.scratch" ] && [ ! -L "$tmp/taken/.scratch" ] || fail "taken: replaced .scratch"
+printf '%s\n' "$out" | grep -q 'is not a link to it' || fail "taken: no note"
+
+# Under 10,000 characters, in both forms, however long the index.
+repo "$tmp/long" https://github.com/acme/long.git
+{ echo '## kstack'; i=0; while [ $i -lt 200 ]; do echo "- **Doc $i**: \`docs/$i.md\`. Read before you \"quote\" a long line, a long line, a long line."; i=$((i + 1)); done; } > "$tmp/long/CLAUDE.md"
+out="$(cd "$tmp/long" && index)"
+[ "$(printf '%s\n' "$out" | wc -c)" -lt 10000 ] || fail "long: text over the cap"
+[ "$(cd "$tmp/long" && index SubagentStart | wc -c)" -lt 10000 ] || fail "long: JSON over the cap"
+printf '%s\n' "$out" | grep -q 'cut short' || fail "long: no note that the index was cut"
+printf '%s\n' "$out" | grep -q 'Prefer `kstack:<skill>`' || fail "long: lost the stack lines"
+
+echo "ok: index.sh"
