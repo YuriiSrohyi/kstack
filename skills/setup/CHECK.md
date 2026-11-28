@@ -34,7 +34,7 @@ For each, write the proposed fix: the new line, with what you found that backs i
 
 ## 4. Show the draft
 
-Show one message, as the turn's last reply:
+With nothing to add, nothing to fix and no label to create, show no draft and go to step 6, which lists the Open headings. Otherwise show one message, as the turn's last reply:
 
 - **The additions**: each doc, heading or index line, with its text.
 - **The fixes**: each stale answer, what it says now, the fix and why.
@@ -43,8 +43,6 @@ Show one message, as the turn's last reply:
 - **The labels** a GitHub tracker still lacks.
 
 Ask for a yes, which can take some items and leave others, or for corrections. The dev can also answer an Open heading now, or leave it.
-
-With nothing to add, nothing to fix and no label to create, show no draft and go to step 6, which lists the Open headings.
 
 **Done when** the dev has answered the latest draft, or you went to step 6 with nothing to show. A correction you can't fit in gets a new draft, shown the same way.
 
@@ -56,6 +54,6 @@ Write each addition and fix the dev said yes to, word for word as the draft show
 
 ## 6. Report
 
-The full form's report: what it wrote, what is still Open, and what it created outside the docs, then the Not done list. Add the fixes the dev turned down, as still stale. When step 4 came straight here, with no draft shown, the report also asks for an answer to any Open heading, which the dev can give or leave. Write an answer that comes back as step 5 says, then report what you wrote, what is still Open and the Not done list, and ask nothing more.
+The full form's report: what it wrote, what is still Open, and what it created outside the docs, then the Not done list. Add the fixes the dev turned down, as still stale. When step 4 came straight here, with no draft shown, the report also asks for an answer to any Open heading, which the dev can give or leave. Write an answer that comes back as step 5 says, then give the full form's report again, for what you wrote, and ask nothing more.
 
-**Done when** the report, its Not done list included, is the turn's last reply, and each answer the dev gave to its ask is in its file and in a report of its own.
+**Done when** the report, its Not done list included, is the turn's last reply, and the answers the dev gave to its ask are in their files and in one follow-up report.
