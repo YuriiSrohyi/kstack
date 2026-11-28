@@ -12,7 +12,7 @@ The tracker is one of two: this repo's GitHub Issues, written from `templates/tr
 
 ## Local files
 
-Create the tracker's folder in the Local home, `tracker/`, with a `next-id` file that holds `1` and the empty folders `inbox/`, `maps/` and `done/`. Skip what already exists, and never change a `next-id` that is there.
+Create the tracker's folder when you write the tracker doc, never before: in the full form's step 5, the one-doc form's step 4, or the check's step 5. It goes in the Local home, `tracker/`, with a `next-id` file that holds `1` and the empty folders `inbox/`, `maps/` and `done/`. Skip what already exists, and never change a `next-id` that is there.
 
 ## What the dev's answers fill
 
