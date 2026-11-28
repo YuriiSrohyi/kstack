@@ -77,7 +77,7 @@ GitHub's native issue dependencies.
 
 - **Add**: `gh api --method POST repos/{owner}/{repo}/issues/<ticket>/dependencies/blocked_by -F issue_id=<blocker's database id>`. The database id is `gh api repos/{owner}/{repo}/issues/<blocker> --jq .id`, not the number or the `node_id`. The blocker can belong to another Effort.
 - **Remove**: `gh api --method DELETE repos/{owner}/{repo}/issues/<ticket>/dependencies/blocked_by/<blocker's database id>`.
-- **Read**: `gh api repos/{owner}/{repo}/issues/<ticket>/dependencies/blocked_by` lists every blocker, the closed ones too. `issue_dependencies_summary.blocked_by` on the issue counts the open ones. A ticket is unblocked when every blocker is closed, and closing a ticket clears the edges it holds on others.
+- **Read**: `gh api repos/{owner}/{repo}/issues/<ticket>/dependencies/blocked_by` lists every blocker, the closed ones too. `issue_dependencies_summary.blocked_by` on the issue counts the open ones. A ticket is unblocked when every blocker is closed. Closing a blocker keeps its edges: the list still shows it, and only the open count drops.
 
 ## Effort state
 
