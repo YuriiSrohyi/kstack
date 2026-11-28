@@ -142,7 +142,10 @@ A scan of the tracker folder. `done/` holds closed Efforts, so a search for open
 - **By label**: the open items, piped through `xargs -r grep -l '^Label: needs-triage'`.
 - **By text**: the open items, piped through `xargs -r grep -li '<words>'`.
 
-To search closed items too, write `^State: done` or `^State: dropped`, and drop `--exclude-dir=done`.
+A closed item can also sit outside `done/`, such as a ticket dropped from an open Effort, so these searches scan the whole folder:
+
+- **Every item, closed ones too**: drop the state filter and `--exclude-dir=done`, such as `grep -rli --include='*.md' '<words>' .scratch/tracker/` by text.
+- **Closed items only**: `grep -rl --include='*.md' -e '^State: done' -e '^State: dropped' .scratch/tracker/`.
 
 ## Category label
 
