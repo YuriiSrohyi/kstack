@@ -43,9 +43,15 @@ stack_only "$out" never
 [ ! -e "$tmp/never/.scratch" ] && [ ! -L "$tmp/never/.scratch" ] || fail "never: made .scratch"
 [ "$(cat "$tmp/never/.git/info/exclude")" = "$before" ] || fail "never: changed info/exclude"
 
+# --home prints the Local home and creates nothing, before setup and in a child worktree; outside a repo it fails.
+[ "$(cd "$tmp/never" && index --home)" = "$projects/acme/never" ] || fail "--home: wrong path"
+[ ! -e "$projects" ] || fail "--home: made a Local home"
+[ ! -e "$tmp/never/.scratch" ] && [ ! -L "$tmp/never/.scratch" ] || fail "--home: made .scratch"
+
 # Outside a repo: the stack's lines.
 mkdir "$tmp/plain"
 stack_only "$(cd "$tmp/plain" && index)" plain
+! (cd "$tmp/plain" && index --home 2>/dev/null) || fail "--home outside a repo: exit 0"
 
 # A dev who joins a Shared-home project: the Local home and the link are made, git stays clean.
 repo "$tmp/shared" git@github.com:acme/shared.git
@@ -159,6 +165,7 @@ printf '%s\n' "$out" | grep -qF '**Testing doc**: `.scratch/testing.md`' || fail
 git -C "$tmp/noorigin" worktree add -q "$tmp/noorigin-child" -b child
 [ "$(cd "$tmp/noorigin-child" && index)" = "$out" ] || fail "no origin, child worktree: output differs"
 [ "$(readlink "$tmp/noorigin-child/.scratch")" = "$projects/$key" ] || fail "no origin, child worktree: no link"
+[ "$(cd "$tmp/noorigin-child" && index --home)" = "$projects/$key" ] || fail "no origin, child worktree: --home differs"
 
 # A .scratch that isn't the link is left alone, and the index says where the Local home is.
 repo "$tmp/taken" https://github.com/acme/taken.git

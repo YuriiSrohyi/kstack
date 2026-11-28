@@ -8,7 +8,7 @@ Which skill reads which Project doc, and which of its headings. Three readers us
 
 How to read a row:
 
-- **Doc** is the doc's fixed name, as the index gives it. The five shaped docs have fixed headings; an own doc has none, so its row says "the whole doc".
+- **Doc** is the doc's fixed name, as the index gives it. The five shaped docs have fixed headings; an own doc has none, so its row says "the whole doc", or "the path only" for a skill that reads only where the doc is, not what it says.
 - **Headings** are the doc's headings that the skill reads. A tracker doc heading is a tracker operation.
 - **When** is "always", or the one branch of the skill that reads the doc. A run that never takes that branch doesn't need it.
 - **An own doc that doesn't exist** is skipped, as each skill's own text says, and `kstack:domain-modeling` creates the glossary and the ADRs when it has something to write.
@@ -167,6 +167,16 @@ How to read a row:
 | `domain-modeling` | Glossary | the whole doc | always | challenging a term, and writing it down |
 | `domain-modeling` | ADRs | the whole doc | recording a decision | numbering the new ADR |
 | `bro` | Glossary | the whole doc | always | the restatement's terms |
+| `setup` | Tracker doc | every heading | a set-up repo | the check: what is missing, what no longer matches, the core headings, and the Open list |
+| `setup` | Testing doc | every heading | a set-up repo | the check |
+| `setup` | Verify doc | every heading | a set-up repo | the check |
+| `setup` | Review-and-land doc | every heading | a set-up repo | the check |
+| `setup` | Dependencies doc | every heading | a set-up repo | the check |
+| `setup` | Product doc | the path only | always | its index line, and dropping "(not written yet)" once the doc exists |
+| `setup` | Glossary | the path only | always | its index line, and dropping "(not written yet)" once the doc exists |
+| `setup` | ADRs | the path only | always | its index line, and dropping "(not written yet)" once the doc exists |
+| `setup` | Coding standards | the path only | always | its index line, and dropping "(not written yet)" once the doc exists |
+| `setup` | Local notes | the path only | always | its index line, and dropping "(not written yet)" once the doc exists |
 
 ## Reads with no doc or heading
 

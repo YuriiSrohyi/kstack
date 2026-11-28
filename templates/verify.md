@@ -4,7 +4,7 @@
 >
 > - **The answer**, written out.
 > - **A link** to where the project already says it, such as "See `e2e/README.md`, Signing in."
-> - **None** with a reason, when the project has none, such as "None: the app is a CLI with no screens."
+> - **None** with a reason, only where the project's docs or the dev say it has none, citing them, such as "None: the README says the app is a CLI with no screens." What setup didn't find is Open, not None.
 > - **Open** with where setup looked, when nobody has answered yet, such as "Open: looked in `.claude/skills/` and the Local home's `tooling/`, found no verify skill."
 >
 > Drop this note from the written doc.
