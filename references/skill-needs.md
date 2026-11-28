@@ -15,6 +15,7 @@ How to read a row:
 - **Local notes** stand in for the code rules of a repo whose `CLAUDE.md` has none, so a skill that reads the code rules reads Local notes too.
 - **A skill that loads or runs another skill** needs that skill's rows too, such as `scope` running the `agent-ready` check. A row lists only what the skill's own text reads.
 - **A value written into a skill that a heading sets**, such as "the default branch" for Base branch or a branch pattern for Branch name, counts as a read of that heading: the project's doc can change the value.
+- **A sweep that greps every doc** for a name the diff changed, such as `code-review`'s stale-docs check, needs no doc in particular. Its rows name only the docs the skill names for it, such as the glossary.
 - **A PR that changes what a skill reads** updates the skill's rows here.
 
 | Skill | Doc | Headings | When | For |
@@ -183,3 +184,5 @@ What a skill reads today that no Project doc or heading holds. The issue that po
 - **`wayfinder` deletes tickets** (`skills/wayfinder/SKILL.md:126`). No tracker operation deletes an item, and the local tracker deletes nothing.
 - **The dev's own `~/.claude/CLAUDE.md`**, for the Runner and the visual tool (`skills/effort/runners.md:5`, `skills/verify/SKILL.md:120`, `skills/visuals/SKILL.md:13`, `skills/retro/SKILL.md:42`). It belongs to the dev, not the project.
 - **`retro` reads two things in the project's `CLAUDE.md`**: whether it says the plugin is a synced copy (`skills/retro/SKILL.md:102`), and how to make a worktree (`skills/retro/SKILL.md:90`).
+- **`code-review` reads `CONTRIBUTING.md`** as a standards source (`skills/code-review/SKILL.md:39`), the project's own file.
+- **`effort` reads the project's permission deny rules** (`skills/effort/runners.md:31`, `skills/effort/unattended.md:40`), which are settings, not a doc.
