@@ -42,7 +42,7 @@ Step 1 has run, and `claude plugin list` shows `kstack@kstack` with a Version th
 
 ### Production smoke
 
-Step 2, when the merge touched how the plugin loads. Run it directly, not through `kstack:verify`, since kstack has no verify skill: in a fresh worktree of this repo, `claude -p --output-format stream-json --verbose "Say ok."` with no `--plugin-dir`, and its SessionStart hook output holds the `## kstack skills` lines and the index. For any other merge, None: the proof ran before the merge.
+Step 2, when the merge touched how the plugin loads. Run it directly, not through `kstack:verify`, since kstack has no verify skill: in a fresh worktree of this repo, `claude -p --output-format stream-json --verbose "Say ok." < /dev/null` with no `--plugin-dir`, and its SessionStart hook output holds the `## kstack skills` lines and the index. For any other merge, None: the proof ran before the merge.
 
 ### Watch
 
