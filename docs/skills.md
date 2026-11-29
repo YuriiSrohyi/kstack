@@ -279,7 +279,7 @@ One `### kstack:<name>` section per skill.
   - Runs `kstack:agent-ready`'s check on each filed ticket, through its fresh reader, and edits it until it passes, as `kstack:scope` does for its one issue. A missing edge in a `Blocked by:` top line is rewritten in that line, since Edit leaves the top lines as they are.
   - Publishes through the project's tracker doc, so Upstream's local-files branch and its setup pointer are gone.
   - Model-invocable, so `kstack:effort` can reach it. Upstream is human-only.
-  - **Tracker operations** ([Port the planning skills](https://github.com/YuriiSrohyi/kstack/issues/30)): each tracker step names its tracker doc heading: Read, Create, Edit, Children, Blocking, Claim and Triage labels. It makes a ticket a child through Children, which on local files means a file in the Effort's folder. With Blocking as "None", it writes a `Blocked by:` line, one of the top lines where the tracker doc's file format has them, and its report names that fallback.
+  - **Tracker operations** ([Port the planning skills](https://github.com/YuriiSrohyi/kstack/issues/30)): each tracker step names its tracker doc heading: Read, Create, Edit, Children, Blocking, Claim and Triage labels. It makes a ticket a child through Children, which on local files means a file in the Effort's folder. With Blocking as "None", it writes a `Blocked by:` line, one of the top lines where the tracker doc's file format has them and otherwise the body's first line, and its report names that fallback.
 - **Not taken**: none
 - **Decided in**: bq: Scope, design and tickets; collision edges in bq: One-command Flow; modes in bq: Build bq:to-tickets
 - **Status**: live

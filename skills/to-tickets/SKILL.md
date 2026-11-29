@@ -89,7 +89,7 @@ Write each ticket body to `agent-ready`'s template:
 File the tickets in dependency order, blockers first, so every edge can name a real ticket. Give each the shape `agent-ready` asks for, each part as its tracker doc heading says:
 
 - **Create** the ticket, and make it a child of the spec as **Children** says, when the spec is on the tracker. On local files, Children is the ticket's place: a file in the Effort's folder.
-- **Blocking**: one edge for each edge in the table. When Blocking says None, write the edges as a `Blocked by:` line at the top of the ticket's body instead, with each blocker's id, such as `Blocked by: k13, k15`, or `Blocked by: none`. Where the tracker doc's file format has top lines, the `Blocked by:` line is one of them. Name this fallback in the report.
+- **Blocking**: one edge for each edge in the table. When Blocking says None, write the edges as a `Blocked by:` line instead, with each blocker's id, such as `Blocked by: k13, k15`, or `Blocked by: none`: one of the top lines where the tracker doc's file format has them, and otherwise the first line of the ticket's body. Name this fallback in the report.
 - **Triage labels**: the `ready-for-agent` role.
 - **Claim**: nobody holds it.
 
