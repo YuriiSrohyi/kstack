@@ -7,8 +7,9 @@ A skill asks for a Project doc by its fixed name: the **tracker doc**, the **tes
 1. **Read the index in your context.** It is a `## kstack` section with one line per doc: the doc's name, then its path or "not used", then when to read it. The session-start hook prints it, the subagent-start hook prints it for a subagent, and a repo in the Shared home carries it in `CLAUDE.md`. When you see no index, run kstack's `scripts/index.sh` from the repo root and read its output. The script is in the plugin folder that holds this file: `sh <the folder above references/>/scripts/index.sh`, with the path written out, since `${CLAUDE_PLUGIN_ROOT}` is empty in a Bash call. Hooks can be blocked on a machine, so the script is the lookup and the hooks are a shortcut.
 2. **Open the doc at its path.** A path under `.scratch/` is in the Local home. When a doc is in both homes, the index already gives the Local one: it replaces the Shared doc whole.
 
-**Only the index makes a file a Project doc.** A file that looks like one, such as a `docs/agents/testing.md` or a `CONTRIBUTING.md`, is the project's own file until an index line names it. A repo with no index has no Project docs yet, whatever files it holds: every shaped doc is in neither home. A link inside a Project doc, such as "See `docs/agents/testing.md`, Layers", is that doc's answer: follow it when you need that heading.
 3. **Act on what you find**, as the next section says.
+
+**Only the index makes a file a Project doc.** A file that looks like one, such as a `docs/agents/testing.md` or a `CONTRIBUTING.md`, is the project's own file until an index line names it. A repo with no index has no Project docs yet, whatever files it holds: every shaped doc is in neither home. A link inside a Project doc, such as "See `docs/agents/testing.md`, Layers", is that doc's answer: follow it when you need that heading.
 
 ## What you find
 
