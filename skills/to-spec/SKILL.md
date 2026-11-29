@@ -77,7 +77,7 @@ Write the spec to the template below in the glossary's terms, keeping to every A
 
 Then read the spec back as Read says.
 
-**Done when** the read-back shows every template section filled (Migration safety and Glossary and ADR edits only where they apply), the claim taken as Claim says and no state role, the `Source:` line when the idea came from a team item, and the issue the idea came from, if any, has the comment linking the spec.
+**Done when** the read-back shows every template section filled (Migration safety and Glossary and ADR edits only where they apply), the claim held by this session's take, as Claim reads who holds it, and no state role, the `Source:` line when the idea came from a team item, and the issue the idea came from, if any, has the comment linking the spec.
 
 ## 6. Report
 
