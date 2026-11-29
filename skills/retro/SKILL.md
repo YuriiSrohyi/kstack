@@ -76,6 +76,8 @@ Show every row in one table, highest rung first, and the most severe first withi
 | # | Lesson and evidence | Category | Rung | Why not higher | Size | Change | Lands as |
 |---|---|---|---|---|---|---|---|
 
+Lands as is one of the five lanes in step 3.
+
 Below the table, give the exact text of every new kstack issue and every line for Local notes: the issue's title and body, word for word as you would file it. The dev's yes approves that text.
 
 Then ask about one row at a time, and wait for each answer: `Row <n>: <change>. Apply it?` The dev answers yes, no, or with a change, such as another rung or other wording. Only an unhedged yes approves a row. A change gets the reworked row and the question again.
@@ -102,8 +104,8 @@ Work on a branch `retro/<session-id>` off each repo's default branch, in a workt
 
 Three kinds of repo, told apart in this order:
 
-- **The kstack repo**: the repo root has the Skill Ledger at `docs/skills.md`, and its `origin` remote is the repo in the `repository` field of `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`. A lesson about a kstack skill is a row like any other: a commit on the retro's branch, as [A lesson about a kstack skill](#a-lesson-about-a-kstack-skill) says. Project lessons land as in a Shared-home project.
-- **A Shared-home project**: its `CLAUDE.md`, or its `AGENTS.md`, has a `## kstack` section. A project lesson lands as a commit on the retro's branch, and the branch arrives as a PR. A row that changes a file kstack didn't write names that file in its Lands as, and you change it only on that row's yes. kstack wrote the `## kstack` section and the shaped docs under the index's paths; everything else, such as the rest of `CLAUDE.md`, the coding standards, the lint config and the tests, is the project's.
+- **The kstack repo**: the repo root has the Skill Ledger at `docs/skills.md`, and its `origin` remote names the same `<owner>/<repo>` as the `repository` field of `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`, whatever the URL's form: SSH or HTTPS, with or without `.git`. A lesson about a kstack skill is a row like any other: a commit on the retro's branch, as [A lesson about a kstack skill](#a-lesson-about-a-kstack-skill) says. Project lessons land as in a Shared-home project.
+- **A Shared-home project**: its `CLAUDE.md`, or its `AGENTS.md`, has a `## kstack` section. A project lesson lands as a commit on the retro's branch, and the branch arrives as a PR. Work too big for this session becomes an issue, as the tracker doc's Create says. A row that changes a file kstack didn't write names that file in its Lands as, and you change it only on that row's yes. kstack wrote the `## kstack` section and the shaped docs under the index's paths; everything else, such as the rest of `CLAUDE.md`, the coding standards, the lint config and the tests, is the project's.
 - **A repo that didn't take kstack**: no `## kstack` section, either because its docs are in the Local home or because it isn't set up. Every project lesson lands in Local notes, and nothing in the repo changes: no branch, no commit, no PR and no issue in its tracker. A lesson about a kstack skill still becomes an issue in the kstack repo, as [A lesson about a kstack skill](#a-lesson-about-a-kstack-skill) says. A lesson whose rung is a lint, a check, a test, a type or an architecture change, or that needs work too big for this session, lands in the report, for the dev to raise with the team. Local notes are at the path the index gives, or at `local-notes.md` in the Local home that `sh "${CLAUDE_PLUGIN_ROOT}/scripts/index.sh" --home` prints. Add each approved line to the file and keep every line already in it: another session or the dev may have written there. Append with `>>`, or edit the file, and make the folder with `mkdir -p` when it doesn't exist yet. Prove nothing red and green here: a Local notes line is a rule for the agent, and no check runs it.
 
 ### A lesson about a kstack skill
@@ -129,7 +131,7 @@ When a kstack skill misled the session, or left out a step, the fix goes in that
 Push each branch and open one PR per repo, as the review-and-land doc's PR says. A repo that didn't take kstack has no branch, so this step opens no PR there. Write each body with `technical-writing`:
 
 - **Summary**: the session, with its id, and what the retro changes.
-- **Rows**: one line per approved row with its rung, its commit, and for a check its red and green commands with the key lines of their output.
+- **Rows**: one line per approved row with its rung, its commit, and for a check its red and green commands with the key lines of their output, plus the Checks line's commit when there is one.
 - **Issues**: each filed or linked issue.
 - **Declined**: each row the dev said no to, in a line.
 
