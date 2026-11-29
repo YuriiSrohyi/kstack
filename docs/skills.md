@@ -363,7 +363,7 @@ One `### kstack:<name>` section per skill.
   - pstack refactoring's rebase into ordered commits: the commits land in order as it goes, and only unpushed ones are reordered.
   - `incremental-implementation`'s slicing, feature flags and rollback rules: `tdd`'s tracer bullets slice, and only scope discipline was taken.
 - **Decided in**: bq: Implement and test; the two loaded skills in bq: After merge: deploy health and rollback; child runs and sub-branch mode in bq: One-command Flow; unattended gates in bq: Unattended Flow; upgrade tickets in bq: Dependency upgrades
-- **Status**: planned
+- **Status**: live
 
 ### kstack:tdd
 
@@ -438,7 +438,7 @@ One `### kstack:<name>` section per skill.
   - **Project commands, hooks and settings** follow `references/project-commands.md`, as in `kstack:implement`.
 - **Not taken**: `swarm`'s fan-out of N verifiers: local fan-out is capped by stack slots, and one fresh full-Verify subagent keeps the independence that matters (bq: One-command Flow).
 - **Decided in**: bq: Verify
-- **Status**: planned
+- **Status**: live
 
 ### kstack:create-verification-skill
 
@@ -540,7 +540,7 @@ One `### kstack:<name>` section per skill.
   - code-review-and-quality's mutation probe: `tdd`'s red-first rule already proves each test can fail.
   - doubt-driven-development's cross-model call through Codex or Gemini CLI: out of scope until a dev runs a second model family's CLI; the merge yes is a human look anyway (bq: Unattended Flow).
 - **Decided in**: bq: Review, PR and land; built in bq: Build bq:code-review; `deprecation-and-migration` on the Risk axis in bq: After merge: deploy health and rollback; the upgrade reference in bq: Dependency upgrades
-- **Status**: planned
+- **Status**: live
 
 ### kstack:blast-radius
 
