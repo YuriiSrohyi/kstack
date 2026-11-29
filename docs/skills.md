@@ -2,7 +2,7 @@
 
 Every skill in the `kstack` plugin: where it came from and what we decided about it.
 
-Ported from bq at `bfadb34885d1e8c1b3ee38f62997bdabf89f0fbb`.
+Ported from bq at `bfadb34885d1e8c1b3ee38f62997bdabf89f0fbb`, and caught up with bq through the same commit in [Catch-up with bq](https://github.com/YuriiSrohyi/kstack/issues/34): BoltQuote's `main` had no change to bq after the port.
 
 bq is the skill plugin that kstack was ported from. bq's tickets are in the private BoltQuote repo, so this file names them as plain text, such as "bq: Implement and test". A decision made in kstack links to its kstack issue.
 
