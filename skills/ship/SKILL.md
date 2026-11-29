@@ -103,7 +103,7 @@ Read the PR's state before you act, every time you start and every time the dev 
 
    **Who merges: a person.** Ask no merge question and merge nothing: the person's merge is the yes, and what merges is their call. Stop, and make the turn's last reply say what you wait for, from the doc's line "Before a merge" and the PR's state, such as "Waiting for an approval and the merge of PR #12. Say 'merged, go ahead' here, or run `/kstack:ship <effort>` again after the merge." Under it, the same few lines the merge question would carry. Run no watch and no polling. When the dev says to go on, read the PR's state, as Where the run starts says:
 
-   - **Merged**: go on to the read-back below. Don't compare the merged code with the verified head.
+   - **Merged**: go on to the read-back below. Land works from the read-back alone. What merged is the person's call, so the record and the report state the merge SHA and leave the verified head out of it: no diff of the merge against it, and no word on whether they match.
    - **Open**: say what it still waits for, and stop again. New review threads or commits since the stop go through step 4, and step 5's gate, before the stop again.
 
    **The read-back**, after either merge: `gh pr view <pr> --json state,mergedAt,mergeCommit,baseRefName,headRefName`. A merge command can report success when nothing merged.
