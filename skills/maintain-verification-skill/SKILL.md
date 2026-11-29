@@ -127,7 +127,7 @@ For **changed**, re-read every changed file in full. Then:
 
 For **clean** or **blocked**, make no branch and no PR.
 
-**Done when** the run notes name the outcome; for changed in the Shared home, `gh pr diff <pr> --name-only` lists only files Edit scope allows; and in the Local home, `git status --porcelain` in the repo shows no file this pass made.
+**Done when** the run notes name the outcome; for changed in the Shared home with a PR, `gh pr diff <pr> --name-only` lists only files Edit scope allows; and in the Local home, or when every change is in a verify doc under `.scratch/`, `git status --porcelain` in the repo shows no file this pass made.
 
 ## Report
 
@@ -135,5 +135,5 @@ For **clean** or **blocked**, make no branch and no PR.
 - **Coverage**: one row per feature, with its Result, the drift fixed and the path of its proof note.
 - **Product bugs**: each filed item's link or path, each comment on an item that already covered one, each bug's title and body held for the dev to file, or "none".
 - **Missing journeys** added, and each `BLOCKED` feature's prerequisite.
-- **The PR** URL, or why there is none. In the Local home: the files changed in place.
+- **The PR** URL, or why there is none. In the Local home, or when every change is in a verify doc under `.scratch/`: the files changed in place.
 - **Not done**: every step you skipped or did differently, with why, or "none".
