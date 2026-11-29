@@ -57,7 +57,12 @@ Each ticket gets a fresh session, and `/kstack:implement <ticket>` runs the whol
 
 The next Checkpoint doesn't wait for CI. A red check on the draft PR gets fixed in the next Checkpoint, before that ticket closes.
 
-The Checkpoint stops for you at three kinds of gate: an action `git revert` can't undo, a new test seam, and a cause outside the ticket that blocks the work. It also stops before any edit when someone else holds the ticket's claim, the ticket isn't agent-ready, the working tree holds someone's files, or the branch belongs to another Effort, and it stops when a fix loop is still red after 2 rounds or a project command no longer runs. Review stops for you after its third Risk cycle, and moves a fix to a Consider finding when a hook still blocks it after 2 rounds or it turns the tests red, as [`rules.md`](rules.md#the-eight-fixed-rules) says. `kstack:implement` lists every gate, and goes ahead without asking on everything else.
+The Checkpoint stops for you at three kinds of gate: an action `git revert` can't undo, a new test seam, and a cause outside the ticket that blocks the work. It also stops:
+
+- before any edit, when someone else holds the ticket's claim, the ticket isn't agent-ready, the working tree holds someone's files, or the branch belongs to another Effort.
+- when a fix loop is still red after 2 rounds, or a project command no longer runs.
+
+Review stops for you after its third Risk cycle, and moves a fix to a Consider finding when a hook still blocks it after 2 rounds or it turns the tests red, as [`rules.md`](rules.md#the-eight-fixed-rules) says. `kstack:implement` lists every gate, and goes ahead without asking on everything else.
 
 ## Tail
 
@@ -103,7 +108,7 @@ Both work, because `kstack:ship` reads the PR's state before it acts:
 1. **Healthy.** It waits until every deployment the merge triggers reaches its success state, and CI on the base branch is green for the merge.
 2. **Production smoke.** `kstack:verify smoke` proves the Production smoke lines of the project's verify skill on production, as the doc's Production smoke heading says. It only reads.
 3. **Watch.** One background command reads the doc's signals at the doc's check times, and compares them with the window before the deploy.
-4. **Healthy result**: it writes Land's record, as the doc's Land's record says, or one comment on the merged PR when the heading holds no value, files a follow-up for each pending contract step the PR body's Rollback section names, such as a column to drop, stops the stack, and closes the Effort if the merge didn't. Other follow-ups were filed during the Checkpoints.
+4. **Healthy result.** It writes Land's record, as the doc's Land's record says, or one comment on the merged PR when the heading holds no value. It files a follow-up for each pending contract step the PR body's Rollback section names, such as a column to drop. Then it stops the stack, and closes the Effort if the merge didn't. The Checkpoints already filed the other follow-ups.
 5. **Not healthy**: it proposes a rollback with its Evidence and waits for your yes. It restores the previous deployment as the doc's Rollback says, then opens a revert PR. The revert rolls back code, never the schema: the migration files stay, and a bad migration gets fixed forward with a new one.
 
 ### Land when a merge deploys nothing
