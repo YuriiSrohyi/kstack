@@ -144,8 +144,8 @@ How to read a row:
 | `upstream` | Tracker doc | Create, Triage labels | always | filing `needs-triage` issues |
 | `upstream` | Review-and-land doc | PR, Merge | always | its branch, its PR's body, and the base branch |
 | `retro` | Coding standards | the whole doc | always | the guardrails, and where a judgement-call lesson goes |
-| `retro` | Local notes | the whole doc | always | the guardrails, and where a lesson goes |
-| `retro` | Testing doc | Layers, Checks, Local stack | always | the guardrails it holds, and the check command a lesson can add to |
+| `retro` | Local notes | the whole doc | always | the guardrails, and where every project lesson goes in a repo that didn't take kstack |
+| `retro` | Testing doc | Layers, Checks, Local stack | always | the guardrails it holds, the check command a lesson can add to, and the full check before the push |
 | `retro` | Tracker doc | every heading | always | the guardrails it holds, the session's issues, and filing work too big for the session |
 | `retro` | Review-and-land doc | Risk list, The important flag, PR, Merge, Healthy, Production smoke, Watch, Rollback, Land's record | always | the guardrails it holds, its branch off the default branch, and its PR's body |
 | `retro` | Verify doc | Verify skill, Driving the app, Viewports, Evidence, Keeping it current | always | the guardrails it holds |
@@ -187,9 +187,11 @@ What a skill reads today that no Project doc or heading holds. The issue that po
 - **`triage` reads `.out-of-scope/*.md`** (`skills/triage/SKILL.md:75`), its own record, not a Project doc.
 - **`bro` and `domain-modeling` read `GLOSSARY-MAP.md`** (`skills/bro/SKILL.md:11`, `skills/domain-modeling/SKILL.md:24`), which has no line in the index.
 - **`code-review` reads spec files** under `docs/`, `specs/` or `.scratch/` (`skills/code-review/SKILL.md:31`).
-- **`upstream` and `retro` read the Skill Ledger** (`skills/upstream/SKILL.md:8`, `skills/retro/SKILL.md:102`), which belongs to the stack, not a project.
+- **`upstream` and `retro` read the Skill Ledger** (`skills/upstream/SKILL.md:14`, `skills/retro/SKILL.md:107`), which belongs to the stack, not a project. Its presence at `docs/skills.md` is how `upstream` tells the kstack repo. `retro` also checks that `git remote get-url origin` names the plugin's `repository` (`skills/retro/SKILL.md:107`).
+- **`retro` reads the plugin's `.claude-plugin/plugin.json`** for the kstack repo's `repository` field (`skills/retro/SKILL.md:107`, `:117`), which belongs to the stack, not a project.
+- **`retro` searches and files kstack issues with `gh issue ... --repo`** (`skills/retro/SKILL.md:118`, `:120`), because the kstack repo's tracker isn't the project's tracker doc.
 - **PR, CI and merge commands**: skills run `gh pr` and `gh run` themselves. The Tracker contract keeps code-host operations out of the tracker doc, and the review-and-land doc holds the rules, not the commands.
-- **The dev's own `~/.claude/CLAUDE.md`**, for the Runner and the visual tool (`skills/effort/runners.md:5`, `skills/verify/SKILL.md:120`, `skills/visuals/SKILL.md:13`, `skills/retro/SKILL.md:42`). It belongs to the dev, not the project.
-- **`retro` reads two things in the project's `CLAUDE.md`**: whether it says the plugin is a synced copy (`skills/retro/SKILL.md:102`), and how to make a worktree (`skills/retro/SKILL.md:90`).
+- **The dev's own `~/.claude/CLAUDE.md`**, for the Runner and the visual tool (`skills/effort/runners.md:5`, `skills/verify/SKILL.md:120`, `skills/visuals/SKILL.md:13`, `skills/retro/SKILL.md:43`). It belongs to the dev, not the project.
+- **`retro` reads two things in the project's `CLAUDE.md`**: whether it, or `AGENTS.md`, has the `## kstack` section, which tells a Shared-home project from one that didn't take kstack (`skills/retro/SKILL.md:108`), and how to make a worktree (`skills/retro/SKILL.md:95`).
 - **`code-review` reads `CONTRIBUTING.md`** as a standards source (`skills/code-review/SKILL.md:39`), a repo file, not a Project doc.
 - **`effort` reads the project's permission deny rules** (`skills/effort/runners.md:31`, `skills/effort/unattended.md:40`), which are settings, not a doc.
