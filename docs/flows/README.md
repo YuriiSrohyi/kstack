@@ -50,7 +50,7 @@ Scope → Spec → Tickets → Implement → Review → Verify → PR → Land
 | **Review** | Checks the diff against the project's standards and the ticket. | The commits since the last Checkpoint. | Fix commits, plus the findings noted but not acted on. |
 | **Verify** | Proves the change works for the user on the running app. | The reviewed branch, on the worktree's own stack. | A Result (`PASS`, `ISSUES` or `BLOCKED`) per line, with Evidence in `.scratch/verify/`. |
 | **PR** | Turns the draft PR into one a reviewer can judge in a minute. | The Effort branch and the Verify Evidence. | A ready PR: its Effort line, Evidence, Merge Danger, Rollback, and the important flag. |
-| **Land** | Gets the PR mergeable, merges it, and follows the project's After merge steps. | A ready PR. | A merged PR, the Effort closed, and the deploy healthy or rolled back, or no deploy at all. |
+| **Land** | Gets the PR mergeable, merges it, and follows the project's After merge steps. | A ready PR. | A merged PR, and the deploy healthy with the Effort closed, or no deploy at all with the Effort closed, or the deploy rolled back with the Effort left open. |
 
 - **Design is part of Scope.** Scope reaches for design skills when it needs them.
 - **Test is part of Implement.** Tests are written inside Implement, test-first.

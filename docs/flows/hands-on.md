@@ -91,7 +91,7 @@ Carry the tail on in either of two ways:
 
 Both work, because `kstack:ship` reads the PR's state before it acts:
 
-- **Merged**: it goes on to After merge.
+- **Merged**: it goes on to After merge. When the doc's Land's record says "None", nothing marks a finished Land, so a new session first asks you whether Land already ran.
 - **Still open**: it says what the PR still waits for, and stops again. New review comments or commits since the stop go through the usual steps first: a fix commit for a real finding, full Verify again when code changed, then the stop again.
 
 ### After merge

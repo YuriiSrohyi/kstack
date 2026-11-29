@@ -21,6 +21,8 @@ A project's docs can't change these.
 
 kstack also merges the base branch into the Effort branch and never rebases it. There is no rebase setting.
 
+One merge skips rule 4: a revert PR after a bad deploy. It restores code that full Verify already passed, so `kstack:ship` merges it on the dev's yes with its CI green, and runs the production smoke after it.
+
 ## The defaults
 
 Each default is one line in the project's review-and-land doc. To change it, write the project's value on that line. `kstack:setup` fills these lines from what the repo shows, such as its allowed merge methods, its branch rules, its PR template and CODEOWNERS.
@@ -67,7 +69,7 @@ One comment on the merged PR.
 ## When a project's rule and a skill's rule disagree
 
 - **The project's doc beats a default.** The skill follows the doc.
-- **A fixed rule beats the doc.** The skill does every step up to the one the rule forbids, stops, and hands that step to the dev with the rule and the doc's line. For example, when the doc forbids merge commits in a PR branch and the base branch has moved, `kstack:ship` merges nothing, stops before it marks the PR ready, and gives the dev the rebase commands.
+- **A fixed rule beats the doc.** The skill does every step up to the one the rule forbids, stops, and hands that step to the dev with the rule and the doc's line. For example, when the doc forbids merge commits in a PR branch, `kstack:ship` merges nothing at the tail. When the base branch has moved, or the branch already holds a merge commit, it stops before it marks the PR ready and gives the dev the rebase commands. `kstack:implement` and `kstack:effort` don't read that rule: they merge the base branch in at each Checkpoint, so on such a project expect that stop at the tail.
 - **A rule with no setting**, such as "every PR needs a changelog entry", goes in the project's `CLAUDE.md` or in Local notes. Skills follow it like any other instruction.
 
 A skill never quietly picks its own rule over the project's.
@@ -81,4 +83,4 @@ A project can keep the agent's tickets as Markdown files in the Local home, unde
 - **Follow-ups go in the PR body by title.** No colleague can open a local file, so the PR's Follow-ups section lists each follow-up's title. Each follow-up is a file in `tracker/inbox/`, marked `needs-triage`: a Checkpoint files what it finds outside its ticket, and `kstack:ship` files each pending contract step after the merge.
 - **Evidence stays in `.scratch/verify/`.** A closing comment names the path of each Evidence file in place of attaching it. `kstack:pr` puts the final Evidence on the PR.
 - **A park is answered at the desk.** Its push notification still fires, but no phone can open the file. Answer it by adding a comment headed `· dev` under the item's `## Comments`, then run `/kstack:effort <effort>` again. The run report gives each park's file path.
-- **Nobody else sees the tickets.** A colleague can't read or claim one, two machines never share an Effort, and a handoff to a colleague goes through the PR.
+- **Nobody else sees the tickets.** A colleague can't read or claim one, and two machines never share an Effort. To pass work to a colleague, use the PR: `/kstack:handoff` posts its note on the ticket, which on local files no colleague can open.
