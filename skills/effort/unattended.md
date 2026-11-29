@@ -158,4 +158,4 @@ In an Effort session, every place in `SKILL.md` that asks or stops for the dev c
 | 6. The tail | `kstack:ship <effort>` | `kstack:ship <effort> --unattended`. It marks the PR ready only with every full-Verify Result `PASS` and CI green, and never asks the merge question. A stop it reports with its gate, Evidence, question and options: park the Effort with them. |
 | A push notification | When the run waits on the dev | At each park. The queue sends one more at the end. |
 
-An Effort session's report is `SKILL.md`'s, with each park in place of each gate's answer. Under Orca, end with your `worker_done`.
+An Effort session's report is `SKILL.md`'s, with each park in place of each gate's answer. Under Orca, send your `worker_done`, then end your turn with the report.
