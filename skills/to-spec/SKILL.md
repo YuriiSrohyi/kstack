@@ -1,6 +1,6 @@
 ---
 name: to-spec
-description: Spec, the Effort's contract. Turns the design agreed in this conversation into a spec issue with user stories, test seams, How we'll verify and, for a schema change, Migration safety. Use when a design is agreed and needs a spec.
+description: Spec, the Effort's contract. Turns the design agreed in this conversation into a spec with user stories, test seams, How we'll verify and, for a schema change, Migration safety. Use when a design is agreed and needs a spec.
 argument-hint: "[--effort] [<design | issue>]"
 ---
 
@@ -15,13 +15,15 @@ The spec is a **synthesis**: the design is already agreed, in this conversation 
 
 ## 1. Gather
 
-Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says. Read the product doc, the glossary and any ADR in the area, then the code the design touches. Read the tracker doc for how to create, assign and link an issue.
+Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says. Read the product doc, the glossary and any ADR in the area, then the code the design touches. Read the tracker doc's Create, Read and Claim headings, which publish the spec, and Comment and Source item when the idea came from an issue or a team item. Each tracker step below names the heading it follows.
 
-Collect the design from the conversation, or from the issue the argument names: the restate, every decision with its reason, each glossary or ADR edit with its text, each prototype with its branch and the question it settled, and the issue the idea came from.
+Collect the design from the conversation, or from the issue the argument names, read as Read says: the restate, every decision with its reason, each glossary or ADR edit with its text, each prototype with its branch and the question it settled, and the issue the idea came from.
+
+**The team's item.** When the idea came from an item in the team's own tracker, such as a Jira or Linear key, read it as the tracker doc's Source item says. The spec then carries a `Source:` line that names it. When Source item says the Efforts start in this tracker, or says None, no spec has a `Source:` line: link an issue of this tracker under Further Notes, as step 5 says.
 
 A call the spec needs that the design leaves open gets decided here, from the product doc, the glossary and the code, and goes into the spec marked "decided in the spec", with its reason, so the dev's read of the spec catches it.
 
-**Done when** the chat names the actors and principles the design touches, in the product doc's words; the glossary terms it uses; every decision and the calls decided here; each glossary or ADR edit; and each prototype.
+**Done when** the chat names the actors and principles the design touches, in the product doc's words; the glossary terms it uses; every decision and the calls decided here; each glossary or ADR edit; each prototype; and the item the idea came from, or none.
 
 ## 2. Seams
 
@@ -40,10 +42,15 @@ Seams follow the rule in `agent-ready`. Load it now: it defines pre-agreed, exis
 
 Write the spec's **done-predicate**: the lines that pass or fail on the finished feature. The tail's full Verify hands this section alone to a fresh subagent, with the project's verify skill and none of this conversation, so each line stands on its own.
 
-- **Test** lines name the seam and the behaviour the test asserts through it: "Test: through the Quotes module interface, a Client's second Next Step on the same Quote Version is refused."
+- **Test** lines name the seam and the behaviour the test asserts through it: "Test: through the Orders module interface, a second refund of the same Order is refused."
 - **App** lines are a check on the running app, written like a ticket's Verify: line: the viewport, the actor and seeded account, what they do, what they see. Use the viewports and the seed the project's verify doc and product doc name.
 
 Each line passes or fails on its own; "the form works" is a line nobody can fail. Name every seed record an App line needs, and look each one up in the seed. Work out each count or state a line expects from the seed's code, as `agent-ready`'s Verify: line says. Data the seed lacks is part of the feature: write it into a user story or an implementation decision, so a ticket creates it.
+
+Two projects lack a part an App line names:
+
+- **No seed**: the verify doc names none. The App line's first action makes the records it needs through the app, as its actor, and each count it expects comes from those records. Say so in Not done.
+- **No viewports**: the verify doc's Viewports says None. The App line names no viewport, and runs in the app's default window. Say so in Not done.
 
 **Done when** every user story is covered by at least one line, every line passes or fails on its own, every seed record an App line needs is in the seed or in the spec as work, and every count or state a line expects is worked out from the seed's code or a freshly seeded stack.
 
@@ -60,22 +67,24 @@ Only when the design changes the database schema; otherwise go to step 5. Load `
 
 ## 5. Publish
 
-Write the spec to the template below in the glossary's terms, keeping to every ADR in the area unless an ADR edit in the spec changes it, then create it on the tracker, as the tracker doc says.
+Write the spec to the template below in the glossary's terms, keeping to every ADR in the area unless an ADR edit in the spec changes it, then create it as the tracker doc's Create says.
 
 - **Title**: the outcome, in the glossary's terms.
-- **Assignee**: the dev driving the Effort, the human this session runs for (on GitHub, `@me`).
-- **Labels**: none. The spec is the Effort, and the tickets cut from it carry `ready-for-agent`; on the spec, that label would put the whole Effort on an agent's frontier as one ticket.
-- **Links**: the issue the idea came from, if any, under Further Notes, and a comment on it pointing to the spec.
+- **Claim**: taken for the dev driving the Effort, the human this session runs for, as the tracker doc's Claim takes it.
+- **Labels**: no state role. The spec is the Effort, and the tickets cut from it carry `ready-for-agent`; on the spec, that role would put the whole Effort on an agent's frontier as one ticket.
+- **`Source:` line**: the team's item from step 1, by its key or link, where Source item says. Where the tracker doc's file format has top lines, as local files do, it is one of them; otherwise it is the body's first line.
+- **Links**: an issue of this tracker that the idea came from goes under Further Notes, and gets a comment pointing to the spec, posted as Comment says.
 
-Then read the issue back.
+Then read the spec back as Read says.
 
-**Done when** the read-back shows every template section filled (Migration safety and Glossary and ADR edits only where they apply), the assignee set and no labels, and the issue the idea came from, if any, has the comment linking the spec.
+**Done when** the read-back shows every template section filled (Migration safety and Glossary and ADR edits only where they apply), the claim held by this session's take, as Claim reads who holds it, and no state role, the `Source:` line when the idea came from a team item, and the issue the idea came from, if any, has the comment linking the spec.
 
 ## 6. Report
 
 End with:
 
-- the spec's link;
+- the spec's id, and its link or path;
+- its `Source:` line, or that it has none and why;
 - each new seam and who approved it, or that the go-ahead will;
 - the calls decided in the spec, each with its reason;
 - **Not done**: every step you skipped or did differently, with why.
@@ -87,6 +96,8 @@ End with:
 Describe behaviour, modules and interfaces, which last while the spec waits for its tickets; leave out file paths and code, which go stale. The one exception: a snippet from a prototype that encodes a decision more precisely than prose can (a state machine, a reducer, a schema, a type shape). Inline its decision-rich part inside that decision and say it came from a prototype.
 
 ```markdown
+Source: <the team's item, by its key or link; only when the idea came from one>
+
 ## Problem Statement
 
 The problem the user faces, from the user's perspective.
@@ -102,7 +113,7 @@ A LONG, numbered list, extremely extensive, that covers every aspect of the feat
 1. As a <actor>, I want <feature>, so that <benefit>
 
 <user-story-example>
-1. As a Member, I want to send a Quote from my phone, so that the Client has it before the other contractors answer
+1. As a shop owner, I want to refund an Order from my phone, so that the customer has the money back before they call
 </user-story-example>
 
 ## Implementation Decisions

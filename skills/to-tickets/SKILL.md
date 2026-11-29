@@ -1,7 +1,7 @@
 ---
 name: to-tickets
-description: Tickets, the slicing of a spec into agent-ready tracer-bullet sub-issues with native blocked_by edges, collision edges included. Use when a spec needs its tickets, or to break a plan or the conversation into tickets.
-argument-hint: "[--effort] [#spec | spec path]"
+description: Tickets, the slicing of a spec into agent-ready tracer-bullet child tickets with blocking edges, collision edges included. Use when a spec needs its tickets, or to break a plan or the conversation into tickets.
+argument-hint: "[--effort] [<spec id> | spec path]"
 ---
 
 Break a spec into **tickets**: tracer-bullet vertical slices, each one agent-ready and each declaring the tickets that **block** it. A ticket's blockers are its edges, and there are two kinds:
@@ -11,7 +11,7 @@ Break a spec into **tickets**: tracer-bullet vertical slices, each one agent-rea
 
 A collision point is a **generated file** (a migration journal, a schema snapshot) or a **public interface** (an API contract, a module's exported surface). Shared mutable state serializes. A ticket writes a public interface when it adds, changes or removes anything on it, a new procedure or a new export included, so two tickets that each add their own procedure to one contract collide. Each API contract and each module's exported surface is one collision point, unless the project's docs name a finer one. A file two tickets edit by hand, such as a page component, is no collision point: git merges it.
 
-The project's Project docs hold its specifics: the tracker doc (creating an issue, sub-issues, `blocked_by` edges, labels, and its Triage labels section), the product doc, the glossary and the ADRs, and the code rules that name its generated files and contracts. Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says. Load `agent-ready` before the first ticket you write: it is the bar every ticket clears.
+The project's Project docs hold its specifics: the tracker doc's Read, Create, Edit, Children, Blocking, Claim and Triage labels headings, the product doc, the glossary and the ADRs, and the code rules that name its generated files and contracts. Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says. Each tracker step below names the heading it follows. Load `agent-ready` before the first ticket you write: it is the bar every ticket clears.
 
 ## Modes
 
@@ -20,11 +20,11 @@ The project's Project docs hold its specifics: the tracker doc (creating an issu
 
 ## 1. Read
 
-Read the spec in full: the issue's body, comments, labels and any sub-issues it already has, or the spec in the conversation. Then the product doc, the glossary, the ADRs in the area and the code the spec touches. Use the glossary's terms in every ticket.
+Read the spec in full, as the tracker doc's Read says: its body, comments and labels, and the tickets it already has, listed as Children says. Or read the spec in the conversation. Then the product doc, the glossary, the ADRs in the area and the code the spec touches. Use the glossary's terms in every ticket.
 
 Find the project's collision points in its code rules: which files are generated, which interfaces are contracts, and any finer point they name. Look for a **prefactor** too: "make the change easy, then make the easy change".
 
-Sub-issues the spec already has stay as they are: slice only what they leave uncovered, and say so in the breakdown. They still take part in step 3's edges, because a new slice can need or collide with one.
+Tickets the spec already has stay as they are: slice only what they leave uncovered, and say so in the breakdown. They still take part in step 3's edges, because a new slice can need or collide with one.
 
 **Done when** the chat lists the spec's user stories, its How we'll verify lines, its test seams, and each collision point with the doc or rule that names it.
 
@@ -51,13 +51,13 @@ Carry the spec into the slices: every user story and every How we'll verify line
 
 ## 3. Edges
 
-The spec's existing sub-issues are nodes here too, ahead of the new slices. Every edge goes on a new slice, so the existing ones stay as they are.
+The spec's existing tickets are nodes here too, ahead of the new slices. Every edge goes on a new slice, so the existing ones stay as they are.
 
-- **Need edges**: give each slice an edge to every slice or existing sub-issue whose code it builds on.
+- **Need edges**: give each slice an edge to every slice or existing ticket whose code it builds on.
 - **The order**: one order for the whole graph. Each node comes after everything it needs, directly or through another node; slicing order breaks the ties. Every chain below follows it, so chains can't loop.
-- **Collision edges**: for each collision point, list every slice and existing sub-issue that writes it. Two or more make a **chain**: put them in the order and block each one by the one before it.
+- **Collision edges**: for each collision point, list every slice and existing ticket that writes it. Two or more make a **chain**: put them in the order and block each one by the one before it.
 
-**Done when** the chat has a table of every slice and existing sub-issue with each of its edges marked `needs` or `collides: <collision point>`, every collision point with two or more of them is a chain, and the graph has no cycle.
+**Done when** the chat has a table of every slice and existing ticket with each of its edges marked `needs` or `collides: <collision point>`, every collision point with two or more of them is a chain, and the graph has no cycle.
 
 ## 4. Breakdown
 
@@ -86,19 +86,27 @@ Write each ticket body to `agent-ready`'s template:
 - `Seams:` from step 4, each with what it catches and misses. A seam the dev approved in step 4 says `(new, approved by @<dev> in to-tickets)`;
 - `Verify:` from the spec's How we'll verify line for this slice, naming each seed record it needs. Look each one up in the project's seed, and work out each count or state it expects from the seed's code, as `agent-ready`'s Verify: line says; data the seed lacks is an acceptance criterion of this ticket or of a ticket that blocks it.
 
-File the tickets in dependency order, blockers first, so every edge can name a real issue. Give each the shape `agent-ready` asks for, as the tracker doc says: a sub-issue of the spec when the spec is an issue, a native `blocked_by` edge for each edge in the table, the `ready-for-agent` label, no assignee. Leave the spec itself as it is.
+File the tickets in dependency order, blockers first, so every edge can name a real ticket. Give each the shape `agent-ready` asks for, each part as its tracker doc heading says:
 
-Then run `agent-ready`'s **Checking an issue** on every filed ticket, as its own pass after filing, through the fresh reader that skill starts for an issue you wrote. It reads each issue back from the tracker. Edit each ticket that has a gap, and have a fresh reader check the edited ones again, until each reports agent-ready. A draft you checked before filing still gets this pass, because the tracker holds what the next session reads. In Effort mode, a new seam awaiting approval at Implement is the one gap a ticket may keep.
+- **Create** the ticket, and make it a child of the spec as **Children** says, when the spec is on the tracker. On local files, Children is the ticket's place: a file in the Effort's folder.
+- **Blocking**: one edge for each edge in the table. When Blocking says None, write the edges as a `Blocked by:` line instead, with each blocker's id, such as `Blocked by: k13, k15`, or `Blocked by: none`: one of the top lines where the tracker doc's file format has them, and otherwise the first line of the ticket's body. Name this fallback in the report.
+- **Triage labels**: the `ready-for-agent` role.
+- **Claim**: nobody holds it.
 
-**Done when** every slice is a filed issue with its label, a sub-issue of the spec when the spec is an issue, its `blocked_by` edges read back from the tracker match the step 3 table, and the fresh reader's last check of each filed ticket reports agent-ready, or only that new-seam gap in Effort mode.
+Leave the spec itself as it is.
+
+Then run `agent-ready`'s **Checking an issue** on every filed ticket, as its own pass after filing, through the fresh reader that skill starts for an issue you wrote. It reads each ticket back as Read says. Edit each ticket that has a gap, as Edit says; a missing edge in a `Blocked by:` top line is rewritten in that line, since Edit leaves the top lines as they are. Then have a fresh reader check the edited ones again, until each reports agent-ready. A draft you checked before filing still gets this pass, because the tracker holds what the next session reads. In Effort mode, a new seam awaiting approval at Implement is the one gap a ticket may keep.
+
+**Done when** every slice is a filed ticket with its role, a child of the spec when the spec is on the tracker, its edges read back from the tracker (through Blocking, or its `Blocked by:` line) match the step 3 table, and the fresh reader's last check of each filed ticket reports agent-ready, or only that new-seam gap in Effort mode.
 
 ## 6. Report
 
 End with:
 
-- each ticket with its link, in dependency order;
+- each ticket with its id and its link or path, in dependency order;
 - the edge table, each edge marked `needs` or `collides: <collision point>`;
 - the first frontier;
+- how the edges were written: through Blocking, or as `Blocked by:` lines because Blocking says None;
 - each contract step left to a later Effort, or none;
 - each ticket's `agent-ready` verdict, and each new seam with who approves it;
 - **Not done**: every step you skipped or did differently, with why.
