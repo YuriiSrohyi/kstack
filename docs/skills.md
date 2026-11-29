@@ -476,7 +476,7 @@ One `### kstack:<name>` section per skill.
   - Each feature gets a `PASS`, `ISSUES` or `BLOCKED` Result, with a proof note, by `kstack:verify`'s proof rules, so this pass and a Verify judge proof the same way. `BLOCKED` with the prerequisite and the route tried takes the place of Upstream's `verified-unreachable`.
   - The run notes and Evidence go to `.scratch/verify/maintain-verification-skill/`, in the Local home, in place of Upstream's scratch location.
   - The stack follows the testing doc's lifecycle, as in `kstack:create-verification-skill`: the last Cleanup undoes the pass's own state, and the stack stops only when the pass started it and the testing doc says to. Upstream tears everything down.
-  - In the Shared home, the PR goes from `verify/maintain-<date>` into the default branch, or into the current branch when HEAD has commits of its own, since the map then describes that branch's app.
+  - In the Shared home, the PR goes from `verify/maintain-<date>` into the review-and-land doc's Base branch, or into the current branch when HEAD has commits of its own, since the map then describes that branch's app.
   - Upstream's "recent churn" is the commits since the skill's folder last changed, since that's when the map was last brought up to date. Upstream doesn't say how far back to look. In the Local home the folder has no git history, so it is the commits since its newest file's time.
   - Its steps end with a Done when, and the report has a Not done list (see Steps).
 - **For kstack** ([Port the verify-skill builders](https://github.com/YuriiSrohyi/kstack/issues/31)):
