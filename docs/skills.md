@@ -463,7 +463,7 @@ One `### kstack:<name>` section per skill.
   - Its sentence about bq's sync and its BoltQuote example go.
 - **Not taken**: none
 - **Decided in**: bq: Verify
-- **Status**: planned
+- **Status**: live
 
 ### kstack:maintain-verification-skill
 
@@ -488,7 +488,7 @@ One `### kstack:<name>` section per skill.
   - **Edit scope** reaches past the skill's folder to the helper scripts and task-runner entries its Helpers section names, which can sit where the project keeps its scripts in the Shared home, and to the line under the verify doc's "Verify skill" heading. The PR stays confined to those files.
 - **Not taken**: the daily scheduled run.
 - **Decided in**: bq: Verify
-- **Status**: planned
+- **Status**: live
 
 ### kstack:benchmark-checklist
 
