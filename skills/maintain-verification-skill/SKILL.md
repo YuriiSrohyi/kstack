@@ -19,7 +19,7 @@ Run every project command, such as the stack's start, as `${CLAUDE_PLUGIN_ROOT}/
 The pass ends with one of these, named in the report:
 
 - **clean**: every feature got source and live coverage, and nothing in Edit scope needed changing, the verify doc's line included, apart from a line step 1 gives the dev instead of writing it. No branch, no PR, no edit.
-- **changed**: proven corrections, in one PR in the Shared home, or written in place in the Local home.
+- **changed**: proven corrections: those in the repo in one PR, and those under `.scratch/` written in place.
 - **blocked**: coverage couldn't finish, or a proven fix couldn't ship safely. The report says exactly what blocked it.
 
 A feature that is `BLOCKED` with its prerequisite and the route tried (step 5) counts as covered. Filing a product bug doesn't change the outcome either: a pass that filed one and changed nothing is clean.
@@ -135,5 +135,5 @@ For **clean** or **blocked**, make no branch and no PR.
 - **Coverage**: one row per feature, with its Result, the drift fixed and the path of its proof note.
 - **Product bugs**: each filed item's link or path, each comment on an item that already covered one, each bug's title and body held for the dev to file, or "none".
 - **Missing journeys** added, and each `BLOCKED` feature's prerequisite.
-- **The PR** URL, or why there is none. In the Local home, or when every change is in a verify doc under `.scratch/`: the files changed in place.
+- **The PR** URL, or why there is none, and each file changed in place under `.scratch/`.
 - **Not done**: every step you skipped or did differently, with why, or "none".
