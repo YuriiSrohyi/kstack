@@ -163,6 +163,9 @@ effort done yes "$same" "$closing" "$park";                                     
 at='2026-01-01 09:30' utc=2026-01-01T00:30:00Z
 effort open no; ticket open no wt-a none 0 "$child";                              check started effort
 grep -q -- "--head k$n-sample " "$tmp/gh.args"
+# With the Effort branch given, such as one named by a prefixed pattern, its PRs are the ones read.
+sh "$here/state-local.sh" "k$n" "feature/PROJ-1-k$n-sample" > /dev/null
+grep -q -- "--head feature/PROJ-1-k$n-sample " "$tmp/gh.args"
 merged=''
 echo '[]' > "$tmp/merged"
 at='2026-02-02 09:00' utc=2026-02-02T00:00:00Z
