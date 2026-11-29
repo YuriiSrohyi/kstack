@@ -52,12 +52,12 @@ Each ticket gets a fresh session, and `/kstack:implement <ticket>` runs the whol
 1. **Implement.** Claim the ticket before any work. Build it test-first, commit at each green step, and get the testing doc's full check green.
 2. **Review** the commits since the last Checkpoint with `kstack:code-review`, and fix what it finds. Findings left for later go in the ticket's closing comment.
 3. **Verify, light.** The session that built the ticket proves only its **Verify:** line. A ticket with `Verify: none` skips this. On `ISSUES`, the session goes back to Implement, and the ticket closes only on `PASS`. On `BLOCKED`, it fixes a cause inside the ticket, such as seed data the ticket should have added, and stops for you on any other cause.
-4. **Push.** The first Checkpoint also opens the draft PR.
-5. **Close the ticket** with a comment that lists its commits and its Evidence. Closing the ticket clears its blocking edges, so the next ticket becomes free to start. The PR's Effort line would act only at the merge.
+4. **Push.**
+5. **Close the ticket** with a comment that lists its commits and its Evidence. Closing the ticket clears its blocking edges, so the next ticket becomes free to start. The PR's Effort line would act only at the merge. Then `kstack:pr` ticks the ticket in the draft PR's list. The first Checkpoint opens the draft PR at this step.
 
 The next Checkpoint doesn't wait for CI. A red check on the draft PR gets fixed in the next Checkpoint, before that ticket closes.
 
-The Checkpoint stops for you at three kinds of gate: an action `git revert` can't undo, a new test seam, and a cause outside the ticket that blocks the work. It goes ahead without asking on everything else. A fix loop that is still red after 2 rounds stops for you too.
+The Checkpoint stops for you at three kinds of gate: an action `git revert` can't undo, a new test seam, and a cause outside the ticket that blocks the work. It also stops before any edit when the ticket isn't agent-ready, the working tree holds someone's files, or the branch belongs to another Effort, and it stops when a fix loop is still red after 2 rounds or a project command no longer runs. It goes ahead without asking on everything else.
 
 ## Tail
 
@@ -101,16 +101,16 @@ Both work, because `kstack:ship` reads the PR's state before it acts:
 1. **Healthy.** It waits until every deployment the merge triggers reaches its success state, and CI on the base branch is green for the merge.
 2. **Production smoke.** `kstack:verify smoke` proves the doc's smoke lines on production. It only reads.
 3. **Watch.** One background command reads the doc's signals at the doc's check times, and compares them with the window before the deploy.
-4. **Healthy result**: it writes Land's record (by default one comment on the merged PR), files each follow-up the PR body names, such as a contract step of a migration, stops the stack, and closes the Effort if the merge didn't.
+4. **Healthy result**: it writes Land's record (by default one comment on the merged PR), files a follow-up for each pending contract step the PR body's Rollback section names, such as a column to drop, stops the stack, and closes the Effort if the merge didn't. Other follow-ups were filed during the Checkpoints.
 5. **Not healthy**: it proposes a rollback with its Evidence and waits for your yes. It restores the previous deployment as the doc's Rollback says, then opens a revert PR. The revert rolls back code, never the schema: the migration files stay, and a bad migration gets fixed forward with a new one.
 
 ### Land when a merge deploys nothing
 
-When the doc's Healthy, Production smoke and Watch all say "None", Land ends at the merge. After the merge, `kstack:ship` does four things:
+When the doc's Healthy, Production smoke and Watch all say "None", Land ends at the merge. After the merge, `kstack:ship` does four things, then stops the local stack:
 
 1. It reads the merge back.
 2. It writes Land's record, with the doc's reason for "None".
-3. It files the follow-ups, such as contract steps.
+3. It files a follow-up for each pending contract step.
 4. It closes the Effort, where the merge didn't close it. On local files a merge never closes it.
 
 A project whose merge deploys to staging describes staging under those headings.

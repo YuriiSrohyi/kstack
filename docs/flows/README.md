@@ -21,7 +21,7 @@ A **Flow** is a way through the dev lifecycle with kstack. These docs are for pe
    | An idea or an issue, and you want one command to carry it to the merge | `/kstack:effort <idea or issue>` | [One-command](one-command.md) |
    | Approved Efforts to run while you're away | `/kstack:effort --unattended <effort> …` | [Unattended](unattended.md) |
 
-Each session prints these entry points when it starts.
+Each session prints the first four entry points when it starts.
 
 ## The three Flows
 

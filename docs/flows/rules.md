@@ -17,6 +17,8 @@ A project's docs can't change these.
 7. No force-push without the dev's say-so.
 8. A fix loop gets 2 rounds, then stops for the dev.
 
+One skill differs from rule 8 today: `kstack:code-review` runs its Risk axis again after each round of fixes, and stops for the dev after the third cycle, not the second.
+
 kstack also merges the base branch into the Effort branch and never rebases it. There is no rebase setting.
 
 ## The defaults
@@ -36,7 +38,7 @@ Each default is one line in the project's review-and-land doc. To change it, wri
 
 - **The branch name keeps the Effort's id**, because the skills find the Effort branch by the id.
 - **With a PR template**, `kstack:pr` fills the template's sections in its order. Below the template it adds what the template has no place for: Evidence, Merge Danger, Rollback, and the ticket list.
-- **The Risk list** and the **After merge** headings (Healthy, Production smoke, Watch, Rollback, Land's record) have no default value. They hold the project's own steps, or "None" with the project's reason.
+- **The Risk list** and four of the **After merge** headings (Healthy, Production smoke, Watch and Rollback) have no default value. They hold the project's own steps, or "None" with the project's reason. **Land's record** defaults to one comment on the merged PR.
 - **Commit message rules**, such as Conventional Commits, are not a setting. They are code rules, in the project's `CLAUDE.md` or in Local notes.
 - **Two Wave rules live in other docs.** `kstack:to-tickets` finds collision points in the project's code rules. The cap on parallel stacks is the testing doc's `Parallel cap` line.
 
@@ -76,7 +78,7 @@ A project can keep the agent's tickets as Markdown files in the Local home, unde
 
 - **Ids are written `k12`**, never `#12`, so GitHub links nothing by accident. The default branch name is the Effort's folder name, such as `k12-discount-line`.
 - **The PR names its Effort with an `Effort:` line**, such as `Effort: k12`, in place of `Closes #12`. A merge can't close a file, so `kstack:ship` closes the Effort itself after the merge, and its folder moves to `done/`.
-- **Follow-ups go in the PR body by title.** No colleague can open a local file, so the PR's Follow-ups section lists each follow-up's title. `kstack:ship` files each one as a file in `tracker/inbox/`, marked `needs-triage`.
+- **Follow-ups go in the PR body by title.** No colleague can open a local file, so the PR's Follow-ups section lists each follow-up's title. Each follow-up is a file in `tracker/inbox/`, marked `needs-triage`: a Checkpoint files what it finds outside its ticket, and `kstack:ship` files each pending contract step after the merge.
 - **Evidence stays in `.scratch/verify/`.** A closing comment names the path of each Evidence file in place of attaching it. `kstack:pr` puts the final Evidence on the PR.
 - **A park is answered at the desk.** Its push notification still fires, but no phone can open the file. Answer it by adding a comment headed `· dev` under the item's `## Comments`, then run `/kstack:effort <effort>` again. The run report gives each park's file path.
 - **Nobody else sees the tickets.** A colleague can't read or claim one, two machines never share an Effort, and a handoff to a colleague goes through the PR.

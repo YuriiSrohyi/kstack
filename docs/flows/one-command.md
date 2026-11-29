@@ -42,7 +42,7 @@ flowchart LR
 |---|---|---|
 | An idea | Scope, then Spec and Tickets | On the spec |
 | A small change | Scope, which writes one agent-ready ticket | On that ticket |
-| A foggy idea | Nowhere: the run stops and points you to `/kstack:wayfinder` | |
+| A foggy idea | Scope, which finds it foggy. The run stops there and points you to `/kstack:wayfinder` | |
 | A spec | Tickets | Already given |
 | A spec with tickets | The first Wave | Already given |
 | One `ready-for-agent` or bug ticket | One Checkpoint, then the tail | Already given |
@@ -64,7 +64,7 @@ An idea with several capabilities runs the first one. The report lists the rest,
 The orchestrator stops for you at:
 
 - **Go-ahead**: on the spec or the single ticket.
-- **Inside a Checkpoint**: an action `git revert` can't undo, a new seam, and `BLOCKED` for a cause outside the ticket.
+- **Inside a Checkpoint**: the Hands-on Checkpoint's stops, mainly an action `git revert` can't undo, a new seam, and `BLOCKED` for a cause outside the ticket.
 - **In the run**: questions only you can answer, such as a ticket you closed in the middle of the run, or a check that couldn't run.
 - **In the tail**: full Verify or CI still failing after 2 fix rounds, the merge, and a rollback.
 
@@ -79,7 +79,7 @@ The Runner is how the orchestrator starts a Checkpoint and hears it end. Name yo
 | Plain `claude -p` | `claude -p` in the background | A comment on the ticket that starts `**Gate:`. The child exits, and your answer resumes it. | `claude --resume <id>`, from the ticket's "Checkpoint started" comment, once the child has exited |
 | Orca | An Orca worker, in the Effort worktree or a child worktree | `orchestration ask`. The child waits for the answer. | The worker's tab in Orca |
 
-A child runs with the orchestrator's permission mode, and the project's `permissions.deny` rules still apply.
+Under `claude -p`, a child runs with the orchestrator's permission mode. An Orca worker starts the way your Orca setting starts agent tabs. Either way the project's `permissions.deny` rules still apply.
 
 ## Pause and resume
 
