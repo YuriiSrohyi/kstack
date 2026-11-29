@@ -214,6 +214,7 @@ One `### kstack:<name>` section per skill.
   - It takes the map, the child ticket and its type, blocking, the frontier, the claim and the resolve step from the tracker doc's Wayfinding operations heading, and Create, Read, Edit, Children, Comment and Close from the headings of those names. On "None" under Wayfinding operations, it says that it doesn't run in this project and stops.
   - On local files a map lives at `.scratch/tracker/maps/<name>/map.md`, with its tickets beside it, and the claim is the ticket's `Claim:` line, read back after it is written. Research findings still go on a pushed `research/<name>` branch.
   - A ticket the map no longer needs is closed as dropped, never deleted, since the local tracker deletes nothing.
+  - Every session ends with a report and a Not done list (see Entries), which Upstream lacks. In the first run of this PR's map case, neither session's report had one.
 - **Not taken**: none
 - **Decided in**: bq: Scope, design and tickets; the fork in [Port the planning skills](https://github.com/YuriiSrohyi/kstack/issues/30)
 - **Status**: live
@@ -298,7 +299,7 @@ One `### kstack:<name>` section per skill.
   - Its numbered steps end on a Done when, and its report has a Not done list (see Entries).
   - **Tracker operations** ([Port the planning skills](https://github.com/YuriiSrohyi/kstack/issues/30)): each tracker step names its tracker doc heading: Read, List and search, Create, Comment, Children, Blocking, Claim, Close, Triage labels, Category label, Shareable link and PRs as a request surface. With Category label as "None", an issue carries its state role only; with Blocking as "None", its edges are a `Blocked by:` line.
   - On local files it runs on `inbox/`, where follow-ups arrive with `Label: needs-triage`.
-  - With List and search as "None", it says that it doesn't run in this project, and changes nothing.
+  - With List and search as "None", it says that it doesn't run in this project, for a named item too, changes nothing, and ends with a Not done list. In the first run of this PR's case, it had no Not done list and offered to triage an item by its id.
   - **A changed brief** is a new `## Agent brief` comment that names the one it replaces, and the latest is the contract. Upstream edits the comment in place, and no tracker operation edits a comment.
 - **Not taken**: none
 - **Decided in**: bq: Scope, design and tickets; built in bq: Build bq:triage
