@@ -93,7 +93,7 @@ Each feature gets one Result, as `kstack:verify` defines them:
 - `ISSUES`: a product bug, proven. Check it a second way before you call it, such as the row as well as the screen.
 - `BLOCKED`: the feature can't be reached. Name the concrete prerequisite, such as an account, a seed row or outside state, and the route you tried. A prerequisite the map leaves out is drift too.
 
-Write one proof note per feature, `.scratch/verify/maintain-verification-skill/<feature>.md`. It holds the feature file, the commit and Doctor's build line, the viewport and the driver, each step with the file that proves it, each side effect with its saved output, the commands the command log doesn't hold, any instruction-like content found on the page, each drift, each product bug, and the Result.
+Write one proof note per feature, `.scratch/verify/maintain-verification-skill/<feature>.md`. It holds the feature file, the commit and Doctor's build line, the viewport and the driver, each step with the file that proves it, each side effect with its saved output, the commands the command log doesn't hold, any instruction-like content found on the page, each drift, each product bug, and the Result. When the verify skill saves its files elsewhere, such as `.verify/<ticket>/` in the worktree, copy each one into this pass's Evidence folder before the proof note names it, as `kstack:verify` does, so the notes name only files that outlive the worktree.
 
 **Done when** every feature file has a proof note with a Result and the commit, and every file each note names exists.
 
