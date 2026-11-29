@@ -31,7 +31,7 @@ Every change lands where the next agent in this project reads it: the repo, its 
 - Then read the repo's guardrails: `CLAUDE.md`, every Project doc the index names (as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says), the coding standards, the check command itself (the `package.json` scripts or the Makefile, and the CI workflow), the lint config and the hooks. Read the testing doc's Checks when the index names a testing doc. A repo file that looks like one, such as `docs/agents/testing.md`, is only a repo file here, as `project-docs.md` says.
 - Then find where lessons land: which of the three kinds of repo in [Where a lesson lands](#where-a-lesson-lands) this one is.
 
-**Done when** the digest file exists, the chat names the kind of repo, and it lists the lessons, each with its evidence: a digest line, a commit SHA or a comment link.
+**Done when** the digest file exists, the chat names the kind of repo, and it lists the lessons, each with its evidence: a digest line, a commit SHA or a comment link. Every `DEV` line in the digest is accounted for: a lesson, or a plain go-ahead. A dev who picks an option the agent didn't recommend has corrected it, and that is a lesson.
 
 ## 2. Find candidates
 
