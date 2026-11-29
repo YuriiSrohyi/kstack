@@ -18,7 +18,7 @@ Run every project command, such as the stack's start, as `${CLAUDE_PLUGIN_ROOT}/
 
 The pass ends with one of these, named in the report:
 
-- **clean**: every feature got source and live coverage, and nothing in Edit scope needed changing, the verify doc's line included. No branch, no PR, no edit.
+- **clean**: every feature got source and live coverage, and nothing in Edit scope needed changing, the verify doc's line included, apart from a line step 1 gives the dev instead of writing it. No branch, no PR, no edit.
 - **changed**: proven corrections, in one PR in the Shared home, or written in place in the Local home.
 - **blocked**: coverage couldn't finish, or a proven fix couldn't ship safely. The report says exactly what blocked it.
 
