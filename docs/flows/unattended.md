@@ -66,8 +66,8 @@ When a doc is missing, or a heading the run needs is still Open, the run doesn't
 
 A parked ticket or Effort:
 
-- gets the `parked` mark;
-- loses its claim, so it is free to take again;
+- gets the `parked` mark.
+- loses its claim, so it is free to take again.
 - gets one comment:
 
   ```markdown
@@ -99,14 +99,21 @@ Answer with a comment on the issue: "2" is enough. The next run reads the answer
 
 The tracker and the branches, as in every Flow. Unattended adds:
 
-- one comment per park and per decided seam, never an edit;
-- Evidence as pointers, not prose;
-- a correction as a new comment that starts `**Supersedes:`, and a new **Parked** comment when an unanswered park's question or options change;
-- a **Resumed** comment when a run picks up an answered park.
+- One comment per park and per decided seam, never an edit.
+- Evidence as pointers, not prose.
+- A correction as a new comment that starts `**Supersedes:`, and a new **Parked** comment when an unanswered park's question or options change.
+- A **Resumed** comment when a run picks up an answered park.
 
 ## Coming back
 
-The run report has one section per outcome: **Ready** first, each with its PR, the head CI is green on and full Verify's Results; then **Parked**, each with its gate, its question and its comment; then **Dropped**, **Refused** and **Not started**, and a **Not done** list. One push notification announces it. Then run `/kstack:effort <effort>` for each, attended, or `--unattended` again. `/kstack:ketchup` catches you up later.
+The run report has one section per outcome, in this order:
+
+1. **Ready**, each with its PR, the head CI is green on and full Verify's Results.
+2. **Parked**, each with its gate, its question and its comment.
+3. **Dropped**, **Refused** and **Not started**.
+4. A **Not done** list.
+
+One push notification announces it. Then run `/kstack:effort <effort>` for each, attended, or `--unattended` again. `/kstack:ketchup` catches you up later.
 
 ## Staying awake
 
