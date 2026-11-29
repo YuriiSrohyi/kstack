@@ -109,6 +109,7 @@ How to read a row:
 | `ship` | Review-and-land doc | Risk list, The important flag, PR, Merge, Healthy, Production smoke, Watch, Rollback, Land's record | always | the Effort branch's name, the merge rules, who merges, and every After merge step or its "None" |
 | `ship` | Testing doc | Layers, Checks, Local stack | always | which files are tests, the full check, and stopping the stack |
 | `ship` | Tracker doc | Read, Children, Close, PR link | always | the Effort and its tickets, and closing the Effort after the merge where PR link says "None" |
+| `ship` | Tracker doc | Create | finding the Effort branch by the id | how a branch name writes the id |
 | `ship` | Tracker doc | List and search | an Effort with no children | the items that say they are part of it |
 | `ship` | Tracker doc | List and search, Follow-ups | a pending contract step | filing it once, as a follow-up |
 | `effort` | Tracker doc | Read, Children, Blocking, Claim, Comment, Close, Triage labels, Effort state, PR link | always | the Effort's tickets and their state, parks and answers, and closing what landed |
