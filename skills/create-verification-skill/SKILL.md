@@ -14,7 +14,7 @@ The project's docs are the spec for what you write. Find each Project doc by its
 - the **testing doc**: the stack command and, where it names them, the health check, ports, logs and when the stack is torn down;
 - the **product doc**: the users, their screens and the seeded accounts;
 - the **glossary**: the names of things;
-- the **review-and-land doc**, in the Shared home only: the PR and the base branch it goes into.
+- the **review-and-land doc**, in the Shared home only: the PR's title, and the base branch it goes into.
 
 ## The home
 
@@ -102,7 +102,7 @@ Fix what fails in the generated skill, run its Cleanup after every failed attemp
 
 **Done when** `git status --porcelain` in the repo shows no file this run made, and the skill's folder and the verify doc's heading hold what steps 2 and 3 wrote.
 
-**In the Shared home**, make one commit with the skill's folder, its helper scripts and their task-runner entries, and the verify doc, on a branch made for this run: `verify/create-verify-<app>`, off the base branch the review-and-land doc's PR heading names, or off the default branch when the doc is not used. Push it and open the PR as that heading says, with the title it asks for and a body written with `kstack:technical-writing`: the skill's sections, its feature files, the live run and its Evidence. With the doc not used, open it with `gh pr create`. Leave the merge to the dev.
+**In the Shared home**, make one commit with the skill's folder, its helper scripts and their task-runner entries, and the verify doc, on a branch made for this run: `verify/create-verify-<app>`, off the Base branch that the review-and-land doc's Merge heading names, or off the default branch when the doc is not used. Push it and open the PR into that base with `gh pr create`, with the title the doc's PR heading asks for and a body written with `kstack:technical-writing`: the skill's sections, its feature files, the live run and its Evidence. Leave the merge to the dev.
 
 **Done when** `git show --stat HEAD` lists only those files, on a branch that isn't the base branch, and the PR's URL is in your notes.
 
