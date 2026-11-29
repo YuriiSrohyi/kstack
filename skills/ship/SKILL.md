@@ -40,7 +40,7 @@ The tail of an Effort: full Verify, then the PR, then Land. You own what lands. 
 Read the PR's state before you act, every time you start and every time the dev says to go on: `gh pr view <pr> --json state,isDraft,mergedAt,mergeCommit,headRefOid,comments`.
 
 - **Open**: step 1. A ready PR with a final body has been through step 3, and still runs from step 1, since the head or the base may have moved.
-- **Merged**: the merge is done. Skip to step 6's read-back, then step 7. When Land's record is already where the doc's Land's record puts it, by default a comment on the merged PR, Land is done: report it and stop. When Land's record says "None", look at the Effort instead, as Read says. Where PR link says "None", or the PR merged into a branch other than the repo's default, only 7.6 closes it, and 7.6 runs last: an Effort closed as done means Land is done. In every other case, an open Effort or one a closing keyword closed at the merge, nothing tells a finished Land. Then, under After merge as "None", do 7.4's Follow-ups and 7.6 again, which search and read before they act; with List and search as "None", name each follow-up for the dev instead of filing it again. With a deploy, 7.1 can no longer see the window before it: stop for the dev, and ask whether Land ran.
+- **Merged**: the merge is done. Skip to step 6's read-back, then step 7. When Land's record is already where the doc's Land's record puts it, by default a comment on the merged PR, Land is done: report it and stop. When Land's record says "None", nothing marks a finished Land: stop for the dev, and ask whether Land ran.
 - **Closed and not merged**: stop, and report it. Reopening is the dev's call.
 
 **Done when** you have named the PR's state and the step you start from.
