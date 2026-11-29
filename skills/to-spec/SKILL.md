@@ -72,7 +72,7 @@ Write the spec to the template below in the glossary's terms, keeping to every A
 - **Title**: the outcome, in the glossary's terms.
 - **Claim**: the dev driving the Effort holds it, the human this session runs for, taken as Claim says.
 - **Labels**: no state role. The spec is the Effort, and the tickets cut from it carry `ready-for-agent`; on the spec, that role would put the whole Effort on an agent's frontier as one ticket.
-- **`Source:` line**: the team's item from step 1, by its key or link, where Source item says. With no place named there, it is the body's first line.
+- **`Source:` line**: the team's item from step 1, by its key or link, where Source item says. Where the tracker doc's file format has top lines, as local files do, it is one of them; otherwise it is the body's first line.
 - **Links**: an issue of this tracker that the idea came from goes under Further Notes, and gets a comment pointing to the spec, posted as Comment says.
 
 Then read the spec back as Read says.
@@ -84,6 +84,7 @@ Then read the spec back as Read says.
 End with:
 
 - the spec's id, and its link or path;
+- its `Source:` line, or that it has none and why;
 - each new seam and who approved it, or that the go-ahead will;
 - the calls decided in the spec, each with its reason;
 - **Not done**: every step you skipped or did differently, with why.

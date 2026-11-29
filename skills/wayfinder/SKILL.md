@@ -115,7 +115,7 @@ User invokes with a loose idea.
 3. **Create the map** as Map says: Destination and Notes filled in, Decisions-so-far empty, the fog sketched into **Not yet specified**.
 4. **Create the tickets you can specify now** as Child ticket says, then wire blocking edges in a **second pass**, as Blocking says (tickets need ids before they can reference each other). Write cross-references in that pass too, with real ids: a placeholder `#<n>` auto-links to an unrelated issue. Wiring sorts them into the frontier and the blocked; everything you can't yet specify stays in the fog: the **Not yet specified** section.
 5. **Fire the research subagents.** For each `research` ticket you just created, spin up a subagent that calls the Skill tool with "research" to resolve it in parallel, capturing its findings on a throwaway `research/<name>` branch with a context pointer from the ticket, on every tracker, local files included. Push the branch but open no PR: it is never merged.
-6. Stop: charting is one session's work; it hand-resolves nothing.
+6. Stop: charting is one session's work; it hand-resolves nothing. End with the report below.
 
 ### Work through the map
 
@@ -127,4 +127,10 @@ User invokes with a map (its link, id or name). A ticket is **optional**: withou
 4. Record the resolution as Resolve says: post the answer as a **resolution comment**, **close** the ticket, and **append a context pointer** to the map's Decisions-so-far.
 5. Add newly-surfaced tickets (create-then-wire); graduate any fog the answer has made specifiable, clearing each graduated patch from **Not yet specified** so it lives only as its new ticket. If the answer reveals that a ticket (this one or another) sits beyond the destination, **rule it out of scope** rather than resolving it on the route. If the decision invalidates other parts of the map, update those tickets, or close them as dropped, as Close says: nothing on the tracker is deleted.
 
-The user may run unblocked tickets in parallel, so expect other sessions to be editing the tracker concurrently.
+6. End with the report below.
+
+The user may run unblocked tickets in parallel, so expect other sessions to be editing the tracker concurrently. Take a claim only on a ticket nobody holds, as Claim reads it (on local files, a `Claim:` line that says `none`), and re-read the map just before you append to it.
+
+### Report
+
+End every session with a report: the map, each ticket you created, claimed or resolved, with its name, what changed on the map, and a **Not done** list: every step you skipped or did differently, with why. A session that stopped because wayfinder doesn't run in this project reports that, and why.
