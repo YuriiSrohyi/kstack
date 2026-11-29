@@ -10,6 +10,8 @@ A Feature map goes stale as the app changes. Each ticket that changes a journey 
 
 The project's **verify doc** gives the verify skill's folder under its "Verify skill" heading, and its drivers, its viewports and what Evidence holds. Its **testing doc** says how the stack starts and when it's torn down. Its **tracker doc** says how to find and file a product bug. Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says.
 
+Run every project command, such as the stack's start, as `${CLAUDE_PLUGIN_ROOT}/references/project-commands.md` says: the heading is the source, a command that is missing or no longer runs goes to the dev, and every commit and push goes through the project's hooks.
+
 **The home** is the verify doc's, as `kstack:create-verification-skill` sets it. A verify doc whose path starts with `.scratch/` is in the Local home: the skill sits in `.scratch/tooling/verify-<app>/`, with its helpers in its own `scripts/`, and corrections are written in place, with no branch, no commit and no PR. Any other path is in the Shared home: the skill sits in the repo, its helpers may sit where the project keeps its scripts, and corrections arrive as one PR. `kstack:verify` holds the rules for what counts as proof: read its Results, Proof and Browser safety sections before the first drive.
 
 ## Outcome

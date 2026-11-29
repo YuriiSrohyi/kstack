@@ -459,6 +459,7 @@ One `### kstack:<name>` section per skill.
   - **Evidence** of its live run goes in `.scratch/verify/<ticket>/`, or `.scratch/verify/create-verification-skill/`.
   - **End-to-end tooling**: where the project has it, such as a Playwright suite, login helpers or seed scripts, it builds a thin layer that calls them and re-implements nothing.
   - **A preview deployment**: where the project has no local app and CI builds a preview, the verify skill's Launch waits for the deployment and drives it.
+  - **Project commands**, such as the stack's start, run as `references/project-commands.md` says, with its task-runner fallback and the project's hooks on every commit.
   - Its sentence about bq's sync and its BoltQuote example go.
 - **Not taken**: none
 - **Decided in**: bq: Verify
@@ -483,6 +484,7 @@ One `### kstack:<name>` section per skill.
   - **It follows the home**, as `kstack:create-verification-skill` does: a PR in the Shared home, and a direct write to `.scratch/tooling/verify-<app>/` in the Local home. It reads the skill at the path under the verify doc's "Verify skill" heading, and writes that path when the heading has none.
   - **The product-bug step** holds no `gh issue` command. It searches as the tracker doc's List and search says, comments on a match, and files the bug through its Follow-ups and Create headings, with the screenshot as Attachments says. On "None" under Follow-ups, the report holds the bug for the dev to file.
   - **Evidence** goes in `.scratch/verify/<ticket>/`.
+  - **Project commands** run as `references/project-commands.md` says, as in `kstack:create-verification-skill`.
 - **Not taken**: the daily scheduled run.
 - **Decided in**: bq: Verify
 - **Status**: planned
