@@ -114,9 +114,10 @@ How to read a row:
 | `ship` | Tracker doc | List and search, Create, Triage labels, Follow-ups | a pending contract step | filing it once, as `needs-triage` |
 | `effort` | Tracker doc | Read, Children, Blocking, Claim, Comment, Close, Triage labels, Effort state, PR link | always | the Effort's tickets and their state, parks and answers, and closing what landed |
 | `effort` | Tracker doc | Edit | the dev corrects the issue at the go-ahead | editing the correction in |
+| `effort` | Tracker doc | Shareable link | a park or a stop for the dev | whether the dev answers at the desk, from the park's file path |
 | `effort` | Tracker doc | List and search | an Effort with no children | the issues that say they are part of it |
 | `effort` | Testing doc | Checks, Local stack | always | the full check, starting and stopping stacks, and the parallel cap |
-| `effort` | Review-and-land doc | PR, Merge | always | the Effort branch's name, which it creates and finds by the id, and its base branch |
+| `effort` | Review-and-land doc | PR, Merge | always | the Effort branch's name, which it creates and finds by the id, its base branch, and Who merges, which an unattended run never acts on |
 | `effort` | Glossary | the whole doc | an idea that `scope` drafts entries for | checking the drafts are in the artifact |
 | `effort` | ADRs | the whole doc | an idea that `scope` drafts entries for | checking the drafts are in the artifact |
 | `diagnosing-bugs` | Glossary | the whole doc | always | the modules' names |
@@ -183,7 +184,7 @@ How to read a row:
 What a skill reads today that no Project doc or heading holds. The issue that ports each skill settles it.
 
 - **`agent-ready`'s "project's rule for new seams"**, which a run with no dev to ask follows (`skills/agent-ready/SKILL.md:31`). No shaped doc has a heading for it.
-- **`effort` reads "the Flows doc"** (`skills/effort/SKILL.md:30`). It isn't a Project doc: the Flow docs are for people, and [Port kstack:effort](https://github.com/YuriiSrohyi/kstack/issues/29) drops the line.
+- **`effort`'s docs check reads this table** (`skills/effort/unattended.md`, Queue step 1), which belongs to the stack, not a project.
 - **`triage` reads `.out-of-scope/*.md`** (`skills/triage/SKILL.md:75`), its own record, not a Project doc.
 - **`bro` and `domain-modeling` read `GLOSSARY-MAP.md`** (`skills/bro/SKILL.md:11`, `skills/domain-modeling/SKILL.md:24`), which has no line in the index.
 - **`code-review` reads spec files** under `docs/`, `specs/` or `.scratch/` (`skills/code-review/SKILL.md:31`).
