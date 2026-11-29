@@ -18,7 +18,7 @@ Run every project command, such as the stack's start, as `${CLAUDE_PLUGIN_ROOT}/
 
 The pass ends with one of these, named in the report:
 
-- **clean**: every feature got source and live coverage, and nothing in the skill needed changing. No branch, no PR, no edit.
+- **clean**: every feature got source and live coverage, and nothing in Edit scope needed changing, the verify doc's line included. No branch, no PR, no edit.
 - **changed**: proven corrections, in one PR in the Shared home, or written in place in the Local home.
 - **blocked**: coverage couldn't finish, or a proven fix couldn't ship safely. The report says exactly what blocked it.
 
@@ -38,7 +38,7 @@ When you can't tell drift from a bug, treat it as a bug: an issue costs the dev 
 
 ### 1. Find the target
 
-Read the verify doc, and the skill in the folder under its "Verify skill" heading: its `SKILL.md` and `features/README.md`, read there as files. Where the skill's text names its own folder by another path, the heading's folder wins. When the heading names no folder, take the one `.claude/skills/verify-*/` or `.scratch/tooling/verify-*/` with a `features/` folder, and write its path under the heading. With several, ask the dev which. With none, stop and point the dev at `/kstack:create-verification-skill`.
+Read the verify doc, and the skill in the folder under its "Verify skill" heading: its `SKILL.md` and `features/README.md`, read there as files. Where the skill's text names its own folder by another path, the heading's folder wins. When the heading names no folder, take the one `.claude/skills/verify-*/` or `.scratch/tooling/verify-*/` with a `features/` folder, and write its path under the heading. That line is a correction, so the pass ends changed, not clean. With several, ask the dev which. With none, stop and point the dev at `/kstack:create-verification-skill`.
 
 Then pin what this pass verifies:
 
