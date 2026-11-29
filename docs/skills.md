@@ -438,7 +438,7 @@ One `### kstack:<name>` section per skill.
 - **Verdict**: fork
 - **Sources**: pstack: `skills/create-verification-skill/`
 - **Lean**: Generates the project's `verify-<app>` skill (Launch, Doctor, Drive, Evidence, Cleanup, Helpers, and a Feature map), then proves it with one live run. Our changes:
-  - Writes `verify-<app>` to the project's skill folder, outside the kstack plugin, because it holds project specifics.
+  - Writes `verify-<app>` outside the kstack plugin, because it holds project specifics. Where it goes is the home's, below.
   - Launch calls the stack command the project docs name, instead of describing the stack again.
   - Evidence follows the project's verify doc.
   - Feature files are named in the terms of the project glossary, after what the user does, not after routes.
@@ -449,13 +449,14 @@ One `### kstack:<name>` section per skill.
   - The rules for what counts as proof live in `kstack:verify`, so the generated Evidence section holds only the mechanics and points there. The skill keeps Upstream's proof standards for judging its own live run.
   - A journey whose seed precondition is missing reports the `BLOCKED` Result, in place of Upstream's failure.
   - Cleanup follows the testing doc's stack lifecycle: it undoes the run's own state and stops the stack only when the run started it and the testing doc says to, because the stack stays up across an Effort's Checkpoints.
-  - It ends by committing the skill folder alone, as one commit on a branch of its own, and the dev opens the PR. A fix to the base is a commit of its own. Upstream's closing offer of the maintenance loop becomes the report's Next line.
+  - In the Shared home it ends with one commit on a branch of its own and a PR, and the dev merges. A fix to the base is a commit of its own. Upstream's closing offer of the maintenance loop becomes the report's Next line.
   - Its steps end with a Done when, and the report has a Not done list (see Steps).
   - `references/feature-map-example/` is copied unchanged. The step that uses it lists the three ways our feature files differ from it: names, the primary viewport line, and the verify doc's driver syntax.
   - We drop Upstream's list of each harness's skill folder, since we run Claude Code. The driver, the surface and the stack come from the project docs, so Upstream's CLI and TUI launch note, its harness discovery and generic recipes, its trigger phrases and its cadence note are dropped too.
 - **For kstack** ([Port the verify-skill builders](https://github.com/YuriiSrohyi/kstack/issues/31)). Where the verify skill lives is a trial that this build issue runs first:
-  - **It follows the home.** In the Shared home the verify skill goes in `.claude/skills/verify-<app>/`, or where the project keeps its skills, and arrives through a normal PR. In the Local home the skill and its helper scripts go in `tooling/verify-<app>/`, written directly, with no branch and no PR.
-  - **It writes the path** under the verify doc's "Verify skill" heading. That path is how `verify` finds the skill.
+  - **It follows the home**, the verify doc's: a path under `.scratch/` is the Local home. In the Shared home the verify skill goes in `.claude/skills/verify-<app>/`, or where the project keeps its skills, its helper scripts go where the project keeps its scripts, with task-runner entries, and it arrives through a normal PR. In the Local home the skill and its helper scripts go in `.scratch/tooling/verify-<app>/`, written directly, with no branch, no commit and no PR, and a fix to the base is left for the dev. Helper placement in the Shared home is from [Existing project tooling](https://github.com/YuriiSrohyi/kstack/issues/8#issuecomment-7214872576).
+  - **It writes the path** under the verify doc's "Verify skill" heading. That path is how `verify` finds the skill. A helper finds its own folder from `$0`.
+  - **Evidence** of its live run goes in `.scratch/verify/<ticket>/`, or `.scratch/verify/create-verification-skill/`.
   - **End-to-end tooling**: where the project has it, such as a Playwright suite, login helpers or seed scripts, it builds a thin layer that calls them and re-implements nothing.
   - **A preview deployment**: where the project has no local app and CI builds a preview, the verify skill's Launch waits for the deployment and drives it.
   - Its sentence about bq's sync and its BoltQuote example go.
@@ -473,14 +474,14 @@ One `### kstack:<name>` section per skill.
   - Stays human-only.
   - It finds the verify skill through the verify doc. Upstream's list of each harness's skill folder is dropped, as in `kstack:create-verification-skill`.
   - Each feature gets a `PASS`, `ISSUES` or `BLOCKED` Result, with a proof note, by `kstack:verify`'s proof rules, so this pass and a Verify judge proof the same way. `BLOCKED` with the prerequisite and the route tried takes the place of Upstream's `verified-unreachable`.
-  - The run notes and Evidence go to `.verify/maintain-verification-skill/`, which is gitignored, in place of Upstream's scratch location, since `.verify/` is where the verify doc puts Evidence.
+  - The run notes and Evidence go to `.scratch/verify/maintain-verification-skill/`, in the Local home, in place of Upstream's scratch location.
   - The stack follows the testing doc's lifecycle, as in `kstack:create-verification-skill`: the last Cleanup undoes the pass's own state, and the stack stops only when the pass started it and the testing doc says to. Upstream tears everything down.
-  - The PR goes from `verify/maintain-<date>` into the default branch, or into the current branch when HEAD has commits of its own, since the map then describes that branch's app.
-  - Upstream's "recent churn" is the commits since the skill's folder last changed, since that's when the map was last brought up to date. Upstream doesn't say how far back to look.
+  - In the Shared home, the PR goes from `verify/maintain-<date>` into the default branch, or into the current branch when HEAD has commits of its own, since the map then describes that branch's app.
+  - Upstream's "recent churn" is the commits since the skill's folder last changed, since that's when the map was last brought up to date. Upstream doesn't say how far back to look. In the Local home the folder has no git history, so it is the commits since its newest file's time.
   - Its steps end with a Done when, and the report has a Not done list (see Steps).
 - **For kstack** ([Port the verify-skill builders](https://github.com/YuriiSrohyi/kstack/issues/31)):
-  - **It follows the home**, as `kstack:create-verification-skill` does: a PR in the Shared home, and a direct write to `tooling/verify-<app>/` in the Local home. It writes the path under the verify doc's "Verify skill" heading.
-  - **The product-bug step** holds no `gh issue` command. It files the bug through the tracker doc's Create or Follow-ups heading.
+  - **It follows the home**, as `kstack:create-verification-skill` does: a PR in the Shared home, and a direct write to `.scratch/tooling/verify-<app>/` in the Local home. It reads the skill at the path under the verify doc's "Verify skill" heading, and writes that path when the heading has none.
+  - **The product-bug step** holds no `gh issue` command. It searches as the tracker doc's List and search says, comments on a match, and files the bug through its Follow-ups and Create headings, with the screenshot as Attachments says. On "None" under Follow-ups, the report holds the bug for the dev to file.
   - **Evidence** goes in `.scratch/verify/<ticket>/`.
 - **Not taken**: the daily scheduled run.
 - **Decided in**: bq: Verify
