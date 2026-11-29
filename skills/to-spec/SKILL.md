@@ -70,14 +70,14 @@ Only when the design changes the database schema; otherwise go to step 5. Load `
 Write the spec to the template below in the glossary's terms, keeping to every ADR in the area unless an ADR edit in the spec changes it, then create it as the tracker doc's Create says.
 
 - **Title**: the outcome, in the glossary's terms.
-- **Claim**: the dev driving the Effort holds it, the human this session runs for, taken as Claim says.
+- **Claim**: taken for the dev driving the Effort, the human this session runs for, as the tracker doc's Claim takes it.
 - **Labels**: no state role. The spec is the Effort, and the tickets cut from it carry `ready-for-agent`; on the spec, that role would put the whole Effort on an agent's frontier as one ticket.
 - **`Source:` line**: the team's item from step 1, by its key or link, where Source item says. Where the tracker doc's file format has top lines, as local files do, it is one of them; otherwise it is the body's first line.
 - **Links**: an issue of this tracker that the idea came from goes under Further Notes, and gets a comment pointing to the spec, posted as Comment says.
 
 Then read the spec back as Read says.
 
-**Done when** the read-back shows every template section filled (Migration safety and Glossary and ADR edits only where they apply), the claim held by the dev and no state role, the `Source:` line when the idea came from a team item, and the issue the idea came from, if any, has the comment linking the spec.
+**Done when** the read-back shows every template section filled (Migration safety and Glossary and ADR edits only where they apply), the claim taken as Claim says and no state role, the `Source:` line when the idea came from a team item, and the issue the idea came from, if any, has the comment linking the spec.
 
 ## 6. Report
 
