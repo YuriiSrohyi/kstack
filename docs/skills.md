@@ -31,6 +31,7 @@ The terms this file uses, such as Verdict, Take, Case and Result, are defined in
 How a `planned` entry becomes `live`, and how a change to kstack is proven. Every build follows this, whether it comes from a build issue, from `kstack:retro` or from a `kstack:upstream` re-verdict. Decided in [Proving kstack](https://github.com/YuriiSrohyi/kstack/issues/13#issuecomment-7220667926) and [Maintaining kstack](https://github.com/YuriiSrohyi/kstack/issues/11#issuecomment-7219491677). bq's rules came from bq: Build hand-off.
 
 - **The spec** is the entry: its Sources, Lean and Not taken. Copy Sources from the Reviewed-through commit. When building shows the entry is wrong or silent, fix the entry in the same PR.
+- **The Flow docs follow the skill.** A PR that changes what a skill does also updates the Flow doc in [`docs/flows/`](flows/README.md) that describes it, and [`rules.md`](flows/rules.md) when it touches a fixed rule or a default. The skill is the source of truth, and no skill reads the Flow docs.
 - **The session** is a Hands-on Effort in this repo, in a worktree of its own: one branch and one PR, driven by the dev.
   - Write skill text with `kstack:writing-for-agents`, and issue and PR text with `kstack:technical-writing`.
   - Review with a fresh `kstack:code-review` subagent, with the entry as its spec. A commit made after the review gets a fresh review of its own before you ask the dev to merge. In bq, one PR's second commit had none, and its three regressions reached `main`.
