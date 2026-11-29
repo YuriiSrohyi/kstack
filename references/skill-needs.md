@@ -100,18 +100,17 @@ How to read a row:
 | `maintain-verification-skill` | Glossary | the whole doc | always | what a feature promises, and the feature files' names |
 | `maintain-verification-skill` | Review-and-land doc | PR, Merge | a pass that changed the skill | the PR's title, its base branch, and who merges |
 | `maintain-verification-skill` | Tracker doc | List and search, Comment, Create, Follow-ups, Triage labels, Attachments | a product bug | finding or filing the bug with its screenshot |
-| `pr` | Review-and-land doc | PR, Merge | always | the title, the body and the base branch |
-| `pr` | Review-and-land doc | Risk list, The important flag, Rollback | the final body | the important flag and who is asked to look, and the Rollback section |
-| `pr` | Verify doc | Evidence | the final body | where full Verify's Evidence is |
+| `pr` | Review-and-land doc | PR, Merge | always | the title, the body or the PR template, the base branch, and the merge Method for the Rollback form |
+| `pr` | Review-and-land doc | Risk list, The important flag, Rollback | the final body | the important flag, who is asked to look, and the Rollback section |
 | `pr` | Glossary | the whole doc | always | the body's terms |
-| `pr` | Tracker doc | Read, Children, Close, PR link | always | the ticket list, each ticket's state, and the closing line |
-| `pr` | Tracker doc | List and search | an Effort with no children | the issues that say they are part of it |
-| `ship` | Review-and-land doc | Risk list, The important flag, Merge, Healthy, Production smoke, Watch, Rollback, Land's record | always | the merge rules and every After merge step |
+| `pr` | Tracker doc | Read, Children, Close, PR link | always | the ticket list, each ticket's state, and the Effort line |
+| `pr` | Tracker doc | List and search | an Effort with no children | the items that say they are part of it |
+| `pr` | Tracker doc | Shareable link | a final body with follow-ups | a link to each follow-up, or its title on "None" |
+| `ship` | Review-and-land doc | Risk list, The important flag, PR, Merge, Healthy, Production smoke, Watch, Rollback, Land's record | always | the Effort branch's name, the merge rules, who merges, and every After merge step or its "None" |
 | `ship` | Testing doc | Layers, Checks, Local stack | always | which files are tests, the full check, and stopping the stack |
-| `ship` | Review-and-land doc | PR | a rollback | the revert PR's branch and body |
-| `ship` | Tracker doc | Read, Children, PR link | always | the Effort and its tickets |
-| `ship` | Tracker doc | List and search | an Effort with no children | the issues that say they are part of it |
-| `ship` | Tracker doc | List and search, Create, Triage labels, Follow-ups | a pending contract step | filing it once, as `needs-triage` |
+| `ship` | Tracker doc | Read, Children, Close, PR link | always | the Effort and its tickets, and closing the Effort after the merge where PR link says "None" |
+| `ship` | Tracker doc | List and search | an Effort with no children | the items that say they are part of it |
+| `ship` | Tracker doc | List and search, Follow-ups | a pending contract step | filing it once, as a follow-up |
 | `effort` | Tracker doc | Read, Children, Blocking, Claim, Comment, Close, Triage labels, Effort state, PR link | always | the Effort's tickets and their state, parks and answers, and closing what landed |
 | `effort` | Tracker doc | Edit | the dev corrects the issue at the go-ahead | editing the correction in |
 | `effort` | Tracker doc | List and search | an Effort with no children | the issues that say they are part of it |
