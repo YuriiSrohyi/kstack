@@ -98,7 +98,7 @@ In this order, every time, even when you can already see a later item will stop.
    - **Fresh**: fetch, and when the base branch has moved past the merge base, merge it in (`git merge origin/<base branch>`), resolving any conflict in the merge commit. Merge, never rebase, whatever the project's habit. HEAD now is **the base**: the last Checkpoint, which Review and light Verify start from.
    - **Resuming** a Checkpoint that's already yours: the base is where this ticket's work starts: `@{u}` when the branch has an upstream, else the merge base with the base branch (`git merge-base HEAD origin/<base branch>`). A spike's commits are this kind of resume. Skip the merge, so the diff from the base stays this ticket's.
    - **Parked before**: when a `parked/<ticket>` branch exists, record the base first, then merge that branch in, so Review covers its commits.
-5. **Stack.** Start the worktree's stack with the command under the testing doc's Local stack, as a background process, and wait until it reports healthy. Leave other worktrees' stacks as they are. When it won't come up for a cause outside the ticket, that's a Blocked gate.
+5. **Stack.** Once items 1 to 4 have passed, start the worktree's stack with the command under the testing doc's Local stack, as a background process, and wait until it reports healthy. Leave other worktrees' stacks as they are. When it won't come up for a cause outside the ticket, that's a Blocked gate.
 
 On a stop at 2 or 3, release a claim you made at 1, as Claim says, then read it back. The stop report says the claim is released only once that read shows it.
 
@@ -206,6 +206,7 @@ Then, except in sub-branch mode, call the Skill tool with `kstack:pr`, passing `
 ## Report
 
 - The ticket and its path through step 2: feature, no seams, bug, refactor or upgrade.
+- Step 2's Load list: each skill loaded, or the trigger the ticket didn't meet.
 - The base, and the commits since it.
 - Each check's result, with its SHA.
 - Review's buckets, light Verify's Result with its Evidence folder, the PR and the closing comment's reference.
