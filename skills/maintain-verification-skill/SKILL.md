@@ -121,7 +121,7 @@ Write the outcome in the run notes: clean, changed or blocked, and for blocked, 
 For **changed**, re-read every changed file in full. Then:
 
 - **In the Local home**, the corrections are already in place. Make no branch, no commit and no PR. Write in the run notes each change, with what the map said, what the app does and the proof note behind it.
-- **In the Shared home**:
+- **In the Shared home**, when every change is in a verify doc under `.scratch/`, it's already in place: make no branch, no commit and no PR, as in the Local home. Otherwise:
   1. Branch and commit the files Edit scope allows that are in the repo, by path, leaving out a verify doc under `.scratch/`: `git switch -c verify/maintain-$(date +%F)`, then `git add <each path>` and `git commit`.
   2. Push the branch, and open one PR into the base: `gh pr create --base <base> --title "<title>" --body-file <file>`. The title follows the project's review-and-land doc. Write the commit message and the body with `technical-writing`. The body gives each change, with what the map said, what the app does and the proof note behind it, then the bugs filed and the coverage. Leave the merge to the dev.
 
