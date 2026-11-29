@@ -157,6 +157,7 @@ The caller says which, as the first argument. Without one, a PR whose tickets ar
    - **Rollback**: the form for the doc's merge Method:
      - **Squash**: "Revert the squash commit: `git revert <merge SHA>`."
      - **Merge commit**: "Revert the merge commit against its first parent: `git revert -m 1 <merge SHA>`."
+     - **Another Method**, such as rebase and merge, which leaves no single merge commit: "The rollback is the dev's: revert the PR's commits on the base." `kstack:ship` hands this merge and its rollback to the dev.
 
      With a migration, say what stays in the database after the revert and the forward fix for a bad migration. Name each pending contract step from step 1, such as "Contract: drop `events.old_title`", because `kstack:ship` files a follow-up for each one after the merge. Add the review-and-land doc's own rollback rules, such as "fix forward only" for a pg-boss upgrade.
    - **Noted in review**: every Consider and Noted finding from the closing comments, by ticket. "None" when there are none. More than five go in a `<details>`.
