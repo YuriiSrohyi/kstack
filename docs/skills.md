@@ -168,17 +168,15 @@ One `### kstack:<name>` section per skill.
   - **The brief**: Summary, Current behavior, Desired behavior, Key interfaces, Acceptance criteria (each checkable on its own), Out of scope. Key interfaces is left out only when nothing but text, styling or config values changes, as in a copy ticket. No file paths or line numbers. The brief rules come from mattpocock `skills/engineering/triage/AGENT-BRIEF.md`.
   - **Test seams**, each with what it catches and what it misses. Each catch is observable through its seam once the ticket and its blockers are built (bq's first Hands-on scenario run: a seam claimed a read that a later ticket added). Seams agreed in a spec or ticket count as pre-agreed. Reusing an existing seam needs no approval; a new seam is a new public interface, so the dev approves it. This rule is on trial: if approvals get annoying, drop them and keep only the catches/misses notes. A ticket with nothing to test, such as copy, styling or config, says `Seams: none: <why>`. It skips `tdd`, but the project's check and its Verify: line still apply (bq: Implement and test).
   - **A Verify: line**: the user-facing proof on the worktree's own stack, or `none: not user-facing`. It names any fixture or seed data the proof needs. If that data doesn't exist yet, creating it belongs to this ticket or to a ticket that blocks it. A count or state it expects comes from the seed's code or a seeded stack: in bq's first Hands-on scenario run a count read off the seed's record list missed an `i % 3` rule and reached two tickets. A speed target comes with its statistic, run count, machine state and floor: in bq's second Unattended scenario run, a fixture ticket gave no run count or machine state and too low a floor. It parked three times, and the dev loosened the target twice.
-  - **Shape**: sized to one fresh session, a sub-issue of its spec when there is one, native `blocked_by` edges, the `ready-for-agent` label, unassigned until Implement claims it. A missing edge is a gap for a dependency, or for a collision point shared with another open ticket of the same spec, as `to-tickets` defines it; an edge through other tickets counts, and sharing any other file needs none. The check reads the open siblings to judge it: in bq's first One-command scenario run a fresh reader failed a ticket over a shared page component, and the run stopped for the dev.
+  - **Shape**: sized to one fresh session, a child of its spec when there is one, blocking edges as the tracker doc's Blocking says, the `ready-for-agent` role, unclaimed until Implement claims it. A missing edge is a gap for a dependency, or for a collision point shared with another open ticket of the same spec, as `to-tickets` defines it; an edge through other tickets counts, and sharing any other file needs none. The check reads the open siblings to judge it: in bq's first One-command scenario run a fresh reader failed a ticket over a shared page component, and the run stopped for the dev.
   - We write the brief as the issue body. For an issue someone else filed, `triage` posts it as a comment with an `## Agent brief` heading, and that comment is the contract.
   - Project specifics, such as which skill a Verify: line names, live in the project's `docs/agents/`.
   - **Checking an issue** reads it in full, checks every item (each brief section, the `Seams:` line and each seam, the `Verify:` line and its seed lookup for each record and count, each shape line) and reports a verdict, then one line per item: holds, or the gap and who closes it. A missing `Seams:` or `Verify:` line is a gap. It names every gap at once and leaves the issue as it is; the caller decides what the gaps mean. The skill also carries the ticket template.
   - **A fresh reader checks an issue or brief comment you wrote**: a subagent that reads the spec, the blockers, the code and the seed, and edits nothing, so `scope`, `to-tickets` and `triage` all get one. In bq's first Hands-on scenario run `to-tickets`' own check passed three tickets that `kstack:implement`'s fresh brief subagent failed at preflight.
-- **For kstack** ([Port the planning skills](https://github.com/YuriiSrohyi/kstack/issues/30)):
-  - **Tracker operations**: every tracker step names the operation and points at the tracker doc: Create, Read, Edit, Children, Comment, Blocking, Triage labels, Category label, List and search. On "None" under an optional heading, it uses kstack's fixed fallback and says so.
-  - Its Shape accepts a `Blocked by:` line as a blocking edge where the tracker doc says "None" under Blocking. A dependency in any other prose is still a gap.
+  - **Tracker operations** ([Port the planning skills](https://github.com/YuriiSrohyi/kstack/issues/30)): its shape lines and its check name the tracker doc's Read, Edit, Children, Blocking, Triage labels and Claim headings. Its Shape accepts a `Blocked by:` line as a blocking edge where Blocking says "None": one of the top lines where the tracker doc's file format has them, and otherwise the body's first line. A dependency in any other prose is still a gap. With several `## Agent brief` comments, the latest is the contract, because no tracker operation edits a comment.
 - **Not taken**: none
-- **Decided in**: bq: Scope, design and tickets
-- **Status**: planned
+- **Decided in**: bq: Scope, design and tickets; tracker operations in [Port the planning skills](https://github.com/YuriiSrohyi/kstack/issues/30)
+- **Status**: live
 
 ### kstack:grilling
 
@@ -209,17 +207,17 @@ One `### kstack:<name>` section per skill.
 
 ### kstack:wayfinder
 
-- **Verdict**: adopt
+- **Verdict**: fork
 - **Sources**: mattpocock: `skills/engineering/wayfinder/`
-- **Lean**: Unchanged; stays human-only. It's our tool for foggy Efforts.
-- **For kstack** ([Port the planning skills](https://github.com/YuriiSrohyi/kstack/issues/30)):
-  - **Tracker operations**: every tracker step names the operation and points at the tracker doc: Create, Read, Edit, Children, Comment, Blocking, Triage labels, Category label, List and search. On "None" under an optional heading, it uses kstack's fixed fallback and says so.
-  - Its pointer to `/setup-matt-pocock-skills` becomes `kstack:setup tracker`. The edit turns this adopted skill into a fork, so the build PR changes the Verdict with it.
-  - It takes the map, the child ticket, the frontier, the claim and the resolve step from the tracker doc's Wayfinding operations heading. On "None", it says that it doesn't run in this project.
-  - On local files a map lives at `.scratch/tracker/maps/<name>/map.md`, with its tickets beside it. Research findings still go on a pushed `research/<name>` branch.
+- **Lean**: Upstream's map, ticket types, fog of war and one-ticket-per-session rule, unchanged; stays human-only. It's our tool for foggy Efforts. The tracker parts change, which made this adopted skill a fork ([Port the planning skills](https://github.com/YuriiSrohyi/kstack/issues/30)):
+  - Upstream's pointer to `/setup-matt-pocock-skills` becomes the Project doc lookup, which runs `kstack:setup tracker` when the project has no tracker doc. Upstream's default to a local-markdown tracker is gone: the tracker doc is the only source.
+  - It takes the map, the child ticket and its type, blocking, the frontier, the claim and the resolve step from the tracker doc's Wayfinding operations heading, and Create, Read, Edit, Children, Comment and Close from the headings of those names. On "None" under Wayfinding operations, it says that it doesn't run in this project and stops.
+  - On local files a map lives at `.scratch/tracker/maps/<name>/map.md`, with its tickets beside it, and the claim is the ticket's `Claim:` line, read back after it is written. Research findings still go on a pushed `research/<name>` branch.
+  - A ticket the map no longer needs is closed as dropped, never deleted, since the local tracker deletes nothing.
+  - Every session ends with a report and a Not done list (see Entries), which Upstream lacks. In the first run of this PR's map case, neither session's report had one.
 - **Not taken**: none
-- **Decided in**: bq: Scope, design and tickets
-- **Status**: planned
+- **Decided in**: bq: Scope, design and tickets; the fork in [Port the planning skills](https://github.com/YuriiSrohyi/kstack/issues/30)
+- **Status**: live
 
 ### kstack:codebase-design
 
@@ -248,7 +246,7 @@ One `### kstack:<name>` section per skill.
   - Adds a **How we'll verify** section: each line passes or fails, as a test seam or a check on the running app. It's the done-predicate (the idea comes from pstack `figure-it-out`), and the tail's full Verify walks it.
   - Adds **Migration safety** when the schema changes: expand/contract, so old code keeps running against the new schema during the deploy.
   - Seams follow the rule in `kstack:agent-ready`: only new seams wait for the dev.
-  - The spec is the Effort, not a ticket: it gets no `ready-for-agent` label and is assigned to the dev driving the Effort.
+  - The spec is the Effort, not a ticket: it gets no `ready-for-agent` label and is claimed for the dev driving the Effort, as the tracker doc's Claim takes it.
   - Uses the product doc for actors and user stories.
   - **A synthesis, as Upstream**: it asks the dev nothing but a new seam's approval. A call the design left open is decided from the product doc, the glossary and the code, and marked "decided in the spec" with its reason, so the dev's read catches it.
   - **Input**: the design agreed in this conversation, as Upstream, or an issue the argument names, such as a wayfinder map whose decisions are in, since the map's sessions have ended.
@@ -259,13 +257,12 @@ One `### kstack:<name>` section per skill.
   - Links the issue the idea came from both ways: under Further Notes, and a comment on it pointing to the spec.
   - Reads the tracker doc, in place of `/setup-matt-pocock-skills`. Its numbered steps end on a Done when, and its report has a Not done list (see Entries).
   - Model-invocable.
-- **For kstack** ([Port the planning skills](https://github.com/YuriiSrohyi/kstack/issues/30)):
-  - **Tracker operations**: every tracker step names the operation and points at the tracker doc: Create, Read, Edit, Children, Comment, Blocking, Triage labels, Category label, List and search. On "None" under an optional heading, it uses kstack's fixed fallback and says so.
-  - A spec that came from the team's own tracker carries a `Source:` line, read as the tracker doc's Source item heading says.
-  - It says what a spec does in a project with no seed or no viewports, and its two examples name no feature of a real project.
+  - **Tracker operations** ([Port the planning skills](https://github.com/YuriiSrohyi/kstack/issues/30)): each tracker step names its tracker doc heading: Create, Read and Claim publish the spec and take its claim for the dev, and Comment links the issue the idea came from. The spec carries no state role.
+  - **A team item**: a spec that came from the team's own tracker carries a `Source:` line, read as the tracker doc's Source item heading says. When Source item says the Efforts start in this tracker, or says "None", there is no `Source:` line.
+  - **No seed or no viewports**: with no seed, an App line's first action makes its records through the app; with Viewports as "None", it names no viewport. Either way the report names it. Its two examples name no feature of a real project.
 - **Not taken**: none
 - **Decided in**: bq: Scope, design and tickets; built in bq: Build bq:to-spec
-- **Status**: planned
+- **Status**: live
 
 ### kstack:to-tickets
 
@@ -279,23 +276,20 @@ One `### kstack:<name>` section per skill.
   - Keeps tracer-bullet slicing, expand-contract for wide refactors and native blocking edges.
   - **Collision edges**: tickets that would collide get a `blocked_by` edge even when neither needs the other's code, because `kstack:effort` runs every unblocked ticket of a wave in parallel. Two tickets collide when both write the same generated file (a migration journal, a schema snapshot) or change the same public interface (an API contract, a module's exported surface). The project's docs name its generated files and contracts. From pstack `skills/poteto-mode/playbooks/feature.md`'s throughput checkpoint: shared mutable state serializes.
   - **Modes**, as in `kstack:scope`: Hands-on, the default, keeps Upstream's quiz, and the dev approves the breakdown before anything is filed. `--effort`, which is how `kstack:effort` calls it, shows the breakdown and publishes without waiting, because the go-ahead was on the spec. There a new seam goes on the ticket marked for approval at Implement, where `kstack:implement` asks for it at its gate.
-  - Runs `kstack:agent-ready`'s check on each filed ticket, through its fresh reader, and edits it until it passes, as `kstack:scope` does for its one issue.
+  - Runs `kstack:agent-ready`'s check on each filed ticket, through its fresh reader, and edits it until it passes, as `kstack:scope` does for its one issue. A missing edge in a `Blocked by:` top line is rewritten in that line, since Edit leaves the top lines as they are.
   - Publishes through the project's tracker doc, so Upstream's local-files branch and its setup pointer are gone.
   - Model-invocable, so `kstack:effort` can reach it. Upstream is human-only.
-- **For kstack** ([Port the planning skills](https://github.com/YuriiSrohyi/kstack/issues/30)):
-  - **Tracker operations**: every tracker step names the operation and points at the tracker doc: Create, Read, Edit, Children, Comment, Blocking, Triage labels, Category label, List and search. On "None" under an optional heading, it uses kstack's fixed fallback and says so.
-  - It makes a ticket a child through Children, which on local files means a file in the Effort's folder.
-  - With Blocking as "None", it writes a `Blocked by:` line at the top of the ticket's body.
+  - **Tracker operations** ([Port the planning skills](https://github.com/YuriiSrohyi/kstack/issues/30)): each tracker step names its tracker doc heading: Read, Create, Edit, Children, Blocking, Claim and Triage labels. It makes a ticket a child through Children, which on local files means a file in the Effort's folder. With Blocking as "None", it writes a `Blocked by:` line, one of the top lines where the tracker doc's file format has them and otherwise the body's first line, and its report names that fallback.
 - **Not taken**: none
 - **Decided in**: bq: Scope, design and tickets; collision edges in bq: One-command Flow; modes in bq: Build bq:to-tickets
-- **Status**: planned
+- **Status**: live
 
 ### kstack:triage
 
 - **Verdict**: fork
 - **Sources**: mattpocock: `skills/engineering/triage/`
 - **Lean**: Keeps the state machine. Replaces `AGENT-BRIEF.md` with `kstack:agent-ready`, so triaged issues meet the same bar as the ones we write. Stays human-only. It makes agent-ready the issues someone else filed, bugs included.
-  - **The brief comment** has an `## Agent brief` heading and holds `agent-ready`'s ticket template. Triage then runs `agent-ready`'s check on the issue and edits that one comment until it passes, so the issue keeps one contract. A gap the brief can't close goes to the dev: split, `ready-for-human` or `needs-info`. A `ready-for-human` issue gets the same comment under `## Human brief`, with a Why a human line. For a PR, the brief reads against the diff: what's left to do to it (Upstream's `AGENT-BRIEF.md` said so).
+  - **The brief comment** has an `## Agent brief` heading and holds `agent-ready`'s ticket template. Triage then runs `agent-ready`'s check on the issue and posts a fixed brief comment until it passes, each naming the one it replaces, so the latest is the issue's one contract. A gap the brief can't close goes to the dev: split, `ready-for-human` or `needs-info`. A `ready-for-human` issue gets the same comment under `## Human brief`, with a Why a human line. For a PR, the brief reads against the diff: what's left to do to it (Upstream's `AGENT-BRIEF.md` said so).
   - **Threads**: a report with several problems in it is split, so each issue ends with one problem and one state. Each thread stays, becomes its own `needs-triage` issue that mentions the reporter, folds into a duplicate, or is answered. An outcome comment, separate from the brief, tells the reporter where each thread went. Upstream checks the codebase for redundancy; triage also searches the tracker for duplicates.
   - **Verify the claim** reproduces a bug on the worktree's own stack, as the project's verify doc says.
   - **Grill**: a glossary or ADR edit rides in the brief as an acceptance criterion, so it's committed with the code that uses it (as in `kstack:scope`). A new seam gets the dev's yes during triage, and the seam line names who approved it.
@@ -303,13 +297,13 @@ One `### kstack:<name>` section per skill.
   - **Rejected enhancements**: the `.out-of-scope/` file goes in a PR of its own, so the closing comment's link resolves.
   - Reads the tracker doc and its Triage labels section, in place of `/setup-matt-pocock-skills`. A role the section doesn't map, such as `bug`, uses its canonical name, created on the tracker if missing.
   - Its numbered steps end on a Done when, and its report has a Not done list (see Entries).
-- **For kstack** ([Port the planning skills](https://github.com/YuriiSrohyi/kstack/issues/30)):
-  - **Tracker operations**: every tracker step names the operation and points at the tracker doc: Create, Read, Edit, Children, Comment, Blocking, Triage labels, Category label, List and search. On "None" under an optional heading, it uses kstack's fixed fallback and says so.
+  - **Tracker operations** ([Port the planning skills](https://github.com/YuriiSrohyi/kstack/issues/30)): each tracker step names its tracker doc heading: Read, List and search, Create, Edit, Comment, Children, Blocking, Claim, Close, Triage labels, Category label, Shareable link and PRs as a request surface. With Category label as "None", an issue carries its state role only; with Blocking as "None", its edges are a `Blocked by:` line, placed as `agent-ready`'s Shape says. A top line is rewritten in place, since Edit leaves the top lines as they are; a body's first line is written through Edit.
   - On local files it runs on `inbox/`, where follow-ups arrive with `Label: needs-triage`.
-  - With List and search as "None", it says that it doesn't run in this project.
+  - With List and search as "None", it says that it doesn't run in this project, for a named item too, changes nothing, and ends with a Not done list. In the first run of this PR's case, it had no Not done list and offered to triage an item by its id.
+  - **A changed brief** is a new `## Agent brief` comment that names the one it replaces, and the latest is the contract. Upstream edits the comment in place, and no tracker operation edits a comment.
 - **Not taken**: none
 - **Decided in**: bq: Scope, design and tickets; built in bq: Build bq:triage
-- **Status**: planned
+- **Status**: live
 
 ### kstack:implement
 

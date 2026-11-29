@@ -1,7 +1,7 @@
 ---
 name: triage
 description: Move issues and external PRs through the triage state machine, verify the claim, grill if needed, and post an agent-ready brief as the contract.
-argument-hint: "[#issue | request]"
+argument-hint: "[<issue id> | request]"
 disable-model-invocation: true
 ---
 
@@ -9,9 +9,11 @@ disable-model-invocation: true
 
 Move issues on the project's issue tracker through a small state machine of triage roles. Triage is how an issue someone else filed, bugs included, becomes **agent-ready**: it posts the brief as a comment, and that comment is the contract an agent builds to. `agent-ready` defines the bar; load it before the first brief you write or check you run.
 
-The project's Project docs hold its specifics: the tracker doc (how to read, comment, label, close, add `blocked_by` edges, and whether external PRs are a request surface), its Triage labels section (the label string for each role), the product doc, the glossary and the ADRs. Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says. The **dev** is the human running this session; the **reporter** is whoever filed the issue.
+The project's Project docs hold its specifics: the product doc, the glossary, the ADRs, and the tracker doc. Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says. Each tracker step below names the tracker doc heading it follows: Read, List and search, Create, Edit, Comment, Children, Blocking, Claim, Close, Triage labels (the label string for each role), Category label, Shareable link, and PRs as a request surface. The **dev** is the human running this session; the **reporter** is whoever filed the issue.
 
-If the tracker doc treats external pull requests as a request surface, triage covers them too: **a PR is an issue with attached code**, using the same roles, same states and same machine, with the deltas marked "for a PR" below. Resolve a bare `#42` to an issue or PR as the tracker doc says.
+**Where triage runs.** It works the items that List and search finds. When the tracker doc's List and search says None, triage doesn't run in this project, for a named item too, since its duplicate check needs a search: change nothing on the tracker, and end with a report that says triage doesn't run here and why, then a **Not done** list naming every step skipped. On local files, the items to triage are the files in `inbox/`, where follow-ups arrive with `Label: needs-triage`. Their reporter is the run or the dev that filed them, named in the file, so an @mention has no one to reach: leave it out.
+
+If the tracker doc's PRs as a request surface says Yes, triage covers external pull requests too: **a PR is an issue with attached code**, using the same roles, same states and same machine, with the deltas marked "for a PR" below. Resolve a bare number to an item as Read says; when Read finds none and PRs are in scope, read it as a PR with `gh pr view <n>`.
 
 Every comment or issue posted to the tracker during triage **must** start with this disclaimer:
 
@@ -36,9 +38,9 @@ Five **state** roles:
 
 For a PR, the same states read against the attached code: `ready-for-agent` means a brief is attached and an agent should take the next step on the diff; `ready-for-human` means it's ready for a human to merge. A PR's brief reads against the diff: Current behavior is what the diff does now, Desired behavior is what's left to do to it.
 
-Every triaged issue carries exactly one category role and one state role. Moving to a new state removes the old state's label. If state roles conflict, flag it and ask the dev before doing anything else.
+Every triaged issue carries exactly one category role, set as Category label says, and one state role. When Category label says None, it carries the state role only: skip the category and name the skip in the report. Moving to a new state removes the old state's label. If state roles conflict, flag it and ask the dev before doing anything else.
 
-These are canonical role names. Apply the label string the Triage labels section maps each role to; a role it doesn't map uses its canonical name. When that label doesn't exist on the tracker yet, create it.
+These are canonical role names. Apply the label string the tracker doc's Triage labels maps each role to, set and cleared as it says; a role it doesn't map uses its canonical name. When that label doesn't exist on the tracker yet, create it.
 
 State transitions: an unlabeled issue normally goes to `needs-triage` first; from there it moves to `needs-info`, `ready-for-agent`, `ready-for-human` or `wontfix`. `needs-info` returns to `needs-triage` once the reporter replies. The dev can override at any time; flag transitions that look unusual and ask before proceeding.
 
@@ -53,7 +55,7 @@ The dev invokes `/kstack:triage` and describes what they want in natural languag
 
 ## Show what needs attention
 
-Query the tracker and present three buckets, oldest first:
+List the open items as List and search says, and present three buckets, oldest first:
 
 1. **Unlabeled**: never triaged.
 2. **`needs-triage`**: evaluation in progress.
@@ -67,9 +69,9 @@ Show counts and a one-line summary per item. Let the dev pick.
 
 A report often carries several **threads**: separate problems in one issue, such as a bug, a question and a feature request in the same message. Each thread gets its own outcome, and each issue ends carrying one problem and one state.
 
-1. **Gather context.** Read the full issue or PR: body, comments, labels, author, dates; for a PR, the diff too. Parse any prior triage notes so you don't re-ask resolved questions. Name each thread. Explore the codebase using the product doc's actors and the glossary's terms, respecting ADRs in the area. Run three checks per thread:
+1. **Gather context.** Read the full issue as Read says, or the PR: body, comments, labels, author, dates; for a PR, the diff too. Parse any prior triage notes so you don't re-ask resolved questions. Name each thread. Explore the codebase using the product doc's actors and the glossary's terms, respecting ADRs in the area. Run three checks per thread:
    - **Redundancy**: search the codebase for an existing implementation of the requested behaviour by domain concept, not just the request's wording. If found, it's an already-implemented `wontfix`.
-   - **Duplicate**: search the tracker's open and closed issues for the same problem by domain concept.
+   - **Duplicate**: search the tracker's open and closed items for the same problem by domain concept, as List and search says.
    - **Prior rejection**: read `.out-of-scope/*.md` and surface any that resembles it ([OUT-OF-SCOPE.md](OUT-OF-SCOPE.md)).
 
    **Done when** the chat names each thread in one line, with where you looked for each check and what it found.
@@ -87,18 +89,18 @@ A report often carries several **threads**: separate problems in one issue, such
 4. **Grill (if needed).** If the request needs fleshing out, load `grilling` and `domain-modeling` and grill it into shape a round of questions at a time, sharpening domain terms as decisions land. A glossary or ADR edit rides in the brief as an acceptance criterion with the entry's text, so the session that builds the issue commits it beside the code that uses it. The dev is in the session, so put each new test seam to them here. Their yes makes it pre-agreed, and the seam names it: `<seam> (new, approved by @<dev> in triage): catches …; misses …`. **Done when** no question is open, and every new seam has the dev's yes or has been replaced.
 
 5. **Apply the outcome** to each thread, then to this issue:
-   - **Its own issue**: file it with the thread in the reporter's words, a link back, an @mention of the reporter, and the `needs-triage` label.
-   - **A duplicate**: comment on the existing issue with what this report adds.
-   - `ready-for-agent`: post the **brief comment**: the disclaimer, an `## Agent brief` heading, then the body of `agent-ready`'s ticket template (the brief, `Seams:` and `Verify:`). Give the issue its shape there: the label, no assignee, its parent when it has one, a native `blocked_by` edge for each dependency. Then run `agent-ready`'s check on the issue and edit the brief comment in place until it reports agent-ready, so the issue keeps one contract. A gap the brief can't close (too big for one session, seed data only a blocker can add, a new seam the dev turned down) goes to the dev: split the issue, move it to `ready-for-human`, or `needs-info`.
+   - **Its own issue**: file it as Create says, with the thread in the reporter's words, a link back, an @mention of the reporter, and the `needs-triage` role. On local files it is a new file in `inbox/`.
+   - **A duplicate**: comment on the existing issue with what this report adds, as Comment says.
+   - `ready-for-agent`: post the **brief comment**: the disclaimer, an `## Agent brief` heading, then the body of `agent-ready`'s ticket template (the brief, `Seams:` and `Verify:`). Give the issue its shape there: the role, nobody holding its claim, its parent when it has one (Children), and an edge for each dependency as Blocking says. When Blocking says None, the edges are a `Blocked by:` line where `agent-ready`'s Edges puts it: one of the top lines where the file format has them, rewritten in place as the file format describes it, since Edit leaves the top lines as they are; otherwise the body's first line, written as Edit says. The report names that fallback. Then run `agent-ready`'s check on the issue. While it finds a gap, post a fixed brief comment that starts with which comment it replaces, and check again. The latest `## Agent brief` is the contract, so the issue keeps one. A gap the brief can't close (too big for one session, seed data only a blocker can add, a new seam the dev turned down) goes to the dev: split the issue, move it to `ready-for-human`, or `needs-info`.
    - `ready-for-human`: the same brief comment under `## Human brief`, with a **Why a human** line: the judgment calls, external access, design decisions or manual testing an agent can't do.
    - `needs-info`: post triage notes ([template below](#needs-info-template)).
-   - `wontfix`: close the issue, with the comment depending on *why*:
+   - `wontfix`: close the issue as dropped, as Close says, with the comment depending on *why*:
      - **Already implemented**: point to where it lives; leave `.out-of-scope/` alone, since that knowledge base is for *rejected* requests, not built ones.
      - **Rejected (bug)**: give a polite explanation, then close.
      - **Rejected (enhancement)**: write to `.out-of-scope/` on a branch of its own and open a PR for it, link to the file from a comment, then close ([OUT-OF-SCOPE.md](OUT-OF-SCOPE.md)).
    - `needs-triage`: apply the role. Comment only if there's partial progress.
 
-   Last, post this issue's **outcome comment** to the reporter: where each split or duplicate thread went, with its link, and the answer to each answered thread, so they hear about every thread they raised. It's a comment of its own, so the brief comment holds only the contract; for `needs-info` the triage notes are the outcome comment. **Done when** every thread has its link or its answer in the outcome comment, the issue carries one category and one state label, and for `ready-for-agent` the `agent-ready` check reports agent-ready, or the dev has chosen what to do with each gap it left.
+   Last, post this issue's **outcome comment** to the reporter, as Comment says: where each split or duplicate thread went, with its link as Shareable link says, or its id when Shareable link says None, and the answer to each answered thread, so they hear about every thread they raised. It's a comment of its own, so the brief comment holds only the contract; for `needs-info` the triage notes are the outcome comment. **Done when** every thread has its link or its answer in the outcome comment, the issue carries one category role (none when Category label says None) and one state role, and for `ready-for-agent` the `agent-ready` check reports agent-ready, or the dev has chosen what to do with each gap it left.
 
 6. **Report** in the chat: each thread and where it went, with links; the issue's labels; the `agent-ready` verdict where you ran it; and a **Not done** list: every step you skipped or did differently, with why. **Done when** the report is in the chat with every item, its Not done list included.
 
@@ -126,4 +128,4 @@ Capture everything resolved during grilling under "established so far" so the wo
 
 ## Resuming a previous session
 
-If prior triage notes or a brief comment exist on the issue or PR, read them, check whether the reporter has answered any outstanding questions, and present an updated picture before continuing. Don't re-ask resolved questions. A changed brief is an edit to its comment, never a second brief.
+If prior triage notes or a brief comment exist on the issue or PR, read them, check whether the reporter has answered any outstanding questions, and present an updated picture before continuing. Don't re-ask resolved questions. A changed brief is a new brief comment that names the one it replaces; the latest is the contract.

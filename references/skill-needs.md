@@ -31,7 +31,7 @@ How to read a row:
 | `to-spec` | Product doc | the whole doc | always | the actors, and each user story's actor |
 | `to-spec` | Glossary | the whole doc | always | the spec's terms |
 | `to-spec` | ADRs | the whole doc | always | the decisions the spec keeps to |
-| `to-spec` | Tracker doc | Create, Read, Claim | always | creating the spec, assigning it to the dev, and reading it back |
+| `to-spec` | Tracker doc | Create, Read, Claim | always | creating the spec, taking its claim for the dev, and reading it back |
 | `to-spec` | Tracker doc | Comment, Source item | the idea came from an issue or a team item | linking the item the Effort came from |
 | `to-spec` | Verify doc | Driving the app, Viewports | always | the seeded accounts and the viewports of the App lines |
 | `to-spec` | Testing doc | Local stack | a count read from a freshly seeded stack | starting the stack |
@@ -48,7 +48,7 @@ How to read a row:
 | `agent-ready` | Tracker doc | Edit | the writer closes a gap | editing the issue before the check runs again |
 | `agent-ready` | Local notes | the whole doc | always | the finer collision points the code rules name |
 | `agent-ready` | Coding standards | the whole doc | always | the finer collision points the project's docs name |
-| `triage` | Tracker doc | Read, Create, Comment, Children, Claim, Triage labels, Category label, Close, Blocking, List and search, PRs as a request surface, Shareable link | always | finding, reading, labelling, commenting on and closing issues, filing a thread's own issue, leaving a ready issue unassigned, and links the reporter can open |
+| `triage` | Tracker doc | Read, Create, Edit, Comment, Children, Claim, Triage labels, Category label, Close, Blocking, List and search, PRs as a request surface, Shareable link | always | finding, reading, labelling, commenting on and closing issues, filing a thread's own issue, leaving a ready issue unassigned, writing a `Blocked by:` line as a body's first line, and links the reporter can open |
 | `triage` | Product doc | the whole doc | always | the actors and what the product promises |
 | `triage` | Glossary | the whole doc | always | the brief's terms |
 | `triage` | ADRs | the whole doc | always | the decisions in the area |
@@ -56,7 +56,7 @@ How to read a row:
 | `triage` | Testing doc | Local stack | a bug report | starting the worktree's stack |
 | `triage` | Testing doc | Checks | a PR | running the relevant tests or commands |
 | `triage` | Review-and-land doc | PR, Merge | a rejected enhancement | opening the PR that records it as out of scope |
-| `wayfinder` | Tracker doc | Wayfinding operations, Create, Read, Edit, Children, Blocking, List and search | always | the map, its child tickets and the frontier |
+| `wayfinder` | Tracker doc | Wayfinding operations, Create, Read, Edit, Children | always | the map, its child tickets and the frontier |
 | `wayfinder` | Tracker doc | Claim, Comment, Close | working through the map | claiming and resolving a ticket |
 | `wayfinder` | Review-and-land doc | PR | a research ticket | its `research/<name>` branch |
 | `implement` | Local notes | the whole doc | always | the code rules |
@@ -182,17 +182,14 @@ How to read a row:
 
 What a skill reads today that no Project doc or heading holds. The issue that ports each skill settles it.
 
-- **`triage` edits its brief comment in place** (`skills/triage/SKILL.md:92` and `:129`). The tracker doc's Edit replaces an item's body, and Comment posts a comment; no operation edits a comment.
 - **`agent-ready`'s "project's rule for new seams"**, which a run with no dev to ask follows (`skills/agent-ready/SKILL.md:31`). No shaped doc has a heading for it.
 - **`effort` reads "the Flows doc"** (`skills/effort/SKILL.md:30`). It isn't a Project doc: the Flow docs are for people, and [Port kstack:effort](https://github.com/YuriiSrohyi/kstack/issues/29) drops the line.
 - **`implement` reads "the Hands-on Flow"** (`skills/implement/SKILL.md:150`), the same kind of read as `effort`'s.
-- **`triage` resolves a bare `#42` to an issue or a PR "as the tracker doc says"** (`skills/triage/SKILL.md:14`). No operation says how.
-- **`triage` reads `.out-of-scope/*.md`** (`skills/triage/SKILL.md:73`), its own record, not a Project doc.
+- **`triage` reads `.out-of-scope/*.md`** (`skills/triage/SKILL.md:75`), its own record, not a Project doc.
 - **`bro` and `domain-modeling` read `GLOSSARY-MAP.md`** (`skills/bro/SKILL.md:11`, `skills/domain-modeling/SKILL.md:24`), which has no line in the index.
 - **`code-review` reads spec files** under `docs/`, `specs/` or `.scratch/` (`skills/code-review/SKILL.md:31`).
 - **`upstream` and `retro` read the Skill Ledger** (`skills/upstream/SKILL.md:8`, `skills/retro/SKILL.md:102`), which belongs to the stack, not a project.
 - **PR, CI and merge commands**: skills run `gh pr` and `gh run` themselves. The Tracker contract keeps code-host operations out of the tracker doc, and the review-and-land doc holds the rules, not the commands.
-- **`wayfinder` deletes tickets** (`skills/wayfinder/SKILL.md:126`). No tracker operation deletes an item, and the local tracker deletes nothing.
 - **The dev's own `~/.claude/CLAUDE.md`**, for the Runner and the visual tool (`skills/effort/runners.md:5`, `skills/verify/SKILL.md:120`, `skills/visuals/SKILL.md:13`, `skills/retro/SKILL.md:42`). It belongs to the dev, not the project.
 - **`retro` reads two things in the project's `CLAUDE.md`**: whether it says the plugin is a synced copy (`skills/retro/SKILL.md:102`), and how to make a worktree (`skills/retro/SKILL.md:90`).
 - **`code-review` reads `CONTRIBUTING.md`** as a standards source (`skills/code-review/SKILL.md:39`), a repo file, not a Project doc.
