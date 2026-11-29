@@ -7,7 +7,7 @@ description: Test-driven development. Use when the user wants to build features 
 
 TDD is the red → green loop. This skill is the reference that makes that loop produce tests worth keeping: what a good test is, where tests go, the anti-patterns, and the steps of the loop. Every section applies on every cycle: consult them before and during the loop, not after.
 
-Before the first test, read the project's testing doc. Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says. It gives the layers, the seam each layer tests at, what the project mocks, and how the loop runs one test file and the package's typecheck. Where it and [mocking.md](mocking.md) disagree, the testing doc wins.
+Before the first test, read the project's testing doc. Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says. It gives the layers, the seam each layer tests at, what the project mocks, and how the loop runs one test file and the package's typecheck. Where it and [mocking.md](mocking.md) disagree, the testing doc wins. Run its commands as `${CLAUDE_PLUGIN_ROOT}/references/project-commands.md` says: when the loop's commands are missing or no longer run, that reference's fallback asks the dev, and every commit goes through the project's hooks.
 
 When exploring the codebase, read `GLOSSARY.md` (if it exists) so test names and interface vocabulary match the project's domain language, and respect ADRs in the area you're touching.
 

@@ -187,7 +187,7 @@ Done when every box is ticked, or the box that isn't is in the Not done list.
 ## Exit
 
 - **Called by `kstack:implement`**: go back to it. Its hand-off runs the project's full check, Review and light Verify.
-- **Called directly**: run the project's full check, which the testing doc names, and report. Review and light Verify are the dev's next steps.
+- **Called directly**: run the project's full check, the command under the testing doc's Checks, as `${CLAUDE_PLUGIN_ROOT}/references/project-commands.md` says, and report. That reference's fallback asks the dev when the command is missing or no longer runs, and the fix commit goes through the project's hooks. Review and light Verify are the dev's next steps.
 
 Done when, called directly, the full check's last run, after the fix commit, is shown green. A red check goes back to Phase 5 with what it caught, or into the Not done list with why.
 

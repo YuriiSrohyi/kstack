@@ -185,7 +185,6 @@ What a skill reads today that no Project doc or heading holds. The issue that po
 - **`triage` edits its brief comment in place** (`skills/triage/SKILL.md:92` and `:129`). The tracker doc's Edit replaces an item's body, and Comment posts a comment; no operation edits a comment.
 - **`agent-ready`'s "project's rule for new seams"**, which a run with no dev to ask follows (`skills/agent-ready/SKILL.md:31`). No shaped doc has a heading for it.
 - **`effort` reads "the Flows doc"** (`skills/effort/SKILL.md:30`). It isn't a Project doc: the Flow docs are for people, and [Port kstack:effort](https://github.com/YuriiSrohyi/kstack/issues/29) drops the line.
-- **`implement` reads "the Hands-on Flow"** (`skills/implement/SKILL.md:150`), the same kind of read as `effort`'s.
 - **`triage` resolves a bare `#42` to an issue or a PR "as the tracker doc says"** (`skills/triage/SKILL.md:14`). No operation says how.
 - **`triage` reads `.out-of-scope/*.md`** (`skills/triage/SKILL.md:73`), its own record, not a Project doc.
 - **`bro` and `domain-modeling` read `GLOSSARY-MAP.md`** (`skills/bro/SKILL.md:11`, `skills/domain-modeling/SKILL.md:24`), which has no line in the index.

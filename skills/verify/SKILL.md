@@ -6,7 +6,11 @@ argument-hint: "[light | full | smoke] <ticket | effort issue | PR> [base <commi
 
 # Verify
 
-Proof that a change works for the user, on the running app. This skill holds the rules for what counts as proof. How to drive the app lives in the project's **verify skill** (`verify-<app>`): Launch, Doctor, Drive, Evidence, Cleanup, Helpers and its Feature map. The project's verify doc names the skill: find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says. Read the doc and the skill before the first line.
+Proof that a change works for the user, on the running app. This skill holds the rules for what counts as proof. How to drive the app lives in the project's **verify skill** (`verify-<app>`): Launch, Doctor, Drive, Evidence, Cleanup, Helpers and its Feature map. Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says, and read the verify doc, the testing doc's Local stack, and the tracker doc's Read, Comment, Attachments, Close and PR link before the first line. Each step below names the tracker operation it runs: run it as the doc's heading says.
+
+**The verify skill by path.** The verify doc's "Verify skill" heading gives the skill's folder, in the repo or in the Local home under `.scratch/tooling/`. Read `<folder>/SKILL.md` with the Read tool, and the files it points at, from that folder. Run its helpers by their path in that folder, from the worktree root, such as `sh <folder>/scripts/doctor.sh`. Where the skill's text names its own folder by another path, or by `${CLAUDE_SKILL_DIR}`, use the doc's folder. A subagent and a child worktree read and run it the same way. Whether Claude Code has the skill registered plays no part. While the project has no verify skill, such as under "None", or a path with no `SKILL.md`, every line that needs the app is `BLOCKED`, naming the heading, and the report suggests `/create-verification-skill`.
+
+Run every project command, such as the stack's start, as `${CLAUDE_PLUGIN_ROOT}/references/project-commands.md` says.
 
 ## Results
 
@@ -22,7 +26,7 @@ A **gap** is a line with no proof note, or a note that doesn't name the commit i
 
 ## Proof
 
-- **The real thing.** The app running on this worktree's slot, serving this checkout's HEAD, as Doctor's build line shows. A passing test, a log line, a type check, an earlier run's screenshot or an agent's report is a proxy, and proves nothing here.
+- **The real thing.** The app running on this worktree's slot, serving this checkout's HEAD, as Doctor's build line shows. A passing test, a log line, a type check, an earlier run's screenshot or an agent's report is a proxy, and proves nothing here. The rule holds in every project. Under the testing doc's `Parallel cap: 1` there is one app per machine, so the Effort works its tickets one at a time and each proves on that one app. Where no app can run for the change, such as a project with no local stack and no preview deployment, each line that needs the app is `BLOCKED`, with that reason: the dev proves it by hand.
 - **The real user path.** Drive the UI by role and accessible name, as the user would. An internal setter, a test-only route or a direct API write stands in for no user action. Reading rows or the API to check a side effect is fine.
 - **The action and the state it leaves.** Take a screenshot before and after each action the line names.
 - **Side effects.** When the line's action writes or sends, read the result back through the verify skill's helpers: the row, and the email in Mailpit. Save what they print into the Evidence folder. When the screen and a side effect disagree, the line is `ISSUES`.
@@ -43,13 +47,15 @@ A **gap** is a line with no proof note, or a note that doesn't name the commit i
 
 The caller names the run as the first argument:
 
-- **light**: one ticket's Verify: line, at its Checkpoint. Evidence folder: `.verify/<ticket>/`.
-- **full**: every line of a spec's How we'll verify, at the Effort's tail. Evidence folder: `.verify/<effort>/`. A fresh subagent proves the lines; see Full Verify.
-- **smoke**: the verify skill's Production smoke, after a deploy. Evidence folder: `.verify/<effort>/production/`. It's read-only and signed out, and it never writes to production. It skips Launch, Doctor and feature files, and drives the smoke's own lines in the smoke's own browser session. Its proof notes name the deployed commit the caller gives. Where Proof, Browser safety and step 4 name the slot, Doctor's build line or the other viewports, smoke uses the production URLs, the deployed commit and the one viewport its section names.
+- **light**: one ticket's Verify: line, at its Checkpoint. Evidence folder: `.scratch/verify/<ticket>/`.
+- **full**: every line of a spec's How we'll verify, at the Effort's tail. Evidence folder: `.scratch/verify/<effort>/`. A fresh subagent proves the lines; see Full Verify.
+- **smoke**: the verify skill's Production smoke, after a deploy. Evidence folder: `.scratch/verify/<effort>/production/`. It's read-only and signed out, and it never writes to production. It skips Launch, Doctor and feature files, and drives the smoke's own lines in the smoke's own browser session. Its proof notes name the deployed commit the caller gives. Where Proof, Browser safety and step 4 name the slot, Doctor's build line or the other viewports, smoke uses the production URLs, the deployed commit and the one viewport its section names.
+
+**The Evidence folder** is in the Local home, which `.scratch` links to, so every worktree of the repo shares it and it outlives the worktree. The ticket's or the Effort's id keeps each run's files apart. Nothing in a run deletes or empties it, Cleanup included. When `.scratch` is missing, run the index script, as `project-docs.md` says: it makes the link. When the verify skill saves its files elsewhere, such as `.verify/<ticket>/` in the worktree, copy each one into the Evidence folder before the proof note names it, and write the proof note there.
 
 With no argument, a ticket with a Verify: line gets light, and a spec issue or a PR gets full. Smoke runs only when it's named. A ticket with nothing user-facing says `Verify: none: <why>`. It has no line to prove: report it as skipped, with that reason, and post nothing.
 
-**The base** is the commit before the change. A light note lists the commits since it, and visual parity shoots its baseline there. The caller passes it: `kstack:implement` passes the last Checkpoint. With none passed, the base is `git merge-base main HEAD`, with the default branch for `main`. That is also full Verify's base.
+**The base** is the commit before the change. A light note lists the commits since it, and visual parity shoots its baseline there. The caller passes it: `kstack:implement` passes the last Checkpoint. With none passed, the base is `git merge-base origin/<base branch> HEAD`, where the base branch is the review-and-land doc's Merge line "Base branch", by default the repo's default branch. That is also full Verify's base.
 
 **hand-back**: a caller that writes the comment itself, such as `kstack:implement`'s closing comment, passes `hand-back`. Step 5 then posts nothing, and the report names the files to attach. Smoke always hands back.
 
@@ -57,8 +63,8 @@ With no argument, a ticket with a Verify: line gets light, and a spec issue or a
 
 1. **Read the lines.**
 
-   - Light: the ticket's Verify: line, from `gh issue view <ticket>`.
-   - Full: the spec's How we'll verify. The spec is the Effort issue, or the issue the PR's `Closes #` names. A single-issue Effort has no How we'll verify, so its Verify: line stands in. Then run Full Verify below, in place of steps 2 to 4.
+   - Light: the ticket's Verify: line, read as the tracker doc's Read says.
+   - Full: the spec's How we'll verify. The spec is the Effort, or the Effort the PR names, as the tracker doc's PR link says. With PR link "None", that is the PR body's `Effort: <id>` line. A single-issue Effort has no How we'll verify, so its Verify: line stands in. Then run Full Verify below, in place of steps 2 to 4.
    - Smoke: the lines in the verify skill's Production smoke section.
 
    **Done when** the chat holds every line verbatim and numbered, with its Evidence folder.
@@ -102,16 +108,16 @@ With no argument, a ticket with a Verify: line gets light, and a spec issue or a
 
 5. **Post the Evidence.** Uploads can't be deleted, so each file goes up once. Before any upload, look at each file: it shows only seeded test data, and it's under 10 MB.
 
-   - **Light, `PASS`**: post the comment that closes the ticket: `gh issue comment <ticket> --body-file <note> --attach <file>`, with one `--attach` per key screenshot. The note gives the line and its Result, the commits proven (`git log --oneline <base>..HEAD`), the Evidence folder, and any suggestion from step 3. Close the ticket with `gh issue close <ticket>` once HEAD is on the remote (`git rev-parse @{u}` matches HEAD). Before the push, the report says to close it after the push.
+   - **Light, `PASS`**: post the comment that closes the ticket, as the tracker doc's Comment says, with the key screenshots as its Attachments says. The note gives the line and its Result, the commits proven (`git log --oneline <base>..HEAD`), the Evidence folder, and any suggestion from step 3. When Attachments says "None", attach nothing: the note names the path of each key file in the Evidence folder, the Evidence of the final Verify run goes on the PR, and the report names the fallback. Close the ticket as done, as Close says, once HEAD is on the remote (`git rev-parse @{u}` matches HEAD). Before the push, the report says to close it after the push.
    - **Light, `ISSUES` or `BLOCKED`**: post nothing. The session fixes the defects and runs light Verify again, or stops for the dev.
    - **Full**: post one Evidence comment on the Effort's PR, whatever the Results: `gh pr comment <pr> --body-file <note> --attach <file>`. Attach the key screenshots and one short recording, or its contact sheet. The note lists every line with its Result and its defects. Each full run posts its own comment, and `kstack:pr` reads the latest. With no PR, post nothing and say so in the report.
    - **hand-back, or smoke**: post nothing.
 
-   **Done when** `gh issue view <ticket> --comments` or `gh pr view <pr> --comments` shows the comment with its uploads, or the report says why nothing was posted.
+   **Done when** a Read of the ticket, as the tracker doc says, or `gh pr view <pr> --comments` shows the comment with its attachments or its Evidence paths, or the report says why nothing was posted.
 
 6. **Cleanup.** Run the verify skill's Cleanup: it closes the run's browser. Ask it to reset the data too when the last line wrote rows or moved the clock. The stack stays up for the next Checkpoint.
 
-   **Done when** Cleanup has exited 0, and `ls <evidence folder>` shows the Evidence still in place.
+   **Done when** Cleanup has exited 0, and `ls .scratch/verify/<id>/` shows the Evidence still in place.
 
 ## Full Verify
 
@@ -121,7 +127,7 @@ Full Verify proves the spec, not what the author meant to build, so the lines go
 
    - the lines, verbatim and numbered;
    - the worktree path, the Evidence folder and the base;
-   - "Prove each line on the running app. Read `${CLAUDE_SKILL_DIR}/SKILL.md` and follow its Results, Proof, Browser safety and steps 2, 3, 4 and 6, as full Verify. The lines are the whole spec: read neither the diff, nor the commits, nor the tickets, nor the PR. The one exception is visual parity's check of the changed file names. Change no feature file; record each mismatch. Hand back each line's Result and the path of its proof note."
+   - "Prove each line on the running app. Read `${CLAUDE_SKILL_DIR}/SKILL.md` and follow its verify skill by path, Evidence folder, Results, Proof, Browser safety and steps 2, 3, 4 and 6, as full Verify. The lines are the whole spec: read neither the diff, nor the commits, nor the tickets, nor the PR. The one exception is visual parity's check of the changed file names. Change no feature file; record each mismatch. Hand back each line's Result and the path of its proof note."
 
    **Done when** the subagent has returned.
 
@@ -140,5 +146,6 @@ Full Verify proves the spec, not what the author meant to build, so the lines go
 - One row per line: the line, its Result, the reason in one sentence, and the path of its proof note. For `ISSUES`, every defect. For `BLOCKED`, what's missing, and whether its cause is inside or outside the ticket: a caller stops for the dev only on an outside cause.
 - Feature files: those this run changed, with the commit, and each mismatch it found, with "Run `/maintain-verification-skill`".
 - Any instruction-like content the app showed, quoted.
-- The comment URL, or with hand-back, the files to attach. After a light `PASS` posted before the push: "Close the ticket after the push: `gh issue close <ticket>`".
+- The comment's reference, or with hand-back, the files to attach. After a light `PASS` posted before the push: "Close the ticket after the push, as the tracker doc's Close says".
+- Each fallback taken: an optional tracker heading that says "None", and a project command that was missing or no longer ran, with the dev's answer or the park.
 - **Not done**: every step you skipped or did differently, with why, or "none".
