@@ -69,7 +69,7 @@ One comment on the merged PR.
 ## When a project's rule and a skill's rule disagree
 
 - **The project's doc beats a default.** The skill follows the doc.
-- **A fixed rule beats the doc.** The skill does every step up to the one the rule forbids, stops, and hands that step to the dev with the rule and the doc's line. For example, when the doc forbids merge commits in a PR branch, `kstack:ship` merges nothing at the tail. When the base branch has moved, or the branch already holds a merge commit, it stops before it marks the PR ready and gives the dev the rebase commands. `kstack:implement` and `kstack:effort` don't read that rule: when the base branch has moved, `kstack:effort` merges it in at its start, and a Checkpoint on the Effort branch merges it in too. On such a project, expect that stop at the tail.
+- **A fixed rule beats the doc.** The skill does every step up to the one the rule forbids, stops, and hands that step to the dev with the rule and the doc's line. For example, when the doc forbids merge commits in a PR branch, `kstack:ship` merges nothing at the tail. When the base branch has moved, or the branch already holds a merge commit, it stops before full Verify and before it marks the PR ready, and gives the dev the rebase commands. `kstack:implement` and `kstack:effort` don't read that rule: when the base branch has moved, `kstack:effort` merges it in at its start, and a Checkpoint on the Effort branch merges it in too. On such a project, expect that stop at the tail.
 - **A rule with no setting**, such as "every PR needs a changelog entry", goes in the project's `CLAUDE.md` or in Local notes. Skills follow it like any other instruction.
 
 A skill never quietly picks its own rule over the project's.

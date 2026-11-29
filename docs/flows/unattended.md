@@ -58,7 +58,7 @@ When a doc is missing, or a heading the run needs is still Open, the run doesn't
 | A fix loop still failing after 2 rounds | **Park.** Light Verify or the full check parks the ticket. Full Verify `ISSUES` or red CI parks the Effort, with the PR still a draft. |
 | A tool call that was denied | **Park** the ticket or the Effort as "needed permission for X". Never try the action another way. |
 | A question of the run's own, such as a ticket you closed in the middle of the run | **Park** the Effort, and stop its run. |
-| A Project doc missing in the middle of the run | **Park** the ticket or the Effort with the doc and the setup command. |
+| A Project doc missing in the middle of the run | The Effort session **parks** the Effort with the doc and the setup command. A Checkpoint that finds one writes it with `kstack:setup <doc>` and carries on, as in Hands-on. |
 | Merge | **Stop before the merge.** With every full-Verify Result `PASS` and CI green on the head, `kstack:ship` marks the PR ready. Otherwise it stays a draft. A ready Effort gets no `parked` mark: the run report lists it as ready. |
 | Rollback | Can't happen: nothing merges unattended. |
 
