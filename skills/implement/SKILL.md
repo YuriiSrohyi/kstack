@@ -47,7 +47,7 @@ A parked ticket gets the `parked` mark, as the tracker doc's Triage labels says,
 ```markdown
 **Parked: <gate>**
 
-<what happened, with Evidence pointers: SHA, file:line, a `.scratch/verify/<ticket>/` path, with each log it cites copied there first>
+<what happened, with Evidence pointers: SHA, file:line, a path in the ticket's Evidence folder, `.scratch/verify/<ticket>/`, with each log it cites copied there first>
 
 **Question:** <what the run needs from the dev>
 
@@ -57,7 +57,7 @@ A parked ticket gets the `parked` mark, as the tracker doc's Triage labels says,
 Resume: `/kstack:effort <effort>`
 ```
 
-Move your commits off the Effort branch, so the next ticket doesn't build on unreviewed work: `git branch parked/<ticket> && git push -u origin parked/<ticket>`, then `git reset --hard <base>`. Work a hook kept from being committed is in no commit, and the reset would delete it: before the reset, save it with `git add -A && mkdir -p .scratch/verify/<ticket> && git diff --cached --binary > .scratch/verify/<ticket>/uncommitted.patch`, and name the patch in the comment. When a hook blocks the push of `parked/<ticket>`, the comment says the branch is local only. In sub-branch mode, push the sub-branch instead. Name the branch and its last SHA in the comment, then report and end the session.
+Move your commits off the Effort branch, so the next ticket doesn't build on unreviewed work: `git branch parked/<ticket> && git push -u origin parked/<ticket>`, then `git reset --hard <base>`. Work a hook kept from being committed is in no commit, and the reset would delete it: before the reset, save it as `uncommitted.patch` in the ticket's Evidence folder, found as `kstack:verify`'s Evidence folder paragraph says, so it outlives the worktree: `git add -A && git diff --cached --binary > <Evidence folder>/uncommitted.patch`. Name the patch's path in the comment. When a hook blocks the push of `parked/<ticket>`, the comment says the branch is local only. In sub-branch mode, push the sub-branch instead. Name the branch and its last SHA in the comment, then report and end the session.
 
 ### The trail
 

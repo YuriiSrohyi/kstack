@@ -79,7 +79,7 @@ A finding about code outside the ticket's scope, such as a bug the diff didn't i
 
 ## 6. Act
 
-Make one fix commit per Act on finding, simplifications included, through the project's hooks. A hook that blocks a fix commit is a failed check: fix its cause, or revert the fix and move the finding to Consider with the hook's output. Every fix is **one change, then the tests** for the code it touched; on red, revert it and move the finding to Consider with why.
+Make one fix commit per Act on finding, simplifications included, through the project's hooks. A hook that blocks a fix commit is a failed check: fix its cause, within 2 rounds. Still blocked after them, or blocked for a cause outside the diff, revert the fix and move the finding to Consider with the hook's output. Every fix is **one change, then the tests** for the code it touched; on red, revert it and move the finding to Consider with why.
 
 - **A simplification**, a structural fix included, keeps behaviour exactly, touches only what the diff touched, and leaves the tests as they are. One that needs a test changed moves to Consider: it changes behaviour.
 - **A structural finding** gets the structural fix the finding names.
