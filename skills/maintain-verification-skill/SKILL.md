@@ -127,7 +127,7 @@ For **changed**, re-read every changed file in full. Then:
 
 For **clean** or **blocked**, make no branch and no PR.
 
-**Done when** the run notes name the outcome; for changed in the Shared home with a PR, `gh pr diff <pr> --name-only` lists only files Edit scope allows; and in the Local home, or when every change is in a verify doc under `.scratch/`, `git status --porcelain` in the repo shows no file this pass made.
+**Done when** the run notes name the outcome; for changed in the Shared home with a change outside a verify doc under `.scratch/`, a PR into the base exists and `gh pr diff <pr> --name-only` lists only files Edit scope allows; and in the Local home, or when every change is in a verify doc under `.scratch/`, `git status --porcelain` in the repo shows no file this pass made.
 
 ## Report
 
