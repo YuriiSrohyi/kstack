@@ -182,17 +182,14 @@ How to read a row:
 
 What a skill reads today that no Project doc or heading holds. The issue that ports each skill settles it.
 
-- **`triage` edits its brief comment in place** (`skills/triage/SKILL.md:92` and `:129`). The tracker doc's Edit replaces an item's body, and Comment posts a comment; no operation edits a comment.
 - **`agent-ready`'s "project's rule for new seams"**, which a run with no dev to ask follows (`skills/agent-ready/SKILL.md:31`). No shaped doc has a heading for it.
 - **`effort` reads "the Flows doc"** (`skills/effort/SKILL.md:30`). It isn't a Project doc: the Flow docs are for people, and [Port kstack:effort](https://github.com/YuriiSrohyi/kstack/issues/29) drops the line.
 - **`implement` reads "the Hands-on Flow"** (`skills/implement/SKILL.md:150`), the same kind of read as `effort`'s.
-- **`triage` resolves a bare `#42` to an issue or a PR "as the tracker doc says"** (`skills/triage/SKILL.md:14`). No operation says how.
 - **`triage` reads `.out-of-scope/*.md`** (`skills/triage/SKILL.md:73`), its own record, not a Project doc.
 - **`bro` and `domain-modeling` read `GLOSSARY-MAP.md`** (`skills/bro/SKILL.md:11`, `skills/domain-modeling/SKILL.md:24`), which has no line in the index.
 - **`code-review` reads spec files** under `docs/`, `specs/` or `.scratch/` (`skills/code-review/SKILL.md:31`).
 - **`upstream` and `retro` read the Skill Ledger** (`skills/upstream/SKILL.md:8`, `skills/retro/SKILL.md:102`), which belongs to the stack, not a project.
 - **PR, CI and merge commands**: skills run `gh pr` and `gh run` themselves. The Tracker contract keeps code-host operations out of the tracker doc, and the review-and-land doc holds the rules, not the commands.
-- **`wayfinder` deletes tickets** (`skills/wayfinder/SKILL.md:126`). No tracker operation deletes an item, and the local tracker deletes nothing.
 - **The dev's own `~/.claude/CLAUDE.md`**, for the Runner and the visual tool (`skills/effort/runners.md:5`, `skills/verify/SKILL.md:120`, `skills/visuals/SKILL.md:13`, `skills/retro/SKILL.md:42`). It belongs to the dev, not the project.
 - **`retro` reads two things in the project's `CLAUDE.md`**: whether it says the plugin is a synced copy (`skills/retro/SKILL.md:102`), and how to make a worktree (`skills/retro/SKILL.md:90`).
 - **`code-review` reads `CONTRIBUTING.md`** as a standards source (`skills/code-review/SKILL.md:39`), a repo file, not a Project doc.

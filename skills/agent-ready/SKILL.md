@@ -5,11 +5,11 @@ description: Agent-ready, the bar an issue clears before an agent takes it with 
 
 An issue is **agent-ready** when an agent can take it in a fresh session and finish it with no one to ask. It has four parts: the brief, its seams, a Verify: line and its shape. An item that falls short is a **gap**, and an issue with any gap is not agent-ready.
 
-The project's specifics live in its Project docs: the verify doc says which skill proves a Verify: line and where the seed lives, and the tracker doc how to read and edit the tracker. The code rules name the finer collision points. Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says. Read them where an item below needs them.
+The project's specifics live in its Project docs: the verify doc says which skill proves a Verify: line and where the seed lives, and the tracker doc's Read, Edit, Children, Blocking, Triage labels and Claim headings say how this tracker holds each part of the shape. The code rules name the finer collision points. Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says. Read them where an item below needs them.
 
 ## The brief
 
-The brief is the **contract** the agent builds to. We write it as the issue body. For an issue someone else filed, triage posts it as a comment with an `## Agent brief` heading, and that comment is the contract; the body and the discussion are context. With no such comment, the body is the contract.
+The brief is the **contract** the agent builds to. We write it as the issue body. For an issue someone else filed, triage posts it as a comment with an `## Agent brief` heading, and that comment is the contract; the body and the discussion are context. With several, the latest is the contract. With no such comment, the body is the contract.
 
 The issue may wait days while the code moves, so the brief describes behaviour and interfaces, which last, and leaves file paths and line numbers out. It says what the system does; the agent explores fresh and makes its own implementation calls.
 
@@ -42,18 +42,18 @@ A line with a speed target says how to measure it: the statistic, over how many 
 ## Shape
 
 - **Size**: one fresh session can build, test and verify it. Scope too vague to size is a gap.
-- **Parent**: a sub-issue of its spec, when there is one.
-- **Edges**: every dependency is a native `blocked_by` edge; a "depends on #12" in prose is a gap. So is a missing edge between this ticket and another open ticket of the same spec, when both write the same **collision point**, as the opening of `${CLAUDE_PLUGIN_ROOT}/skills/to-tickets/SKILL.md` defines it, down to any finer point the project's docs name. An edge counts in either direction, directly or through other tickets. Sharing any other file, such as a page component, is no gap: git merges it.
-- **Label**: `ready-for-agent`.
-- **Assignee**: none, until an agent claims it to build.
+- **Parent**: a child of its spec, when there is one, as the tracker doc's Children says.
+- **Edges**: every dependency is a blocking edge, as the tracker doc's Blocking says. Where Blocking says None, the edge is the ticket's `Blocked by:` line, at the top of its body, with the blocker's id. A dependency in any other prose, such as "depends on #12" in the brief, is a gap. So is a missing edge between this ticket and another open ticket of the same spec, when both write the same **collision point**, as the opening of `${CLAUDE_PLUGIN_ROOT}/skills/to-tickets/SKILL.md` defines it, down to any finer point the project's docs name. An edge counts in either direction, directly or through other tickets. Sharing any other file, such as a page component, is no gap: git merges it.
+- **Label**: the `ready-for-agent` role, as Triage labels maps it.
+- **Claim**: nobody holds it, as Claim reads it, until an agent claims it to build.
 
 ## Checking an issue
 
 Run these steps when asked whether an issue is agent-ready, or before taking one on.
 
-**A fresh reader checks an issue or brief comment you wrote.** You read your own issue as the design you meant, so start a subagent for the check. Its prompt holds the issue numbers, the repo path and this brief: "Check each issue against `kstack:agent-ready` (`${CLAUDE_PLUGIN_ROOT}/skills/agent-ready/SKILL.md`, its Checking an issue). Read the parent spec and each blocker, so you know what is built when the issue starts. Read the code around each seam and the seed itself; trust no count or claim the issue makes. Return each issue's report. Edit nothing." One subagent checks all the issues of one run. After you edit an issue for its gaps, a fresh subagent checks it again. With no Agent tool, check inline and say so in Not done.
+**A fresh reader checks an issue or brief comment you wrote.** You read your own issue as the design you meant, so start a subagent for the check. Its prompt holds the issue ids, the repo path and this brief: "Check each issue against `kstack:agent-ready` (`${CLAUDE_PLUGIN_ROOT}/skills/agent-ready/SKILL.md`, its Checking an issue). Read the parent spec and each blocker, so you know what is built when the issue starts. Read the code around each seam and the seed itself; trust no count or claim the issue makes. Return each issue's report. Edit nothing." One subagent checks all the issues of one run. After you edit an issue for its gaps, a fresh subagent checks it again. With no Agent tool, check inline and say so in Not done.
 
-1. **Read** it in full: body, comments, labels, assignee, parent and `blocked_by` edges. For a sub-issue, read its open siblings and their `blocked_by` edges too. **Done when** you know which text is the contract and have read every one of those fields.
+1. **Read** it in full, as the tracker doc's Read says: body, comments, labels, claim, parent, and its edges through Blocking or its `Blocked by:` line. For a child ticket, list its open siblings as Children says, and read their edges too. **Done when** you know which text is the contract and have read every one of those fields.
 2. **Check** every item against it: each brief section, the `Seams:` line, each seam on it and each catch it claims, the `Verify:` line and the seed lookup for each record and each count it needs, each shape line. **Done when** every item is marked holds or gap.
 3. **Report** the verdict, `agent-ready` or `not agent-ready: <n> gaps`, then one line per item: holds, or the gap and who closes it. The writer closes a missing section, criterion, line or edge; the dev closes a new seam's approval; this ticket or a blocker closes missing seed data. **Done when** every item has its line, so a reader sees every gap at once, followed by a **Not done** list: each item you couldn't check, such as a seed you couldn't find, with why.
 
