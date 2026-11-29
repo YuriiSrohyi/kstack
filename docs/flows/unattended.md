@@ -139,5 +139,5 @@ As in [`one-command.md`](one-command.md), with `kstack:effort --unattended` driv
 | Stage | Change from One-command |
 |---|---|
 | Scope, Spec | Not run: the queue takes approved work only. |
-| Implement → Verify | `kstack:implement` and `kstack:tdd` park, or decide and log a seam, at their gates instead of asking. Fix loops stop at 2 rounds. |
+| Implement to Verify | `kstack:implement` and `kstack:tdd` park, or decide and log a seam, at their gates instead of asking. Fix loops stop at 2 rounds. |
 | PR, Land | `kstack:ship --unattended` stops before the merge: it marks the PR ready only with every full-Verify Result `PASS` and CI green, and adds no `parked` mark. Land runs attended. |

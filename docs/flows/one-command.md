@@ -102,5 +102,5 @@ As in [`hands-on.md`](hands-on.md), with `kstack:effort` driving:
 | Scope | `kstack:scope --effort` decides what the evidence settles and shows the restate without waiting. The go-ahead moves to the spec. |
 | Spec | `kstack:to-spec --effort` publishes without asking and marks each new seam, so the go-ahead approves it. |
 | Tickets | `kstack:to-tickets --effort` publishes without waiting. Its collision edges decide what a Wave runs together. |
-| Implement → Verify | `kstack:implement` as a child session, in sub-branch mode in a wider Wave. Gates go through the Runner. |
+| Implement to Verify | `kstack:implement` as a child session, in sub-branch mode in a wider Wave. Gates go through the Runner. |
 | PR, Land | `kstack:ship` in the orchestrator's session, as in Hands-on. |

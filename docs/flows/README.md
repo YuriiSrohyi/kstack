@@ -39,7 +39,7 @@ The terms **Effort**, **Checkpoint**, **Wave**, **Park** and **Runner** are defi
 
 ## Stages
 
-Scope → Spec → Tickets → Implement → Review → Verify → PR → Land
+The eight Stages run in this order: Scope, Spec, Tickets, Implement, Review, Verify, PR and Land.
 
 | Stage | Does | Starts with | Hands on |
 |---|---|---|---|

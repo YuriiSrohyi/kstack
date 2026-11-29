@@ -6,9 +6,9 @@ You drive every Stage live, one session at a time. Stages and terms: [`README.md
 
 Work happens in Efforts. Each Effort has one branch and one PR, and runs in three parts:
 
-1. **Plan the Effort:** Scope → Spec → Tickets.
-2. **One Checkpoint per ticket**, one ticket after another, on the Effort branch: Implement → Review → light Verify → push → close the ticket.
-3. **The tail:** full Verify → PR → Land.
+1. **Plan the Effort:** Scope, then Spec, then Tickets.
+2. **One Checkpoint per ticket**, one ticket after another, on the Effort branch: Implement, Review, light Verify, push, then close the ticket.
+3. **The tail:** full Verify, then PR, then Land.
 
 ```mermaid
 flowchart LR
@@ -121,9 +121,9 @@ A project whose merge deploys to staging describes staging under those headings.
 
 | Session | Covers |
 |---|---|
-| Planning | Scope → Spec → Tickets. Scope can stretch over many sessions as a wayfinder map. |
+| Planning | Scope, Spec and Tickets. Scope can stretch over many sessions as a wayfinder map. |
 | One per ticket | One Checkpoint. |
-| Tail | Full Verify → PR → Land. It can be the end of the last ticket's session when there's room. |
+| Tail | Full Verify, PR and Land. It can be the end of the last ticket's session when there's room. |
 
 Every break point leaves its hand-off on the tracker or the branch, so a new session starts from there, not from the old conversation. To pass work on in the middle of a ticket, run `/kstack:handoff`.
 
