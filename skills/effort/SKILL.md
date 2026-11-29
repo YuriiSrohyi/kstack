@@ -120,7 +120,7 @@ Rows 2 to 7 take a ticket only once its session is gone. When a pass first shows
 
 | | State | Action |
 |---|---|---|
-| 1 | A question you haven't put to the dev (`asking`, or a child's question or "Blocked" escalation under Orca), or a dev's answer you haven't passed on | As Gates says |
+| 1 | A question you haven't put to the dev (`asking`, a child's question or "Blocked" escalation under Orca, or the Effort worktree holding files with no live session in it, as Free says), or a dev's answer you haven't passed on | As Gates says |
 | 2 | `parked`, `answered`, `closed` or `dropped`, with its child worktree's stack still up, or under Orca, in either worktree, its worker's release not yet asked for | In a child worktree, stop its stack. Under Orca, release its worker, by the newest started comment's dispatch. Keep the worktree; a `dropped` ticket's child worktree is named in the report. |
 | 3 | `landed` | Finish |
 | 4 | `closed-early`, with no gate open on it | Ask, as a gate of the run's own: carry on with it, or drop it. Carry on: reopen it, as Close says. Drop: reopen it, then close it as dropped. |
@@ -128,7 +128,7 @@ Rows 2 to 7 take a ticket only once its session is gone. When a pass first shows
 | 6 | `ready`, the Effort worktree free, and no gate of the run's own open | Merge back |
 | 7 | `started`, the run not stopping | Start one fresh child on the same ticket and worktree. Gone again in this run: the run **stops**. |
 | 8 | `frontier`, a free slot, the Effort worktree free, no ticket `ready`, `landed`, `sent-back` or `closed-early`, no gate open, the Effort not closed under the run, the run not stopping | Start a Checkpoint |
-| 9 | Every ticket `closed` or `dropped`, the Effort not closed under the run, nothing live | With one `closed` or more: when `state.sh` says a `dropped` ticket's work is in the Effort branch, ask first, as a gate of the run's own, unless an answer on the Effort issue posted after that ticket closed settles it, the latest winning: as Read gives the close time; where it gives none, as on local files, no answer settles it: ship it with that work in, or the run **stops**, so the dev reverts it on the Effort branch and then answers "ship it" on the Effort issue. Unattended, an answer to revert parks the Effort again with the same question. Then tick any the PR's list lacks (`kstack:pr draft <effort> base <base branch>`), and step 6. With none, the Effort was **dropped**: stop the Effort worktree's stack if it's up. The run ends here, without step 6. Go to Report. |
+| 9 | Every ticket `closed` or `dropped`, the Effort not closed under the run, nothing live | With one `closed` or more: when `state.sh` says a `dropped` ticket's work is in the Effort branch, ask first, as a gate of the run's own, unless an answer on the Effort issue posted after that ticket closed settles it, the latest winning. Take the close time from Read; where Read gives none, as on local files, use the time of that ticket's newest comment. The two ways: ship it with that work in, or the run **stops**, so the dev reverts it on the Effort branch and then answers "ship it" on the Effort issue. Unattended, an answer to revert parks the Effort again with the same question. Then tick any the PR's list lacks (`kstack:pr draft <effort> base <base branch>`), and step 6. With none, the Effort was **dropped**: stop the Effort worktree's stack if it's up. The run ends here, without step 6. Go to Report. |
 | 10 | Nothing live, no gate open, and a ticket still open, `parked` or `answered` with the run not stopping, or the Effort closed under the run | The run **stops** |
 
 - **Free**: no live session but yours works in the Effort worktree, no `started` or `asking` ticket's worktree is this one, and `git status --porcelain` there prints nothing. A child there owns the files and git: leave both alone until it ends. Files left with no live session, such as a Checkpoint that parked with work in no commit, are a gate of the run's own: ask the dev, naming the worktree and the files.
@@ -193,7 +193,7 @@ Not for a dropped Effort. Call the Skill tool with `kstack:ship`, passing `<effo
 
 ## Report
 
-Whenever the run ends, whether at the tail's end, at a stop for the dev such as `kstack:ship`'s merge question or a park, or dropped, end your turn with the Report as your reply. A stop's question goes first, word for word, and the rest follows it:
+Whenever the run ends, whether at the tail's end, at a stop for the dev such as `kstack:ship`'s merge question or a park, or dropped, end your turn with the Report as your reply, then, under Orca as a worker, send your `worker_done`. A stop's question goes first, word for word, and the rest follows it:
 
 - The Effort, its route, its PR.
 - Each Checkpoint line, in the order they ended.

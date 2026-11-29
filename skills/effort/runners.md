@@ -1,6 +1,6 @@
 # Runners
 
-How `kstack:effort` starts a child, hears it end, answers its gate and checks it's gone. Read the section for your Runner.
+How `kstack:effort` starts a child, hears it end, answers its gate and checks it's gone. Read the section for your Runner, and for each Runner that a started comment of an earlier run names.
 
 **Which Runner**: the one the dev names for this run, else the one a Runner line in the dev's `~/.claude/CLAUDE.md` names for `kstack:effort`. With neither, plain `claude -p`, also when Orca is running. That is the Runner for the children you start. A child an earlier run started is checked, waited for and answered by the Runner its newest started comment names, which can differ from yours.
 
@@ -31,7 +31,7 @@ Load the `orchestration` skill first (`orca skills get orchestration`). This ses
 ## Plain `claude -p`
 
 - **Permission mode**: your own. Read it from your process's command line: `ps -o args= -p "$(ps -o ppid= -p $$)"`. `--permission-mode <mode>` gives it, and `--dangerously-skip-permissions` means `bypassPermissions`. With neither, use the mode your context names, else `default`. The project's `permissions.deny` rules still apply to the child.
-- **Plugin folder**: when that command line has `--plugin-dir <folder>`, pass `--plugin-dir "<folder>"` to every child, with the folder made absolute from your own working directory and quoted, so the child loads the same copy of kstack as you. It is written below as `<plugin-dir flag>`. With none, leave it out.
+- **Plugin folder**: when that command line has `--plugin-dir`, pass every child `--plugin-dir "<root>"`, with `<root>` the absolute path of the plugin you were loaded from: the folder two above `kstack:effort`'s base directory, the one that holds `.claude-plugin/`. The value `ps` prints can be relative or split at a space, so don't reuse it. This is written below as `<plugin-dir flag>`. With no `--plugin-dir`, leave it out.
 - **Start**: make a session id (`uuidgen | tr A-Z a-z`), then run, through Bash with `run_in_background: true` so you're re-invoked when it exits:
 
   ```sh
