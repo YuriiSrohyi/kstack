@@ -188,10 +188,11 @@ What a skill reads today that no Project doc or heading holds. The issue that po
 - **`triage` reads `.out-of-scope/*.md`** (`skills/triage/SKILL.md:75`), its own record, not a Project doc.
 - **`bro` and `domain-modeling` read `GLOSSARY-MAP.md`** (`skills/bro/SKILL.md:11`, `skills/domain-modeling/SKILL.md:24`), which has no line in the index.
 - **`code-review` reads spec files** under `docs/`, `specs/` or `.scratch/` (`skills/code-review/SKILL.md:31`).
-- **`upstream` and `retro` read the Skill Ledger** (`skills/upstream/SKILL.md:14`, `skills/retro/SKILL.md:107`), which belongs to the stack, not a project. Its presence at `docs/skills.md` is how each tells the kstack repo.
-- **`retro` reads the plugin's `.claude-plugin/plugin.json`** for the kstack repo's `repository` field (`skills/retro/SKILL.md:117`), which belongs to the stack, not a project.
+- **`upstream` and `retro` read the Skill Ledger** (`skills/upstream/SKILL.md:14`, `skills/retro/SKILL.md:105`), which belongs to the stack, not a project. Its presence at `docs/skills.md` is how each tells the kstack repo.
+- **`retro` reads the plugin's `.claude-plugin/plugin.json`** for the kstack repo's `repository` field (`skills/retro/SKILL.md:115`), which belongs to the stack, not a project.
+- **`retro` searches and files kstack issues with `gh issue ... --repo`** (`skills/retro/SKILL.md:116`), because the kstack repo's tracker isn't the project's tracker doc.
 - **PR, CI and merge commands**: skills run `gh pr` and `gh run` themselves. The Tracker contract keeps code-host operations out of the tracker doc, and the review-and-land doc holds the rules, not the commands.
 - **The dev's own `~/.claude/CLAUDE.md`**, for the Runner and the visual tool (`skills/effort/runners.md:5`, `skills/verify/SKILL.md:120`, `skills/visuals/SKILL.md:13`, `skills/retro/SKILL.md:43`). It belongs to the dev, not the project.
-- **`retro` reads two things in the project's `CLAUDE.md`**: whether it, or `AGENTS.md`, has the `## kstack` section, which tells a Shared-home project from one that didn't take kstack (`skills/retro/SKILL.md:108`), and how to make a worktree (`skills/retro/SKILL.md:95`).
+- **`retro` reads two things in the project's `CLAUDE.md`**: whether it, or `AGENTS.md`, has the `## kstack` section, which tells a Shared-home project from one that didn't take kstack (`skills/retro/SKILL.md:106`), and how to make a worktree (`skills/retro/SKILL.md:93`).
 - **`code-review` reads `CONTRIBUTING.md`** as a standards source (`skills/code-review/SKILL.md:39`), a repo file, not a Project doc.
 - **`effort` reads the project's permission deny rules** (`skills/effort/runners.md:31`, `skills/effort/unattended.md:40`), which are settings, not a doc.

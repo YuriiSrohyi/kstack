@@ -45,7 +45,7 @@ Sort every lesson into exactly one of these categories. A lesson that fits two i
 - **No-ops**: a steering instruction that doesn't change the agent's behaviour.
 - **Information access**: the agent lacked a crucial piece of information, such as dev server logs, a database query, or read-only access to a third-party service.
 
-Then check each lesson against the repo as it is now. Drop a lesson for one of three reasons only: a commit since the session has fixed it; the repo's own guardrail caught the mistake in the session, such as a check that went red or a review that flagged it; or it cost a single tool call, and the session's very next tool call put it right. A slip put right later, after other calls, stays a lesson. A lesson that an open issue already tracks stays, as a row that links it. When an open issue or PR already tracks it, found as the tracker doc's List and search says, the row links that issue in place of a new one. For a fault in a kstack skill outside the kstack repo, search the kstack repo's open issues, as [A lesson about a kstack skill](#a-lesson-about-a-kstack-skill) says.
+Then check each lesson against the repo as it is now. Drop a lesson for one of three reasons only: a commit since the session has fixed it; the repo's own guardrail caught the mistake in the session, such as a check that went red or a review that flagged it; or it cost a single tool call, and the session's very next tool call put it right. A slip put right later, after other calls, stays a lesson. A lesson that an open issue or PR already tracks stays, as a row that links it in place of a new one: find it as the tracker doc's List and search says. For a fault in a kstack skill outside the kstack repo, search the kstack repo's open issues, as [A lesson about a kstack skill](#a-lesson-about-a-kstack-skill) says.
 
 **Done when** the chat lists every lesson as a candidate under exactly one category, or as dropped with its reason: the commit that fixed it, the guardrail that caught it, or the call that put it right.
 
@@ -64,10 +64,10 @@ Review enforces the coding standards, so put a standard there, not in an instruc
 For each row, also record:
 
 - **Why not higher**: what stops the rung above it from working.
-- **Size**: it fits this session, or it becomes an issue. A refactor across modules, a new skill, or anything that needs its own design is an issue.
-- **Lands in**: a commit, an issue, Local notes or the report, as [Where a lesson lands](#where-a-lesson-lands) says for this kind of repo.
+- **Size**: it fits this session, or it's too big for it. A refactor across modules, a new skill, or anything that needs its own design is too big. The kind of repo decides whether too-big work becomes an issue or a report line.
+- **Lands as**: exactly one of five lanes, as [Where a lesson lands](#where-a-lesson-lands) allows for this kind of repo: a commit in `<repo>`, naming each file it changes; an issue in `<repo>`; a line in Local notes; a line in the report, for the dev to raise with the team; or a link to the open issue or PR that tracks it. A repo file that describes the work, such as a plan or a case, is no tracker item: the row lands in the report, and the report names that file.
 
-**Done when** the chat lists every candidate with its rung, why not higher, size and where it lands.
+**Done when** the chat lists every candidate with its rung, why not higher, size and Lands as.
 
 ## 4. Approve, row by row
 
@@ -75,8 +75,6 @@ Show every row in one table, highest rung first, and the most severe first withi
 
 | # | Lesson and evidence | Category | Rung | Why not higher | Size | Change | Lands as |
 |---|---|---|---|---|---|---|---|
-
-**Lands as** is exactly one of these five: a commit in `<repo>`, naming each file it changes; an issue in `<repo>`; a line in Local notes; a line in the report, for the dev to raise with the team; or a link to the open issue or PR that tracks it. A repo file that describes the work, such as a plan or a case, is no tracker item: the row lands in the report, and the report names that file.
 
 Below the table, give the exact text of every new kstack issue and every line for Local notes: the issue's title and body, word for word as you would file it. The dev's yes approves that text.
 
@@ -96,7 +94,7 @@ Work on a branch `retro/<session-id>` off each repo's default branch, in a workt
 
 - **Prove each check.** A new check or test, or an architecture or types change that makes the mistake fail to build, goes **red** on the real past mistake and **green** on your branch. Take the mistake from the commit that made it: check it out in a scratch worktree, or apply your check on top of that commit, and run the check command. Keep both outputs for the PR. A check that stays green on the real mistake doesn't catch it: tell the dev what happened, and rework the row with them.
 - **File each issue** approved for work too big for this session, as the tracker doc's Create says, with its evidence, its rung and why that rung. Link it from the PR.
-- **Run the full check** under the testing doc's Checks before the push. When Checks gives no command, or its command no longer runs, look at the project's task runner: the `package.json` scripts first, or a Makefile where the project uses one. Show the dev the script you would use, and ask. On a yes, run it, and write the line under Checks, so the next run doesn't ask.
+- **Run the full check** under the testing doc's Checks before the push. When Checks gives no command, or its command no longer runs, look at the project's task runner: the `package.json` scripts first, or a Makefile where the project uses one. Show the dev the script you would use, and ask. On a yes, run it, and write the line under Checks, so the next run doesn't ask. In a Shared-home project that line is a commit of its own on the branch, listed under Rows in the PR.
 
 **Done when** every approved row is a commit with its red and green output, a filed issue, a line in Local notes, or a line kept for the report, and the full check passes on each branch.
 
@@ -104,9 +102,9 @@ Work on a branch `retro/<session-id>` off each repo's default branch, in a workt
 
 Three kinds of repo, told apart in this order:
 
-- **The kstack repo**: the repo root has the Skill Ledger at `docs/skills.md`. A lesson about a kstack skill is a row like any other: a commit on the retro's branch, as [A lesson about a kstack skill](#a-lesson-about-a-kstack-skill) says. Project lessons land as in a Shared-home project.
+- **The kstack repo**: the repo root has the Skill Ledger at `docs/skills.md`, and its `origin` remote is the repo in the `repository` field of `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`. A lesson about a kstack skill is a row like any other: a commit on the retro's branch, as [A lesson about a kstack skill](#a-lesson-about-a-kstack-skill) says. Project lessons land as in a Shared-home project.
 - **A Shared-home project**: its `CLAUDE.md`, or its `AGENTS.md`, has a `## kstack` section. A project lesson lands as a commit on the retro's branch, and the branch arrives as a PR. A row that changes a file kstack didn't write names that file in its Lands as, and you change it only on that row's yes. kstack wrote the `## kstack` section and the shaped docs under the index's paths; everything else, such as the rest of `CLAUDE.md`, the coding standards, the lint config and the tests, is the project's.
-- **A repo that didn't take kstack**: no `## kstack` section, either because its docs are in the Local home or because it isn't set up. Every project lesson lands in Local notes, and nothing in the repo changes: no branch, no commit, no PR and no issue. A lesson whose rung is a lint, a check, a test, a type or an architecture change, or that needs work too big for this session, lands in the report, for the dev to raise with the team. Local notes are at the path the index gives, or at `local-notes.md` in the Local home that `sh "${CLAUDE_PLUGIN_ROOT}/scripts/index.sh" --home` prints. Add each approved line to the file and keep every line already in it: another session or the dev may have written there. Append with `>>`, or edit the file, and make the folder with `mkdir -p` when it doesn't exist yet. Prove nothing red and green here: a Local notes line is a rule for the agent, and no check runs it.
+- **A repo that didn't take kstack**: no `## kstack` section, either because its docs are in the Local home or because it isn't set up. Every project lesson lands in Local notes, and nothing in the repo changes: no branch, no commit, no PR and no issue in its tracker. A lesson about a kstack skill still becomes an issue in the kstack repo, as [A lesson about a kstack skill](#a-lesson-about-a-kstack-skill) says. A lesson whose rung is a lint, a check, a test, a type or an architecture change, or that needs work too big for this session, lands in the report, for the dev to raise with the team. Local notes are at the path the index gives, or at `local-notes.md` in the Local home that `sh "${CLAUDE_PLUGIN_ROOT}/scripts/index.sh" --home` prints. Add each approved line to the file and keep every line already in it: another session or the dev may have written there. Append with `>>`, or edit the file, and make the folder with `mkdir -p` when it doesn't exist yet. Prove nothing red and green here: a Local notes line is a rule for the agent, and no check runs it.
 
 ### A lesson about a kstack skill
 
