@@ -12,7 +12,7 @@ The project's **verify doc** gives the verify skill's folder under its "Verify s
 
 Run every project command, such as the stack's start, as `${CLAUDE_PLUGIN_ROOT}/references/project-commands.md` says: the heading is the source, a command that is missing or no longer runs goes to the dev, and every commit and push goes through the project's hooks.
 
-**The home** is the verify doc's, as `kstack:create-verification-skill` sets it. A verify doc whose path starts with `.scratch/` is in the Local home: the skill sits in `.scratch/tooling/verify-<app>/`, with its helpers in its own `scripts/`, and corrections are written in place, with no branch, no commit and no PR. Any other path is in the Shared home: the skill sits in the repo, its helpers may sit where the project keeps its scripts, and corrections arrive as one PR. `kstack:verify` holds the rules for what counts as proof: read its Results, Proof and Browser safety sections before the first drive.
+**The home** is where the skill sits, the folder step 1 finds. A folder under `.scratch/`, such as `.scratch/tooling/verify-<app>/`, is in the Local home: its helpers are in its own `scripts/`, and corrections are written in place, with no branch, no commit and no PR. Any other folder is in the Shared home: the skill sits in the repo, its helpers may sit where the project keeps its scripts, and corrections arrive as one PR. The verify doc's own path doesn't decide it: a verify doc in the Local home can name a skill a team keeps in the repo, and that skill's corrections still go in a PR. `kstack:verify` holds the rules for what counts as proof: read its Results, Proof and Browser safety sections before the first drive.
 
 ## Outcome
 
@@ -122,7 +122,7 @@ For **changed**, re-read every changed file in full. Then:
 
 - **In the Local home**, the corrections are already in place. Make no branch, no commit and no PR. Write in the run notes each change, with what the map said, what the app does and the proof note behind it.
 - **In the Shared home**:
-  1. Branch and commit the files Edit scope allows, by path: `git switch -c verify/maintain-$(date +%F)`, then `git add <each path>` and `git commit`.
+  1. Branch and commit the files Edit scope allows that are in the repo, by path, leaving out a verify doc under `.scratch/`: `git switch -c verify/maintain-$(date +%F)`, then `git add <each path>` and `git commit`.
   2. Push the branch, and open one PR into the base: `gh pr create --base <base> --title "<title>" --body-file <file>`. The title follows the project's review-and-land doc. Write the commit message and the body with `technical-writing`. The body gives each change, with what the map said, what the app does and the proof note behind it, then the bugs filed and the coverage. Leave the merge to the dev.
 
 For **clean** or **blocked**, make no branch and no PR.
