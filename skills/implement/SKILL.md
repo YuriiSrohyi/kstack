@@ -207,6 +207,7 @@ Then, except in sub-branch mode, call the Skill tool with `kstack:pr`, passing `
 
 ## Report
 
+- First, for a park that left uncommitted work in place: the worktree, the files and the last SHA, and that the worktree can't take another ticket until the dev clears it.
 - The ticket and its path through step 2: feature, no seams, bug, refactor or upgrade.
 - Step 2's Load list: each skill loaded, or the trigger the ticket didn't meet.
 - The base, and the commits since it.
