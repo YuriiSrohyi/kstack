@@ -17,7 +17,7 @@ A project's docs can't change these.
 7. No force-push without the dev's say-so.
 8. A fix loop gets 2 rounds, then stops for the dev.
 
-Under `kstack:effort`, a ticket whose fix loop is still red after 2 rounds parks, and waits for the dev there while the rest of the run carries on. `kstack:code-review` differs from rule 8 in two ways today. It runs its Risk axis again after each round of fixes, and stops for the dev after the third cycle, not the second. And a fix that a hook still blocks after 2 rounds, or that turns the tests red, doesn't stop for the dev: Review drops the fix and lists the finding under Consider, for the closing comment and the PR.
+Under `kstack:effort`, a ticket whose fix loop is still red after 2 rounds parks, and waits for the dev there while the rest of the run carries on. `kstack:code-review` differs from rule 8 in two ways today. After a round that fixed Risk findings it runs its Risk axis again, and it stops for the dev after the third cycle, not the second. And a fix that a hook still blocks after 2 rounds, or that turns the tests red, doesn't stop for the dev: Review drops the fix and lists the finding under Consider, for the closing comment and the PR.
 
 kstack also merges the base branch into the Effort branch and never rebases it. There is no rebase setting.
 
@@ -69,7 +69,7 @@ One comment on the merged PR.
 ## When a project's rule and a skill's rule disagree
 
 - **The project's doc beats a default.** The skill follows the doc.
-- **A fixed rule beats the doc.** The skill does every step up to the one the rule forbids, stops, and hands that step to the dev with the rule and the doc's line. For example, when the doc forbids merge commits in a PR branch, `kstack:ship` merges nothing at the tail. When the base branch has moved, or the branch already holds a merge commit, it stops before it marks the PR ready and gives the dev the rebase commands. `kstack:implement` and `kstack:effort` don't read that rule: they merge the base branch in at each Checkpoint, so on such a project expect that stop at the tail.
+- **A fixed rule beats the doc.** The skill does every step up to the one the rule forbids, stops, and hands that step to the dev with the rule and the doc's line. For example, when the doc forbids merge commits in a PR branch, `kstack:ship` merges nothing at the tail. When the base branch has moved, or the branch already holds a merge commit, it stops before it marks the PR ready and gives the dev the rebase commands. `kstack:implement` and `kstack:effort` don't read that rule: when the base branch has moved, `kstack:effort` merges it in at its start, and a Checkpoint on the Effort branch merges it in too. On such a project, expect that stop at the tail.
 - **A rule with no setting**, such as "every PR needs a changelog entry", goes in the project's `CLAUDE.md` or in Local notes. Skills follow it like any other instruction.
 
 A skill never quietly picks its own rule over the project's.
