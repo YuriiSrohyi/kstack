@@ -485,6 +485,7 @@ One `### kstack:<name>` section per skill.
   - **The product-bug step** holds no `gh issue` command. It searches as the tracker doc's List and search says, comments on a match, and files the bug through its Follow-ups and Create headings, with the screenshot as Attachments says. On "None" under Follow-ups, the report holds the bug for the dev to file.
   - **Evidence** goes in `.scratch/verify/<ticket>/`.
   - **Project commands** run as `references/project-commands.md` says, as in `kstack:create-verification-skill`.
+  - **Edit scope** reaches past the skill's folder to the helper scripts and task-runner entries its Helpers section names, which can sit where the project keeps its scripts in the Shared home, and to the line under the verify doc's "Verify skill" heading. The PR stays confined to those files.
 - **Not taken**: the daily scheduled run.
 - **Decided in**: bq: Verify
 - **Status**: planned
