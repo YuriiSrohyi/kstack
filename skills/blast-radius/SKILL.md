@@ -54,7 +54,7 @@ Rung 4 is usually one small script that imports the same library the app ships a
 - **Where grep stopped.** The library source, versions, timing, wire and database formats or flags you followed past a symbol search, and what each showed.
 - **Risks.** Each names how it breaks, the `file:line`, how likely and how bad, and how to check. Paste the proof for the ones that matter.
 - **Cleared.** What you checked and why it's fine.
-- **Door.** One-way or two-way: can reverting the merge undo everything the change does, data and external effects included? Say why.
+- **Door.** One-way or two-way: can reverting the merge undo everything the change does, data and external effects included? Under a Method with no single merge commit, such as rebase and merge, ask it of reverting the PR's commits. Say why.
 - **Before you merge.** The cheapest test or repro that catches the real bug, including the script you wrote.
 - **Not done.** Each step you skipped or did differently, with why.
 
