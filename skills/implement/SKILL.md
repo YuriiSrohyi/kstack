@@ -106,7 +106,7 @@ On a stop at 2 or 3, release a claim you made at 1, as Claim says, then read it 
 
 ### 2. Build
 
-Pick the path by the ticket. Commit after each green cycle, staging files by path, with a message that says what the cycle made true, through the project's hooks. A hook that blocks the commit is a failed check: fix the cause and commit again. Never rewrite pushed history.
+Pick the path by the ticket. Commit after each green cycle, staging files by path, with a message that says what the cycle made true, through the project's hooks. A hook that blocks the commit is a failed check: fix the cause and commit again. After 2 fix rounds still blocked, or blocked for a cause outside the ticket, it's a gate when the dev started you, and a park under `kstack:effort`. Never rewrite pushed history.
 
 - **A feature**: call the Skill tool with `kstack:tdd`, at the ticket's seams. A seam marked `(new, approval at Implement)`, or one the brief subagent listed as new, is a new seam: `tdd` asks for it, or decides it when unattended. In the loop, run the single test file and the package's typecheck, as the testing doc says.
 - **`Seams: none`**: skip `kstack:tdd`. Make the change and commit it.
