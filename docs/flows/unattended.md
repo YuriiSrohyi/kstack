@@ -91,7 +91,7 @@ Answer with a comment on the issue: "2" is enough. The next run reads the answer
 
 - **It never merges.** The rule lives in `kstack:effort`, whatever the review-and-land doc's Who merges line says. No permission rule enforces it: a deny rule on `gh pr merge` would also block the attended merge, and a Bash rule is no boundary, since `sh -c` or `gh api` gets past it. The merge needs your yes in the session, and unattended nobody gives it.
 - **Permissions: allow all.** Under Orca or in an interactive session, the run needs bypass mode so nothing waits on a prompt. Under `claude -p`, a permission prompt in a child is denied on the spot, which parks. The project's `permissions.deny` rules apply in every mode, and a denied call is a park.
-- **Bounded loops.** Every fix loop gets 2 rounds, then a park (see Gates). Review's Risk axis is the one exception: it stops after its third cycle, as [`rules.md`](rules.md#the-eight-fixed-rules) says.
+- **Bounded loops.** Every fix loop gets 2 rounds, then a park (see Gates). `kstack:code-review` differs, as [`rules.md`](rules.md#the-eight-fixed-rules) says: its Risk axis stops after the third cycle, and a fix it can't land after 2 rounds becomes a Consider finding.
 - **Light Verify stays with the author.** The Checkpoint session proves its own ticket's line. The tail's full Verify is already a fresh subagent that sees only the spec.
 - **A usage limit ends the run.** When the 5-hour or weekly window runs out, the queue writes its report with what's left under Not started.
 
