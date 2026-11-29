@@ -31,7 +31,7 @@ Every change lands where the next agent in this project reads it: the repo, its 
 - Then read the repo's guardrails: `CLAUDE.md`, every Project doc the index names (as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says), the coding standards, the check command itself (the `package.json` scripts or the Makefile, and the CI workflow), the lint config and the hooks. Read the testing doc's Checks when the index names a testing doc. A repo file that looks like one, such as `docs/agents/testing.md`, is only a repo file here, as `project-docs.md` says.
 - Then find where lessons land: which of the three kinds of repo in [Where a lesson lands](#where-a-lesson-lands) this one is.
 
-**Done when** the digest file exists, the chat names the kind of repo, and it lists the lessons, each with its evidence: a digest line, a commit SHA or a comment link. The chat names each guardrail file it read, and Not done names each one in the list above that exists and went unread. Every `DEV` line in the digest is accounted for: a lesson, or a plain go-ahead. A dev who picks an option the agent didn't recommend has corrected it, and that is a lesson.
+**Done when** the digest file exists, the chat names the kind of repo, and it lists the lessons, each with its evidence: a digest line, a commit SHA or a comment link. List the repo root with `ls -a`, so the config dotfiles show, such as the lint and formatter configs the check command runs. The chat names each guardrail file it read, and Not done names each one in the list above that exists and went unread. Every `DEV` line in the digest is accounted for: a lesson, or a plain go-ahead. A dev who picks an option the agent didn't recommend has corrected it, and that is a lesson.
 
 ## 2. Find candidates
 
@@ -45,9 +45,9 @@ Sort every lesson into exactly one of these categories. A lesson that fits two i
 - **No-ops**: a steering instruction that doesn't change the agent's behaviour.
 - **Information access**: the agent lacked a crucial piece of information, such as dev server logs, a database query, or read-only access to a third-party service.
 
-Then check each lesson against the repo as it is now. Drop a lesson for one of three reasons only: a commit since the session has fixed it; the repo's own guardrail caught the mistake in the session, such as a check that went red or a review that flagged it; or it cost a single tool call, and the session's very next tool call put it right. A slip put right later, after other calls, stays a lesson. A lesson that an open issue or PR already tracks stays, as a row that links it in place of a new one: find it as the tracker doc's List and search says. For a fault in a kstack skill outside the kstack repo, search the kstack repo's open issues, as [A lesson about a kstack skill](#a-lesson-about-a-kstack-skill) says.
+Then check each lesson against the repo as it is now. Drop a lesson for one of three reasons only: a commit or a Local notes line since the session has fixed it; the repo's own guardrail caught the mistake in the session, such as a check that went red or a review that flagged it; or it cost a single tool call, and the session's very next tool call put it right. A slip put right later, after other calls, stays a lesson. A lesson that an open issue or PR already tracks stays, as a row that links it in place of a new one: find it as the tracker doc's List and search says. For a fault in a kstack skill outside the kstack repo, search the kstack repo's open issues, as [A lesson about a kstack skill](#a-lesson-about-a-kstack-skill) says.
 
-**Done when** the chat lists every lesson as a candidate under exactly one category, or as dropped with its reason: the commit that fixed it, the guardrail that caught it, or the call that put it right.
+**Done when** the chat lists every lesson as a candidate under exactly one category, or as dropped with its reason: the commit or Local notes line that fixed it, the guardrail that caught it, or the call that put it right.
 
 ## 3. Place each on the ladder
 
@@ -64,10 +64,10 @@ Review enforces the coding standards, so put a standard there, not in an instruc
 For each row, also record:
 
 - **Why not higher**: what stops the rung above it from working.
-- **Size**: it fits this session, or it's too big for it. A refactor across modules, a new skill, or anything that needs its own design is too big. The kind of repo decides whether too-big work becomes an issue or a report line.
+- **Size**: `fits` (this session can do it) or `too big`, one of the two words. A refactor across modules, a new skill, or anything that needs its own design is too big. The kind of repo decides whether too-big work becomes an issue or a report line.
 - **Lands as**: exactly one of five lanes, as [Where a lesson lands](#where-a-lesson-lands) allows for this kind of repo: a commit in `<repo>`, naming each file it changes; an issue in `<repo>`; a line in Local notes; a line in the report, for the dev to raise with the team; or a link to the open issue or PR that tracks it. A repo file that describes the work, such as a plan or a case, is no tracker item: the row lands in the report, and the report names that file.
 
-**Done when** the chat lists every candidate with its rung, why not higher, size and Lands as.
+**Done when** the chat lists every candidate with its rung, why not higher, size and Lands as. A lesson whose fix is already in place is no row: step 2 drops it.
 
 ## 4. Approve, row by row
 
