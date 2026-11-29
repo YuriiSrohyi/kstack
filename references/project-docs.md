@@ -6,16 +6,16 @@ A skill asks for a Project doc by its fixed name: the **tracker doc**, the **tes
 
 1. **Read the index in your context.** It is a `## kstack` section with one line per doc: the doc's name, then its path or "not used", then when to read it. The session-start hook prints it, the subagent-start hook prints it for a subagent, and a repo in the Shared home carries it in `CLAUDE.md`. When you see no index, run kstack's `scripts/index.sh` from the repo root and read its output. The script is in the plugin folder that holds this file: `sh <the folder above references/>/scripts/index.sh`, with the path written out, since `${CLAUDE_PLUGIN_ROOT}` is empty in a Bash call. Hooks can be blocked on a machine, so the script is the lookup and the hooks are a shortcut.
 2. **Open the doc at its path.** A path under `.scratch/` is in the Local home. When a doc is in both homes, the index already gives the Local one: it replaces the Shared doc whole.
-
 3. **Act on what you find**, as the next section says.
 
-**Only the index makes a file a Project doc.** A file that looks like one, such as a `docs/agents/testing.md` or a `CONTRIBUTING.md`, is the project's own file until an index line names it. A repo with no index has no Project docs yet, whatever files it holds: every shaped doc is in neither home. A link inside a Project doc, such as "See `docs/agents/testing.md`, Layers", is that doc's answer: follow it when you need that heading.
+**Only the index makes a file a shaped doc.** A file that looks like one, such as a `docs/agents/testing.md` or a `CONTRIBUTING.md`, is the project's own file until an index line names it. A repo with no index has no shaped docs yet, whatever files it holds: each one is in neither home. A link inside a Project doc, such as "See `docs/agents/testing.md`, Layers", is that doc's answer: follow it when you need that heading.
 
 ## What you find
 
 - **A shaped doc in neither home**: no index line, no index at all, or a path with no file. Call `kstack:setup <doc>` before you read anything in its place, where `<doc>` is `tracker`, `testing`, `verify`, `review-and-land` or `dependencies`. It writes the doc to the Local home and shows the dev what it wrote. Then read that doc and carry on with your own work. Setup is no gate: the dev runs nothing first.
 - **"not used" for a doc, or "None" under a heading**: the project has none. Skip the part of your work that needs it, and name the skip in your report. Skip it whole: fill it from no other file, such as a repo file on the same topic that no index line names. When your skill can't work without it, say that the skill doesn't run in this project, and why, and stop.
 - **An Open heading**: nobody has answered it yet. Ask the dev that one question, once. Write the answer under the heading in place of the Open line, then carry on with it.
+- **An own doc with no index line**: read it at its usual path when the file exists: `PRODUCT.md`, `GLOSSARY.md`, `docs/adr/` and `CODING_STANDARDS.md` at the repo root. Local notes have no usual path outside the index.
 - **An own doc that doesn't exist**, such as a path marked "(not written yet)": skip it, and carry on without it. `kstack:domain-modeling` creates the glossary and the ADRs when it has something to write.
 - **Local notes**: the dev's standing notes for the project, such as code rules. Follow them as you follow the project's `CLAUDE.md`.
 
