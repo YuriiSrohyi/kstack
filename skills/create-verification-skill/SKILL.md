@@ -41,7 +41,7 @@ Then read the other three docs in full, and the code where they're silent. Answe
 - **Observe:** what evidence can be captured: screenshots, recordings, response bodies, logs, sent email, rows.
 - **Isolate:** how two instances run side by side (slots, ports, browser profiles). If they can't, the generated skill says so: refusing to double-drive a shared instance beats corrupting the dev's session.
 
-If the checkout doesn't start as-is, fix that first, or report precisely what fails: a skill written against a broken base teaches wrong steps. In the Shared home, a fix to the base is its own commit, and a line in the report. In the Local home, the repo gets no commit: ask the dev whether to fix the base, and report the fix as a change left for them to land. When an irrelevant missing asset blocks startup (a static dir the API never serves, a sample config), the generated skill may create it, marked as verification scaffolding, and remove it in Cleanup.
+If the checkout doesn't start as-is, fix that first, or report precisely what fails: a skill written against a broken base teaches wrong steps. In the Shared home, a fix to the base is its own commit, and a line in the report. In the Local home, the repo gets no change: leave the base as it is, and report the fix it needs for the dev to make. When an irrelevant missing asset blocks startup (a static dir the API never serves, a sample config), the generated skill may create it, marked as verification scaffolding, and remove it in Cleanup.
 
 **Done when** each question has an answer and its source (a doc line, a file, a command's output) in your notes for the report, or is listed as asked, and the stack command's output shows the app ready.
 
@@ -111,7 +111,7 @@ Fix what fails in the generated skill, run its Cleanup after every failed attemp
 - The home, where the skill is, and the line under the verify doc's "Verify skill" heading. Its sections and its feature files, and the end-to-end tooling it calls.
 - **Shared home**: the branch and the PR's URL. **Local home**: that the repo has no change from this run.
 - The interview: each answer and its source, and each question you asked the dev with the answer.
-- Any fix to the base, and why: its commit in the Shared home, or the change left for the dev in the Local home.
+- Any fix to the base, and why: its commit in the Shared home, or the fix left for the dev in the Local home.
 - The live run: the feature driven, the viewport, each command's outcome, and the evidence paths.
 - **Not done**: every step skipped or done differently, with why. Include each section or feature left unproven (a production smoke, the other viewport) and each stand-in step.
 - Next: `/kstack:maintain-verification-skill` keeps the map honest as the app changes; each ticket that changes a journey updates its feature file.
