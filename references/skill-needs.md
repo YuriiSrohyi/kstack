@@ -48,7 +48,7 @@ How to read a row:
 | `agent-ready` | Tracker doc | Edit | the writer closes a gap | editing the issue before the check runs again |
 | `agent-ready` | Local notes | the whole doc | always | the finer collision points the code rules name |
 | `agent-ready` | Coding standards | the whole doc | always | the finer collision points the project's docs name |
-| `triage` | Tracker doc | Read, Create, Edit, Comment, Children, Claim, Triage labels, Category label, Close, Blocking, List and search, PRs as a request surface, Shareable link | always | finding, reading, labelling, commenting on and closing issues, filing a thread's own issue, leaving a ready issue unassigned, writing a `Blocked by:` line into a body, and links the reporter can open |
+| `triage` | Tracker doc | Read, Create, Edit, Comment, Children, Claim, Triage labels, Category label, Close, Blocking, List and search, PRs as a request surface, Shareable link | always | finding, reading, labelling, commenting on and closing issues, filing a thread's own issue, leaving a ready issue unassigned, writing a `Blocked by:` line as a body's first line, and links the reporter can open |
 | `triage` | Product doc | the whole doc | always | the actors and what the product promises |
 | `triage` | Glossary | the whole doc | always | the brief's terms |
 | `triage` | ADRs | the whole doc | always | the decisions in the area |

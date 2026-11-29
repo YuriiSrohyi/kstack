@@ -95,7 +95,7 @@ File the tickets in dependency order, blockers first, so every edge can name a r
 
 Leave the spec itself as it is.
 
-Then run `agent-ready`'s **Checking an issue** on every filed ticket, as its own pass after filing, through the fresh reader that skill starts for an issue you wrote. It reads each ticket back as Read says. Edit each ticket that has a gap, as Edit says, and have a fresh reader check the edited ones again, until each reports agent-ready. A draft you checked before filing still gets this pass, because the tracker holds what the next session reads. In Effort mode, a new seam awaiting approval at Implement is the one gap a ticket may keep.
+Then run `agent-ready`'s **Checking an issue** on every filed ticket, as its own pass after filing, through the fresh reader that skill starts for an issue you wrote. It reads each ticket back as Read says. Edit each ticket that has a gap, as Edit says; a missing edge in a `Blocked by:` top line is rewritten in that line, since Edit leaves the top lines as they are. Then have a fresh reader check the edited ones again, until each reports agent-ready. A draft you checked before filing still gets this pass, because the tracker holds what the next session reads. In Effort mode, a new seam awaiting approval at Implement is the one gap a ticket may keep.
 
 **Done when** every slice is a filed ticket with its role, a child of the spec when the spec is on the tracker, its edges read back from the tracker (through Blocking, or its `Blocked by:` line) match the step 3 table, and the fresh reader's last check of each filed ticket reports agent-ready, or only that new-seam gap in Effort mode.
 
