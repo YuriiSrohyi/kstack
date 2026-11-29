@@ -57,7 +57,7 @@ A parked ticket gets the `parked` mark, as the tracker doc's Triage labels says,
 Resume: `/kstack:effort <effort>`
 ```
 
-First check the tree. When `git status --porcelain` prints anything, such as work a hook kept from being committed, that work is in no commit, and a reset or a removed worktree would delete it. Then move nothing and reset nothing: leave the branch, its commits and the files where they are, and name the worktree, the files and the last SHA in the comment. Open the report with it: this worktree can't take another ticket until the dev clears it, and the next session's clean-tree check stops on it. Then end the session.
+Check the tree before you post the comment, since it names what the check finds. When `git status --porcelain` prints anything, such as work a hook kept from being committed, that work is in no commit, and a reset or a removed worktree would delete it. Then move nothing and reset nothing: leave the branch, its commits and the files where they are, and name the worktree, the files and the last SHA in the comment. Open the report with it: this worktree can't take another ticket until the dev clears it, and the next session's clean-tree check stops on it. Then end the session.
 
 Otherwise, move your commits off the Effort branch, so the next ticket doesn't build on unreviewed work: `git branch parked/<ticket> && git push -u origin parked/<ticket>`, then `git reset --hard <base>`. When a hook blocks the push of `parked/<ticket>`, the comment says the branch is local only. In sub-branch mode, push the sub-branch instead. Name the branch and its last SHA in the comment, then report and end the session.
 
