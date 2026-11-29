@@ -40,7 +40,7 @@ The tail of an Effort: full Verify, then the PR, then Land. You own what lands. 
 Read the PR's state before you act, every time you start and every time the dev says to go on: `gh pr view <pr> --json state,isDraft,mergedAt,mergeCommit,headRefOid,comments`.
 
 - **Open**: step 1. A ready PR with a final body has been through step 3, and still runs from step 1, since the head or the base may have moved.
-- **Merged**: the merge is done. Skip to step 6's read-back, then step 7. When Land's record is already where the doc's Land's record puts it, by default a comment on the merged PR, Land is done: report it and stop. When Land's record says "None", nothing marks a finished Land. After this session's own stop at step 6, Land hasn't run: go on to step 7. Otherwise stop for the dev, and ask whether Land ran.
+- **Merged**: the merge is done. Skip to step 6's read-back, then step 7. When Land's record is already where the doc's Land's record puts it, by default a comment on the merged PR, Land is done: report it and stop. When Land's record says "None", nothing marks a finished Land. After this session's own stop at step 6, Land hasn't run: go on to step 7. Otherwise stop for the dev, and ask whether Land ran: on a yes, report it and stop; on a no, go on to step 7.
 - **Closed and not merged**: stop, and report it. Reopening is the dev's call.
 
 **Done when** you have named the PR's state and the step you start from.
