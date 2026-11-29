@@ -196,7 +196,7 @@ Not for a dropped Effort. Call the Skill tool with `kstack:ship`, passing `<effo
 Whenever the run ends, whether at the tail's end, at a stop for the dev such as `kstack:ship`'s merge question or a park, or dropped, end your turn with the Report as your reply. Under Orca as a worker, send your `worker_done` first. A stop's question goes first, word for word, and the rest follows it:
 
 - The Effort, its route, its PR.
-- **State at Baseline**: this run's last `state.sh` output at Baseline, word for word as it printed, with each `started` ticket marked live or gone; or "not reached" when the run stopped before Baseline ran it. When you no longer hold it word for word, say so in Not done.
+- **State at Baseline**: this run's last `state.sh` output at Baseline, word for word as it printed, with each `started` ticket marked live or gone; or "not reached" when the run stopped before Baseline ran it. When you no longer hold it word for word, write "lost" here and say why in Not done.
 - Each Checkpoint line, in the order they ended.
 - Each gate with its answer, and each park with its link and question.
 - `kstack:ship`'s report: the merge SHA, the deploy and the smoke Results. Or, for a dropped Effort, that it was dropped, with the draft PR's link if there is one: closing the PR and the branch is the dev's call.
