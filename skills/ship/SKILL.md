@@ -18,7 +18,7 @@ The tail of an Effort: full Verify, then the PR, then Land. You own what lands. 
 
 **The merge** is how the doc's Method lands the PR: a squash commit or a merge commit. The **merge SHA** is that commit. A Method this skill doesn't run, such as rebase and merge, makes the merge and any rollback the dev's: stop at step 6 as under "Who merges: a person", and say so.
 
-**Stops for the dev.** These wait for an answer in the session: the merge, a rollback, full Verify or CI still failing after 2 fix rounds, a `BLOCKED` Result with a cause outside the Effort, a merge conflict you can't resolve from the code, and a rebase the doc needs. Under "Who merges: a person", the merge is no question: step 6 stops and says what it waits for. Everything else goes ahead without asking.
+**Stops for the dev.** These wait for an answer in the session: the merge, a rollback, full Verify or CI still failing after 2 fix rounds, a `BLOCKED` Result with a cause outside the Effort, a merge conflict you can't resolve from the code, a title placeholder `pr` can't fill, and a rebase the doc needs. Under "Who merges: a person", the merge is no question: step 6 stops and says what it waits for. Everything else goes ahead without asking.
 
 **Unattended.** With `--unattended`, `kstack:effort --unattended` called you and nobody answers. At a stop for the dev in steps 1 to 5, leave the PR a draft and end there, with the stop as your report's first line, for your caller to park: the gate, what happened with Evidence pointers (SHA, run URL, `.scratch/verify/` path), the question, and 2–3 options marked with the one you'd take. Step 3 leaves the PR a draft too. Once step 5's Done when holds, mark it ready with `gh pr ready <pr>`, and stop there, whoever merges: steps 6 and 7 run only attended, so you never ask the merge question and never merge. Put what you'd hold for the dev at the merge question in your report.
 
@@ -50,12 +50,12 @@ Read the PR's state before you act, every time you start and every time the dev 
 1. **Preflight.**
 
    - Every ticket is closed. An open one stops the run: report it, since it still needs its Checkpoint.
-   - The PR exists. With none, run `pr draft <effort>` with the base branch to open it.
+   - The PR exists. With none, run `pr draft <effort>` with the base branch to open it. When it opens none and reports a title placeholder it can't fill, stop for the dev with the question.
    - Work in the Effort's worktree, on the Effort branch, with a clean working tree. Fast-forward to the PR's head (`gh pr view <pr> --json headRefOid`), since someone else may have pushed.
    - **The base.** Fetch it (`git fetch origin <base>`). It has moved when `git merge-base --is-ancestor origin/<base> HEAD` fails. Merge it in now, so full Verify proves what will merge. Resolve conflicts from the code, run the full check and push.
    - **No merge commits in a PR branch.** When the doc forbids them, as a branch rule or a line under PR or Merge, a merge of the base would break it, and a rebase of a pushed branch needs a force-push. So when the base has moved, or `git log --merges origin/<base>..HEAD` lists a merge commit, merge nothing: stop before full Verify and before the PR is marked ready, and hand the dev the rebase. Name the doc's line and the fixed rule (kstack merges the base in and never force-pushes without the dev's say-so), give the commands (`git rebase origin/<base>`, then `git push --force-with-lease`), and say that `ship` again carries on once the branch is rebased.
 
-   **Done when** every ticket reads closed, and `git status --porcelain` is empty with HEAD equal to the PR's head, containing `origin/<base>`, or you stopped with the rebase handed to the dev.
+   **Done when** every ticket reads closed, and `git status --porcelain` is empty with HEAD equal to the PR's head, containing `origin/<base>`, or you stopped with the rebase or the title's question handed to the dev.
 
 2. **Full Verify.** Run `kstack:verify full <pr>`. It briefs a fresh prover with only the spec's How we'll verify, writes its Evidence to `.scratch/verify/<effort>/`, judges from the proof notes and posts its Evidence comment on the PR. Note each line's Result and the verified head.
 

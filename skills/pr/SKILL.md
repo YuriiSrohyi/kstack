@@ -57,13 +57,13 @@ The caller says which, as the first argument. Without one, a PR whose tickets ar
 
    **Done when** the file lists every ticket of the Effort, each with its state from the tracker.
 
-2. **Open the PR.** The title follows the doc's Title line, as step 6 of the final body says. With no PR yet, a placeholder you can't fill has no title to leave in place: open nothing, and report the placeholder as a question for the caller.
+2. **Open the PR.** The title follows the doc's Title line, as step 6 of the final body says. With no PR yet there is no title to keep, so a placeholder you can't fill opens nothing: report the placeholder as a question for the caller.
 
    - No PR for the Effort branch yet: `gh pr create --draft --base <base> --head <effort-branch> --title "<title>" --body-file <file>`.
    - A PR with a draft body: `gh pr edit <pr> --body-file <file>`, which updates the ticks.
    - A PR with a final body: leave it, and report that.
 
-   **Done when** `gh pr view <pr> --json isDraft,title,body` shows a draft PR with that title and body, or you reported a final body left in place.
+   **Done when** `gh pr view <pr> --json isDraft,title,body` shows a draft PR with that title and body, or you reported a final body left in place, or, with no PR yet, you opened none and reported the placeholder.
 
 ## Final body
 
