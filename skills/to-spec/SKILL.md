@@ -15,7 +15,7 @@ The spec is a **synthesis**: the design is already agreed, in this conversation 
 
 ## 1. Gather
 
-Read the product doc `CLAUDE.md` names, the glossary and any ADR in the area, then the code the design touches. Read the tracker doc `CLAUDE.md` names for how to create, assign and link an issue.
+Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says. Read the product doc, the glossary and any ADR in the area, then the code the design touches. Read the tracker doc for how to create, assign and link an issue.
 
 Collect the design from the conversation, or from the issue the argument names: the restate, every decision with its reason, each glossary or ADR edit with its text, each prototype with its branch and the question it settled, and the issue the idea came from.
 

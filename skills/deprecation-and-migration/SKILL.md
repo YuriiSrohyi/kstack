@@ -11,7 +11,7 @@ Code is a liability, not an asset. Every line of code has ongoing maintenance co
 
 Most engineering organizations are good at building things. Few are good at removing them. This skill addresses that gap.
 
-Read the project's migration and contract rules in `CLAUDE.md` and the docs it names first: the tool that creates migrations, the linter that checks them, and where the contract lives.
+Read the project's migration and contract rules in its code rules first, found as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says: the tool that creates migrations, the linter that checks them, and where the contract lives.
 
 ## When to Use
 

@@ -9,7 +9,7 @@ description: Threat-models and hardens code at a trust boundary. Use when planni
 
 Security-first development practices for web applications. Treat every external input as hostile, every secret as sacred, and every authorization check as mandatory. Security isn't a phase — it's a constraint on every line of code that touches user data, authentication, or external systems.
 
-Project rules come from the docs `CLAUDE.md` names: the tenancy rule, the review doc's risk list, the dependency guard. Read them before the threat model; where they differ from this skill, they win.
+Project rules come from the Project docs: the tenancy rule in the code rules, the review-and-land doc's risk list, the dependencies doc's guard. Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says. Read them before the threat model; where they differ from this skill, they win.
 
 ## When to Use
 

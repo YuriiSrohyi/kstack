@@ -12,7 +12,7 @@ You are the **orchestrator** of one Effort. You own the Effort, never the code: 
 ## Terms
 
 - **The Effort**: one branch and one PR. It's a spec issue with its tickets as sub-issues, or a single issue when Spec was skipped.
-- **Tickets**: the Effort's sub-issues, read as the issue tracker doc says. A single-issue Effort is its own only ticket.
+- **Tickets**: the Effort's sub-issues, read as the tracker doc says. A single-issue Effort is its own only ticket.
 - **The Effort branch**: the branch its PR comes from, named `<effort>-<slug of the Effort's title>`. Any branch whose name starts with `<effort>-` is it, whatever the slug, since a title can change between runs. **The Effort worktree**: the one this session runs in.
 - **A Checkpoint**: one ticket's pass, run by `/kstack:implement` in a **child** session started through the Runner.
 - **The frontier**: the open tickets nobody holds, with no open blocker and no `parked` label. `state.sh` prints them as `frontier`.
@@ -23,9 +23,9 @@ You are the **orchestrator** of one Effort. You own the Effort, never the code: 
 
 ## Read first
 
-`CLAUDE.md` names the project's docs. Read these before step 1, and follow them over anything general here:
+Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says. Read these before step 1, and follow them over anything general here:
 
-- the issue tracker doc: reading an issue, its sub-issues and `blocked_by` edges, assigning, commenting, closing;
+- the tracker doc: reading an issue, its sub-issues and `blocked_by` edges, assigning, commenting, closing;
 - the testing doc: the full check, how the stack starts and stops, and the cap;
 - the Flows doc for the One-command Flow, when the project has one.
 

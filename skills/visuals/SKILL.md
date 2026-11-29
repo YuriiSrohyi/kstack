@@ -10,7 +10,7 @@ A **visual** is a picture: a diagram, a chart, a screenshot, a recording. A Mark
 Pick the medium by where the reader sees it:
 
 - **On GitHub** (a PR body, an issue, a comment): a Mermaid code block. GitHub renders it.
-- **In a session**: the visual tool the dev's own user-level `CLAUDE.md` names (`~/.claude/CLAUDE.md`, already in your context). Follow its instructions, including any condition it gives for when the tool works.
+- **In a session**: the visual tool named in the dev's own user-level `CLAUDE.md` (`~/.claude/CLAUDE.md`, already in your context). Follow its instructions, including any condition it gives for when the tool works.
 - **In a session with no such tool, or when the named tool isn't available**: a self-contained HTML file, opened in the browser. Write it outside the repo, such as in a temp directory, so it never lands in a commit.
 
 A terminal shows Mermaid as raw text, so a reply in the session carries the visual through its tool or the HTML file, and the reply's own text holds no diagram source. When a visual goes to GitHub, the Mermaid lives in the posted body, and the session reply links to it.

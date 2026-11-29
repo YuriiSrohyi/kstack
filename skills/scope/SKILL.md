@@ -15,7 +15,7 @@ Decide what to build, for whom and why, then route it to the artifact that carri
 
 ## 1. Read
 
-Read the product doc `CLAUDE.md` names, the glossary and any ADR in the area, then the code the idea touches. Split the request into its **capabilities**: things that would each ship and be worth having alone. Two capabilities become two Efforts; scope each one through the steps below, in one conversation.
+Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says. Read the product doc, the glossary and any ADR in the area, then the code the idea touches. Split the request into its **capabilities**: things that would each ship and be worth having alone. Two capabilities become two Efforts; scope each one through the steps below, in one conversation.
 
 **Done when** the chat names the actors and principles from the product doc the idea touches, the glossary terms it uses, and each capability in one line.
 

@@ -4,7 +4,7 @@ For a public or network **interface**. Its callers deploy on their own schedule,
 
 Uses the vocabulary in [SKILL.md](SKILL.md). The **contract** is the written part of the interface: the types and documented behaviour that callers build against. A **procedure** is one operation a caller can invoke: an RPC method, a REST endpoint, a webhook.
 
-The project's own contract rules, in the docs its `CLAUDE.md` names, win over the defaults here.
+The project's own contract rules, in its code rules, win over the defaults here. `references/project-docs.md` at the plugin's root (`../../references/project-docs.md` from this file) says where the code rules are.
 
 ## The whole interface becomes the contract
 

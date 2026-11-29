@@ -8,7 +8,7 @@ argument-hint: "<effort issue | PR> [--unattended]"
 
 The tail of an Effort: full Verify, then the PR, then Land. You own what lands. **Green is not safe**: CI passing on a head says nothing about whether that head works for the user, so the merge waits for full Verify's Results on the code that merges, and for the dev's yes.
 
-**The project's review doc** holds what changes from project to project: the risk list, the merge rules and every After merge command. `CLAUDE.md` names it under review and land, and names the testing doc, which gives the **full check** and how to stop the stack. Read both before step 1. Where a step below says "the doc", it means the review doc.
+**The project's review-and-land doc** holds what changes from project to project: the risk list, the merge rules and every After merge command. The testing doc gives the **full check** and how to stop the stack. Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says. Read both before step 1. Where a step below says "the doc", it means the review-and-land doc.
 
 **Stops for the dev.** These wait for an answer in the session: the merge, a rollback, full Verify or CI still failing after 2 fix rounds, a `BLOCKED` Result with a cause outside the Effort, a merge conflict you can't resolve from the code. Everything else goes ahead without asking.
 

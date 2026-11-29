@@ -60,7 +60,7 @@ How to read a row:
 | `wayfinder` | Tracker doc | Claim, Comment, Close | working through the map | claiming and resolving a ticket |
 | `wayfinder` | Review-and-land doc | PR | a research ticket | its `research/<name>` branch |
 | `implement` | Local notes | the whole doc | always | the code rules |
-| `implement` | Coding standards | the whole doc | always | the code rules in the docs `CLAUDE.md` names |
+| `implement` | Coding standards | the whole doc | always | the code rules |
 | `implement` | Testing doc | Layers, Checks, Local stack | always | the loop's commands, the full check, and starting the stack |
 | `implement` | Tracker doc | Read, Claim, Comment, Attachments, Close, Triage labels, Blocking, PR link | always | claiming the ticket, parking it, the closing comment with its Evidence, and closing it |
 | `implement` | Tracker doc | Follow-ups, Create, Triage labels | it notices work outside the ticket | filing it as `needs-triage` |
@@ -156,14 +156,14 @@ How to read a row:
 | `security-and-hardening` | Local notes | the whole doc | always | the tenancy rule and the code rules |
 | `security-and-hardening` | Review-and-land doc | Risk list | always | the project's risky areas |
 | `security-and-hardening` | Dependencies doc | Pins, Finding upgrades, Guard | always | the lockfile and package manager, the audit command, the install-script allowlist and the release-age guard |
-| `security-and-hardening` | Coding standards | the whole doc | always | the project rules `CLAUDE.md` names |
+| `security-and-hardening` | Coding standards | the whole doc | always | the project rules |
 | `deprecation-and-migration` | Local notes | the whole doc | always | the migration and contract rules |
-| `deprecation-and-migration` | Coding standards | the whole doc | always | the migration and contract rules `CLAUDE.md` names |
+| `deprecation-and-migration` | Coding standards | the whole doc | always | the migration and contract rules |
 | `deprecation-and-migration` | Review-and-land doc | Rollback | a migration | what a revert leaves in the database |
 | `typescript-best-practices` | Coding standards | the whole doc | always | the project's standards, before the skill's own |
 | `codebase-design` | Glossary | the whole doc | designing an interface twice | the domain's names in each design's brief |
 | `codebase-design` | Local notes | the whole doc | an API design | the project's contract rules |
-| `codebase-design` | Coding standards | the whole doc | an API design | the contract rules in the docs `CLAUDE.md` names |
+| `codebase-design` | Coding standards | the whole doc | an API design | the contract rules |
 | `domain-modeling` | Glossary | the whole doc | always | challenging a term, and writing it down |
 | `domain-modeling` | ADRs | the whole doc | recording a decision | numbering the new ADR |
 | `bro` | Glossary | the whole doc | always | the restatement's terms |
@@ -195,5 +195,5 @@ What a skill reads today that no Project doc or heading holds. The issue that po
 - **`wayfinder` deletes tickets** (`skills/wayfinder/SKILL.md:126`). No tracker operation deletes an item, and the local tracker deletes nothing.
 - **The dev's own `~/.claude/CLAUDE.md`**, for the Runner and the visual tool (`skills/effort/runners.md:5`, `skills/verify/SKILL.md:120`, `skills/visuals/SKILL.md:13`, `skills/retro/SKILL.md:42`). It belongs to the dev, not the project.
 - **`retro` reads two things in the project's `CLAUDE.md`**: whether it says the plugin is a synced copy (`skills/retro/SKILL.md:102`), and how to make a worktree (`skills/retro/SKILL.md:90`).
-- **`code-review` reads `CONTRIBUTING.md`** as a standards source (`skills/code-review/SKILL.md:39`), the project's own file.
+- **`code-review` reads `CONTRIBUTING.md`** as a standards source (`skills/code-review/SKILL.md:39`), a repo file, not a Project doc.
 - **`effort` reads the project's permission deny rules** (`skills/effort/runners.md:31`, `skills/effort/unattended.md:40`), which are settings, not a doc.

@@ -6,7 +6,7 @@ argument-hint: "[light | full | smoke] <ticket | effort issue | PR> [base <commi
 
 # Verify
 
-Proof that a change works for the user, on the running app. This skill holds the rules for what counts as proof. How to drive the app lives in the project's **verify skill** (`verify-<app>`): Launch, Doctor, Drive, Evidence, Cleanup, Helpers and its Feature map. `CLAUDE.md`'s Verify section names the project's verify doc, and the verify doc names the skill. Read both before the first line.
+Proof that a change works for the user, on the running app. This skill holds the rules for what counts as proof. How to drive the app lives in the project's **verify skill** (`verify-<app>`): Launch, Doctor, Drive, Evidence, Cleanup, Helpers and its Feature map. The project's verify doc names the skill: find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says. Read the doc and the skill before the first line.
 
 ## Results
 
@@ -117,7 +117,7 @@ With no argument, a ticket with a Verify: line gets light, and a spec issue or a
 
 Full Verify proves the spec, not what the author meant to build, so the lines go to a **prover** that knows nothing else. You are the **lead**: you brief the prover, judge what it leaves behind and post the Evidence.
 
-1. **Brief.** Start one fresh subagent. Where there's no subagent tool, start one fresh session at the worktree root through the Runner the dev's `~/.claude/CLAUDE.md` names: an Orca worker, or a `claude -p` child where Orca isn't running. Its brief holds only:
+1. **Brief.** Start one fresh subagent. Where there's no subagent tool, start one fresh session at the worktree root through the Runner named in the dev's `~/.claude/CLAUDE.md`: an Orca worker, or a `claude -p` child where Orca isn't running. Its brief holds only:
 
    - the lines, verbatim and numbered;
    - the worktree path, the Evidence folder and the base;

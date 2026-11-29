@@ -9,7 +9,7 @@ The request or the alert is the go-ahead, so the branch goes straight from readi
 
 ## 1. Read
 
-Read the project's dependencies doc, which `CLAUDE.md` names.
+Read the project's dependencies doc. Find each Project doc by its name, as `references/project-docs.md` at the plugin's root (`../../references/project-docs.md` from this file) says.
 
 **Done when** the chat lists, from the project doc: every pin and where it lives, where alerts come from, the reach classes, the minimum release age, the install-script allowlist, the fix-forward-only list, and every release-age override in place now.
 

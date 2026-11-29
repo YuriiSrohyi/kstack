@@ -2,7 +2,7 @@
 
 The general rules for upgrading a project's dependencies. `scope` reads them when it lists what's outdated and files upgrade issues, `implement` when it builds an upgrade ticket, and `code-review` when a diff changes the lockfile or a pin.
 
-The project's specifics are in its dependencies doc, which `CLAUDE.md` names: where each dependency is pinned, where security alerts come from, which dependencies are cross-cutting or dev tooling, the minimum release age, the install-script allowlist, and which upgrades are fix-forward only. Read it beside this file. Where the two disagree, the project doc wins.
+The project's specifics are in its dependencies doc, which you find as [project-docs.md](project-docs.md), beside this file, says. The doc gives where each dependency is pinned, where security alerts come from, which dependencies are cross-cutting or dev tooling, the minimum release age, the install-script allowlist, and which upgrades are fix-forward only. Read it beside this file. Where the two disagree, the project doc wins.
 
 ## Finding
 
