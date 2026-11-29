@@ -32,7 +32,7 @@ flowchart LR
 |---|---|
 | A foggy idea | Scope, which hands it to `/kstack:wayfinder`: a map worked over several sessions. Spec and Tickets follow once its decisions are in. |
 | A clear feature | Scope, in one session: `/kstack:scope <idea>`. |
-| A small change | Scope, which writes one agent-ready ticket. Spec is skipped, and that ticket is the Effort. |
+| A small change | Scope, which writes one agent-ready ticket. It skips Spec, and that ticket is the Effort. |
 | A `ready-for-agent` ticket | Implement: `/kstack:implement <ticket>`. |
 | A bug ticket | Implement, which runs `kstack:diagnosing-bugs` in place of test-first. |
 | An issue someone else filed | `/kstack:triage`, which turns it into an agent-ready ticket. |

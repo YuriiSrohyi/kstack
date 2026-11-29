@@ -53,7 +53,7 @@ The eight Stages run in this order: Scope, Spec, Tickets, Implement, Review, Ver
 | **Land** | Gets the PR mergeable, merges it, and follows the project's After merge steps. | A ready PR. | A merged PR, and the deploy healthy with the Effort closed, or no deploy at all with the Effort closed, or the deploy rolled back with the Effort left open. |
 
 - **Design is part of Scope.** Scope reaches for design skills when it needs them.
-- **Test is part of Implement.** Tests are written inside Implement, test-first.
+- **Test is part of Implement.** Implement writes the tests, test-first.
 - **Helpers aren't Stages.** Any Stage can call them.
 
 ```mermaid

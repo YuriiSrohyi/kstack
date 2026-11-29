@@ -42,7 +42,7 @@ When a doc is missing, or a heading the run needs is still Open, the run doesn't
 ## Queue
 
 - **An explicit list.** The run takes only the items named in the command, in their order. It never scans the tracker for `ready-for-agent` work.
-- **Approved work only.** Each item must be a spec, a spec with tickets, or one agent-ready or bug ticket. An idea, or any other issue, is refused at the start, because Scope needs you. The opening message lists every item as queued or refused.
+- **Approved work only.** Each item must be a spec, a spec with tickets, or one agent-ready or bug ticket. The run refuses an idea, or any other issue, at the start, because Scope needs you. The opening message lists every item as queued or refused.
 - **One Effort at a time.** The testing doc's parallel cap is what one machine can hold, so the whole run shares it. Each Effort's Waves use it as in One-command.
 - **A fresh session per Effort.** The queue session starts each Effort's orchestrator through your Runner, like a Checkpoint, so each context stays clean. It starts the next Effort when that one ends ready, parked or dropped.
 - **Dependent Efforts park.** An Effort that is blocked by an earlier one, or whose spec says it needs one, parks as "waits on k12 merging", since nothing merges unattended. It waits until that Effort's PR has merged. When the earlier Effort was dropped, it parks with two options: start without it, or drop this Effort too.
