@@ -93,12 +93,12 @@ How to read a row:
 | `create-verification-skill` | Product doc | the whole doc | always | the users, their screens and the seeded accounts |
 | `create-verification-skill` | Glossary | the whole doc | always | the feature files' names |
 | `create-verification-skill` | Review-and-land doc | Production smoke | the verify doc gives the skill a production smoke | the smoke's lines |
-| `create-verification-skill` | Review-and-land doc | PR, Merge | the Shared home | the PR's base branch and title, and who merges |
+| `create-verification-skill` | Review-and-land doc | PR, Merge | the Shared home | the PR's base branch and title |
 | `maintain-verification-skill` | Verify doc | Verify skill, Driving the app, Viewports, Evidence, Keeping it current | always | the skill to maintain, its drivers, its viewports and its Evidence |
 | `maintain-verification-skill` | Testing doc | Local stack | always | when the stack starts and is torn down |
 | `maintain-verification-skill` | Product doc | the whole doc | always | what a feature promises, to tell drift from a product bug |
 | `maintain-verification-skill` | Glossary | the whole doc | always | what a feature promises, and the feature files' names |
-| `maintain-verification-skill` | Review-and-land doc | PR, Merge | a pass in the Shared home that changed the skill | the PR's title, its base branch, and who merges |
+| `maintain-verification-skill` | Review-and-land doc | PR, Merge | a pass in the Shared home that changed the skill | the PR's title and its base branch |
 | `maintain-verification-skill` | Tracker doc | List and search, Comment, Create, Follow-ups, Triage labels, Attachments | a product bug | finding or filing the bug with its screenshot |
 | `pr` | Review-and-land doc | PR, Merge | always | the title, the body or the PR template, the base branch, and the merge Method for the Rollback form |
 | `pr` | Review-and-land doc | Risk list, The important flag, Rollback | the final body | the important flag, who is asked to look, and the Rollback section |

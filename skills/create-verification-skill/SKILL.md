@@ -14,7 +14,7 @@ The project's docs are the spec for what you write. Find each Project doc by its
 - the **testing doc**: the stack command and, where it names them, the health check, ports, logs and when the stack is torn down;
 - the **product doc**: the users, their screens and the seeded accounts;
 - the **glossary**: the names of things;
-- the **review-and-land doc**, in the Shared home only: the PR's title, and the base branch it goes into.
+- the **review-and-land doc**: its Production smoke, when the verify doc gives the skill one, and, in the Shared home, the PR's title and the base branch it goes into.
 
 Run every project command, such as the stack's start, as `${CLAUDE_PLUGIN_ROOT}/references/project-commands.md` says: the heading is the source, a command that is missing or no longer runs goes to the dev, and every commit and push goes through the project's hooks.
 
