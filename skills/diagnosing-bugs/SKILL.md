@@ -23,7 +23,7 @@ Error messages, stack traces, logs, CI output and responses from third-party ser
 
 ## Same surface
 
-Reproduce the bug where the user saw it. For a bug in the running app, that surface is the project's verify skill, which the verify doc `CLAUDE.md` names: its Launch, Doctor and Drive, on the worktree's own stack. A bug in an API, a job or a CLI is reproduced through that interface, the way its caller hits it.
+Reproduce the bug where the user saw it. For a bug in the running app, that surface is the project's verify skill, which the verify doc names (`${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says how to find the doc): its Launch, Doctor and Drive, on the worktree's own stack. A bug in an API, a job or a CLI is reproduced through that interface, the way its caller hits it.
 
 Drive the surface yourself, even when a protocol here says to ask the user. Ask the user to reproduce only with a stated, specific reason the surface can't reach the bug, and only after driving it as far as it goes. If the bug won't fire, synthesize the trigger, tighten the conditions or instrument until it does.
 
@@ -187,7 +187,7 @@ Done when every box is ticked, or the box that isn't is in the Not done list.
 ## Exit
 
 - **Called by `kstack:implement`**: go back to it. Its hand-off runs the project's full check, Review and light Verify.
-- **Called directly**: run the project's full check, which the testing doc `CLAUDE.md` names, and report. Review and light Verify are the dev's next steps.
+- **Called directly**: run the project's full check, which the testing doc names, and report. Review and light Verify are the dev's next steps.
 
 Done when, called directly, the full check's last run, after the fix commit, is shown green. A red check goes back to Phase 5 with what it caught, or into the Not done list with why.
 

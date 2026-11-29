@@ -28,7 +28,7 @@ Every change lands in a repo or its tracker, where every dev's agents read it. W
 
   Each line is one dev message, agent message, tool call, Skill call or tool error, with the transcript line it came from. Only `DEV` lines are the dev: `NOTE` is text the harness or another agent wrote, such as a task notification or a worker's message, and `PROMPT` is the parent agent's brief in a subagent's transcript. Where the digest clips something you need, open that record: `sed -n '<line>p' <transcript> | jq`.
 - Then read what the session left behind: its commits, fix commits and reverts (`git log`); its PR and review threads; the issues and comments it wrote. When it ran a case for a build or scenario issue, that issue's Result comments say what had to be corrected and why.
-- Then read the repo's guardrails: `CLAUDE.md` and the docs it points to, the coding standards file, the check command (the `package.json` scripts, the CI workflow), the lint config and the hooks.
+- Then read the repo's guardrails: `CLAUDE.md`, every Project doc the index names (as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says), the coding standards, the check command (the `package.json` scripts, the CI workflow), the lint config and the hooks.
 
 **Done when** the digest file exists, and the chat lists the lessons, each with its evidence: a digest line, a commit SHA or a comment link.
 
@@ -101,7 +101,7 @@ When a bq skill misled the session, or left out a step, the fix goes in that ski
 
 - **Home repo.** The skill's home is the repo whose Skill Ledger (`docs/agents/skills.md`) has its entry. When the project's `CLAUDE.md` says bq is a synced copy, the edit goes in the home repo, on its own branch and PR. Leave the copy alone: the next sync overwrites it.
 - **Same commit.** Edit the skill and its ledger entry together. The entry's Lean says what changed, with why. An adopted skill that gets edited becomes a fork: change its Verdict to `fork`, and give its Lean the change.
-- **Project-agnostic.** The skill states the general rule. The project's specifics (its commands, paths and names) go in the project's own docs, which the skill finds through `CLAUDE.md`. Test each edit: it reads true in a project that isn't this one.
+- **Project-agnostic.** The skill states the general rule. The project's specifics (its commands, paths and names) go in the project's own docs, which the skill finds by name through the index. Test each edit: it reads true in a project that isn't this one.
 - **A new skill** is a `planned` ledger entry and a build issue, built as the ledger's Building a skill says.
 
 ## 6. Land

@@ -11,7 +11,7 @@ Break a spec into **tickets**: tracer-bullet vertical slices, each one agent-rea
 
 A collision point is a **generated file** (a migration journal, a schema snapshot) or a **public interface** (an API contract, a module's exported surface). Shared mutable state serializes. A ticket writes a public interface when it adds, changes or removes anything on it, a new procedure or a new export included, so two tickets that each add their own procedure to one contract collide. Each API contract and each module's exported surface is one collision point, unless the project's docs name a finer one. A file two tickets edit by hand, such as a page component, is no collision point: git merges it.
 
-The project's docs, which `CLAUDE.md` names, hold its specifics: the issue-tracker doc (creating an issue, sub-issues, `blocked_by` edges, labels), the triage-labels doc, the product doc, the glossary and the ADRs, and the code rules that name its generated files and contracts. Load `agent-ready` before the first ticket you write: it is the bar every ticket clears.
+The project's Project docs hold its specifics: the tracker doc (creating an issue, sub-issues, `blocked_by` edges, labels, and its Triage labels section), the product doc, the glossary and the ADRs, and the code rules that name its generated files and contracts. Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says. Load `agent-ready` before the first ticket you write: it is the bar every ticket clears.
 
 ## Modes
 
@@ -22,7 +22,7 @@ The project's docs, which `CLAUDE.md` names, hold its specifics: the issue-track
 
 Read the spec in full: the issue's body, comments, labels and any sub-issues it already has, or the spec in the conversation. Then the product doc, the glossary, the ADRs in the area and the code the spec touches. Use the glossary's terms in every ticket.
 
-Find the project's collision points in `CLAUDE.md`'s code rules and the docs it names: which files are generated, which interfaces are contracts, and any finer point they name. Look for a **prefactor** too: "make the change easy, then make the easy change".
+Find the project's collision points in its code rules: which files are generated, which interfaces are contracts, and any finer point they name. Look for a **prefactor** too: "make the change easy, then make the easy change".
 
 Sub-issues the spec already has stay as they are: slice only what they leave uncovered, and say so in the breakdown. They still take part in step 3's edges, because a new slice can need or collide with one.
 
@@ -86,7 +86,7 @@ Write each ticket body to `agent-ready`'s template:
 - `Seams:` from step 4, each with what it catches and misses. A seam the dev approved in step 4 says `(new, approved by @<dev> in to-tickets)`;
 - `Verify:` from the spec's How we'll verify line for this slice, naming each seed record it needs. Look each one up in the project's seed, and work out each count or state it expects from the seed's code, as `agent-ready`'s Verify: line says; data the seed lacks is an acceptance criterion of this ticket or of a ticket that blocks it.
 
-File the tickets in dependency order, blockers first, so every edge can name a real issue. Give each the shape `agent-ready` asks for, as the issue-tracker doc says: a sub-issue of the spec when the spec is an issue, a native `blocked_by` edge for each edge in the table, the `ready-for-agent` label, no assignee. Leave the spec itself as it is.
+File the tickets in dependency order, blockers first, so every edge can name a real issue. Give each the shape `agent-ready` asks for, as the tracker doc says: a sub-issue of the spec when the spec is an issue, a native `blocked_by` edge for each edge in the table, the `ready-for-agent` label, no assignee. Leave the spec itself as it is.
 
 Then run `agent-ready`'s **Checking an issue** on every filed ticket, as its own pass after filing, through the fresh reader that skill starts for an issue you wrote. It reads each issue back from the tracker. Edit each ticket that has a gap, and have a fresh reader check the edited ones again, until each reports agent-ready. A draft you checked before filing still gets this pass, because the tracker holds what the next session reads. In Effort mode, a new seam awaiting approval at Implement is the one gap a ticket may keep.
 

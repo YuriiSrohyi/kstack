@@ -5,7 +5,7 @@ description: Agent-ready, the bar an issue clears before an agent takes it with 
 
 An issue is **agent-ready** when an agent can take it in a fresh session and finish it with no one to ask. It has four parts: the brief, its seams, a Verify: line and its shape. An item that falls short is a **gap**, and an issue with any gap is not agent-ready.
 
-The project's specifics live in the docs its `CLAUDE.md` names: which skill proves a Verify: line, where the seed lives, how to read and edit the tracker. Read them where an item below needs them.
+The project's specifics live in its Project docs: the verify doc says which skill proves a Verify: line and where the seed lives, and the tracker doc how to read and edit the tracker. The code rules name the finer collision points. Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says. Read them where an item below needs them.
 
 ## The brief
 

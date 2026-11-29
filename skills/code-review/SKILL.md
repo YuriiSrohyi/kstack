@@ -27,7 +27,7 @@ Capture the diff command once: `git diff <fixed-point>...HEAD` (three-dot, so it
 The **contract** is the ticket and its spec. Look in this order:
 
 1. A ticket the caller passed.
-2. Issue references in the commit messages (`#123`, `Closes #45`), read through the issue tracker doc `CLAUDE.md` names.
+2. Issue references in the commit messages (`#123`, `Closes #45`), read through the tracker doc.
 3. A spec file under `docs/`, `specs/` or `.scratch/` matching the branch or feature.
 
 Then read the ticket's parent issue, when it has one: that's its spec. With no contract found, the Spec axis skips and the report says "no spec available".
@@ -36,10 +36,12 @@ Then read the ticket's parent issue, when it has one: that's its spec. With no c
 
 ## 3. Read the project
 
-1. **Standards sources**: every file in the repo that documents how code is written. `CODING_STANDARDS.md`, `CONTRIBUTING.md`, the Code rules in `CLAUDE.md` and the docs `CLAUDE.md` points at for code are on the list whenever they exist.
-2. **The review doc** `CLAUDE.md` names: its risk list. Match the diff's files against it. A match runs the Risk axis. A migration or a **contract change**, which adds, renames, removes or retypes a procedure, an input field or an output field, additive ones included, loads `deprecation-and-migration`: on the Risk axis when it runs, otherwise on the Standards axis. With no review doc, Risk doesn't run, and the report says why.
-3. **Dependencies**: when the diff changes the lockfile or a pin, the Standards axis takes its dependency branch. Its references are `${CLAUDE_PLUGIN_ROOT}/references/dependency-upgrades.md` and the project's dependencies doc, which `CLAUDE.md` names, when it has one. Note the paths for the brief.
-4. **The full check**: the command the testing doc `CLAUDE.md` names runs before push; with none named, the check CI runs.
+Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says.
+
+1. **Standards sources**: every file in the repo that documents how code is written. The code rules, `CONTRIBUTING.md`, and any other doc in the repo about how code is written are on the list whenever they exist.
+2. **The review-and-land doc**: its risk list. Match the diff's files against it. A match runs the Risk axis. A migration or a **contract change**, which adds, renames, removes or retypes a procedure, an input field or an output field, additive ones included, loads `deprecation-and-migration`: on the Risk axis when it runs, otherwise on the Standards axis. When the doc is "not used" or its Risk list says "None", Risk doesn't run, and the report says why.
+3. **Dependencies**: when the diff changes the lockfile or a pin, the Standards axis takes its dependency branch. Its references are `${CLAUDE_PLUGIN_ROOT}/references/dependency-upgrades.md` and the project's dependencies doc. Note the paths for the brief.
+4. **The full check**: the command under the testing doc's Checks runs before push; with none named, the check CI runs.
 
 **Done when** the chat lists the standards sources, each risk-list item the diff touches with the file that touches it (or why Risk doesn't run), whether the dependency branch applies, and the full check's command.
 

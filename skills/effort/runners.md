@@ -2,7 +2,7 @@
 
 How `kstack:effort` starts a child, hears it end, answers its gate and checks it's gone. Read the section for your Runner.
 
-**Which Runner**: the one the dev names for this run, else the one the dev's `~/.claude/CLAUDE.md` names. With none named, Orca when it's running (`orca status --json` shows `result.app.running: true`), plain `claude -p` otherwise.
+**Which Runner**: the one the dev names for this run, else the one named in the dev's `~/.claude/CLAUDE.md`. With none named, Orca when it's running (`orca status --json` shows `result.app.running: true`), plain `claude -p` otherwise.
 
 Write every prompt, answer and message to a file outside the repo, such as `${TMPDIR:-/tmp/}bq-effort-<effort>/`, and pass the file. Ticket and comment text never goes inside a shell command.
 

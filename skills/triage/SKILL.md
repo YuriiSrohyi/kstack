@@ -9,9 +9,9 @@ disable-model-invocation: true
 
 Move issues on the project's issue tracker through a small state machine of triage roles. Triage is how an issue someone else filed, bugs included, becomes **agent-ready**: it posts the brief as a comment, and that comment is the contract an agent builds to. `agent-ready` defines the bar; load it before the first brief you write or check you run.
 
-The project's docs, which `CLAUDE.md` names, hold its specifics: the issue-tracker doc (how to read, comment, label, close, add `blocked_by` edges, and whether external PRs are a request surface), the triage-labels doc (the label string for each role), the product doc, the glossary and the ADRs. If `CLAUDE.md` names no issue-tracker or triage-labels doc, tell the dev and stop. The **dev** is the human running this session; the **reporter** is whoever filed the issue.
+The project's Project docs hold its specifics: the tracker doc (how to read, comment, label, close, add `blocked_by` edges, and whether external PRs are a request surface), its Triage labels section (the label string for each role), the product doc, the glossary and the ADRs. Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says. The **dev** is the human running this session; the **reporter** is whoever filed the issue.
 
-If the issue-tracker doc treats external pull requests as a request surface, triage covers them too: **a PR is an issue with attached code**, using the same roles, same states and same machine, with the deltas marked "for a PR" below. Resolve a bare `#42` to an issue or PR as the tracker doc says.
+If the tracker doc treats external pull requests as a request surface, triage covers them too: **a PR is an issue with attached code**, using the same roles, same states and same machine, with the deltas marked "for a PR" below. Resolve a bare `#42` to an issue or PR as the tracker doc says.
 
 Every comment or issue posted to the tracker during triage **must** start with this disclaimer:
 
@@ -38,7 +38,7 @@ For a PR, the same states read against the attached code: `ready-for-agent` mean
 
 Every triaged issue carries exactly one category role and one state role. Moving to a new state removes the old state's label. If state roles conflict, flag it and ask the dev before doing anything else.
 
-These are canonical role names. Apply the label string the triage-labels doc maps each role to; a role it doesn't map uses its canonical name. When that label doesn't exist on the tracker yet, create it.
+These are canonical role names. Apply the label string the Triage labels section maps each role to; a role it doesn't map uses its canonical name. When that label doesn't exist on the tracker yet, create it.
 
 State transitions: an unlabeled issue normally goes to `needs-triage` first; from there it moves to `needs-info`, `ready-for-agent`, `ready-for-human` or `wontfix`. `needs-info` returns to `needs-triage` once the reporter replies. The dev can override at any time; flag transitions that look unusual and ask before proceeding.
 

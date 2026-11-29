@@ -1,0 +1,23 @@
+# Finding a Project doc
+
+A skill asks for a Project doc by its fixed name: the **tracker doc**, the **testing doc**, the **verify doc**, the **review-and-land doc**, the **dependencies doc**, the **product doc**, the **glossary**, the **ADRs**, the **coding standards** and **Local notes**. The first five are shaped docs, whose headings kstack fixes. The other five are own docs, in the project's own shape. Match the name, not a meaning: a project's `CONTRIBUTING.md` is not its review-and-land doc.
+
+## The lookup
+
+1. **Read the index in your context.** It is a `## kstack` section with one line per doc: the doc's name, then its path or "not used", then when to read it. The session-start hook prints it, the subagent-start hook prints it for a subagent, and a repo in the Shared home carries it in `CLAUDE.md`. When you see no index, run `sh "${CLAUDE_PLUGIN_ROOT}/scripts/index.sh"` from the repo root and read its output. Hooks can be blocked on a machine, so the script is the lookup and the hooks are a shortcut.
+2. **Open the doc at its path.** A path under `.scratch/` is in the Local home. When a doc is in both homes, the index already gives the Local one: it replaces the Shared doc whole.
+3. **Act on what you find**, as the next section says.
+
+## What you find
+
+- **A shaped doc in neither home**: no index line, no index at all, or a path with no file. Call `kstack:setup <doc>`, where `<doc>` is `tracker`, `testing`, `verify`, `review-and-land` or `dependencies`. It writes the doc to the Local home and shows the dev what it wrote. Then read that doc and carry on with your own work. Setup is no gate: the dev runs nothing first.
+- **"not used" for a doc, or "None" under a heading**: the project has none. Skip the part of your work that needs it, and name the skip in your report. When your skill can't work without it, say that the skill doesn't run in this project, and why, and stop.
+- **An Open heading**: nobody has answered it yet. Ask the dev that one question, once. Write the answer under the heading in place of the Open line, then carry on with it.
+- **An own doc that doesn't exist**, such as a path marked "(not written yet)": skip it, and carry on without it. `kstack:domain-modeling` creates the glossary and the ADRs when it has something to write.
+- **Local notes**: the dev's standing notes for the project, such as code rules. Follow them as you follow the project's `CLAUDE.md`.
+
+A missing file means that nobody has written it yet. It never means that the project has none.
+
+## The code rules
+
+The project's code rules are in three places: the coding standards, Local notes, and the prose in the project's `CLAUDE.md` or `AGENTS.md`. A skill that reads "the code rules" reads all three that exist.

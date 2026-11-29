@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 A Feature map goes stale as the app changes. Each ticket that changes a journey updates its own feature file; this pass is the safety net for the rest. It keeps the project's verify skill (`verify-<app>`, made by `/kstack:create-verification-skill`) honest: every feature file read against the source, every feature driven live, and at most one PR of proven corrections. The unit of rigor is the feature, not the sentence: cover every feature file, without proving each bullet on its own.
 
-`CLAUDE.md`'s Verify section names the project's **verify doc**, which names the verify skill, its drivers, its viewports and where Evidence goes. The **testing doc** it names says how the stack starts and when it's torn down. `kstack:verify` holds the rules for what counts as proof: read its Results, Proof and Browser safety sections before the first drive.
+The project's **verify doc** names the verify skill, its drivers, its viewports and where Evidence goes. Its **testing doc** says how the stack starts and when it's torn down. Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says. `kstack:verify` holds the rules for what counts as proof: read its Results, Proof and Browser safety sections before the first drive.
 
 ## Outcome
 
@@ -34,7 +34,7 @@ When you can't tell drift from a bug, treat it as a bug: an issue costs the dev 
 
 ### 1. Find the target
 
-Read `CLAUDE.md`, the verify doc, and the skill the verify doc names: its `SKILL.md` and `features/README.md`. When the verify doc names no skill, take the one `.claude/skills/verify-*/` with a `features/` folder. With several, ask the dev which. With none, stop and point the dev at `/kstack:create-verification-skill`.
+Read the verify doc, and the skill the verify doc names: its `SKILL.md` and `features/README.md`. When the verify doc names no skill, take the one `.claude/skills/verify-*/` with a `features/` folder. With several, ask the dev which. With none, stop and point the dev at `/kstack:create-verification-skill`.
 
 Then pin what this pass verifies:
 
@@ -56,7 +56,7 @@ Compare the README's feature list with the files in `features/`. Fix a file the 
 
 Start one subagent per feature file, all in one message so they run at once. Each brief holds:
 
-- the worktree path, the feature file's path, the README's path, and the paths of the product doc and the glossary that `CLAUDE.md` names;
+- the worktree path, the feature file's path, the README's path, and the paths of the product doc and the glossary;
 - "Explain from the source how this user-facing feature works. Read the feature file, then the code behind each of its steps: routes, components, procedures, jobs and emails. Read the product doc and the glossary for what the feature promises. Do the work yourself and spawn no agents. You're read-only: drive no app, start no server, edit no file. Return four things: a summary of the feature as the code builds it; its source entry points as `file:line`; each disagreement between the feature file and the source, citing both as `file:line`, or `none`; and one recipe to verify it live, in the feature file's own commands."
 
 **Done when** the notes hold, for every feature file, a summary, its entry points, its disagreements or `none`, and a recipe.
@@ -112,7 +112,7 @@ Write the outcome in the run notes: clean, changed or blocked, and for blocked, 
 For **changed**, re-read every changed file in full. Then:
 
 1. Branch and commit the skill's folder by path: `git switch -c verify/maintain-$(date +%F)`, then `git add <skill folder>` and `git commit`.
-2. Push the branch, and open one PR into the base: `gh pr create --base <base> --title "<title>" --body-file <file>`. The title follows the project's review doc. Write the commit message and the body with `technical-writing`. The body gives each change, with what the map said, what the app does and the proof note behind it, then the issues filed and the coverage. Leave the merge to the dev.
+2. Push the branch, and open one PR into the base: `gh pr create --base <base> --title "<title>" --body-file <file>`. The title follows the project's review-and-land doc. Write the commit message and the body with `technical-writing`. The body gives each change, with what the map said, what the app does and the proof note behind it, then the issues filed and the coverage. Leave the merge to the dev.
 
 For **clean** or **blocked**, make no branch and no PR.
 

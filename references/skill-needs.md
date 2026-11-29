@@ -60,7 +60,7 @@ How to read a row:
 | `wayfinder` | Tracker doc | Claim, Comment, Close | working through the map | claiming and resolving a ticket |
 | `wayfinder` | Review-and-land doc | PR | a research ticket | its `research/<name>` branch |
 | `implement` | Local notes | the whole doc | always | the code rules |
-| `implement` | Coding standards | the whole doc | always | the code rules in the docs `CLAUDE.md` names |
+| `implement` | Coding standards | the whole doc | always | the code rules |
 | `implement` | Testing doc | Layers, Checks, Local stack | always | the loop's commands, the full check, and starting the stack |
 | `implement` | Tracker doc | Read, Claim, Comment, Attachments, Close, Triage labels, Blocking, PR link | always | claiming the ticket, parking it, the closing comment with its Evidence, and closing it |
 | `implement` | Tracker doc | Follow-ups, Create, Triage labels | it notices work outside the ticket | filing it as `needs-triage` |
@@ -156,14 +156,14 @@ How to read a row:
 | `security-and-hardening` | Local notes | the whole doc | always | the tenancy rule and the code rules |
 | `security-and-hardening` | Review-and-land doc | Risk list | always | the project's risky areas |
 | `security-and-hardening` | Dependencies doc | Pins, Finding upgrades, Guard | always | the lockfile and package manager, the audit command, the install-script allowlist and the release-age guard |
-| `security-and-hardening` | Coding standards | the whole doc | always | the project rules `CLAUDE.md` names |
+| `security-and-hardening` | Coding standards | the whole doc | always | the project rules |
 | `deprecation-and-migration` | Local notes | the whole doc | always | the migration and contract rules |
-| `deprecation-and-migration` | Coding standards | the whole doc | always | the migration and contract rules `CLAUDE.md` names |
+| `deprecation-and-migration` | Coding standards | the whole doc | always | the migration and contract rules |
 | `deprecation-and-migration` | Review-and-land doc | Rollback | a migration | what a revert leaves in the database |
 | `typescript-best-practices` | Coding standards | the whole doc | always | the project's standards, before the skill's own |
 | `codebase-design` | Glossary | the whole doc | designing an interface twice | the domain's names in each design's brief |
 | `codebase-design` | Local notes | the whole doc | an API design | the project's contract rules |
-| `codebase-design` | Coding standards | the whole doc | an API design | the contract rules in the docs `CLAUDE.md` names |
+| `codebase-design` | Coding standards | the whole doc | an API design | the contract rules |
 | `domain-modeling` | Glossary | the whole doc | always | challenging a term, and writing it down |
 | `domain-modeling` | ADRs | the whole doc | recording a decision | numbering the new ADR |
 | `bro` | Glossary | the whole doc | always | the restatement's terms |

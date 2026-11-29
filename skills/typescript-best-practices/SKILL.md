@@ -6,7 +6,7 @@ paths: ["**/*.ts", "**/*.tsx"]
 
 # TypeScript best practices
 
-Apply the project's coding standards first: the file the project's `CLAUDE.md` names for them, else `CODING_STANDARDS.md` at the repo root.
+Apply the project's coding standards first, found by that name as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says.
 
 | Rule | Summary |
 |------|---------|

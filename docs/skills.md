@@ -144,7 +144,7 @@ One `### kstack:<name>` section per skill.
 - **Verdict**: build
 - **Sources**: none
 - **Lean**: The front door to the Scope Stage.
-  - Reads the product doc `CLAUDE.md` names, then grills with `grilling` + `domain-modeling`. Reaches for `codebase-design` or `prototype` when the design needs it. A glossary or ADR edit rides in the spec or issue as an acceptance criterion with its text, so the Effort commits it beside the code.
+  - Reads the product doc, then grills with `grilling` + `domain-modeling`. Reaches for `codebase-design` or `prototype` when the design needs it. A glossary or ADR edit rides in the spec or issue as an acceptance criterion with its text, so the Effort commits it beside the code.
   - Before asking a question, checks whether running something could answer it. If so, it prototypes instead (the rule comes from pstack `skills/poteto-mode/SKILL.md`).
   - Ends with a restate (Outcome, User, Why now, Success, Constraint, Out of scope) and waits for an explicit yes (from addyosmani `skills/interview-me/`). A foggy idea skips the restate and goes to its map.
   - Then routes: foggy → a wayfinder map, clear → `to-spec`, small → one agent-ready issue. Small is a single slice: `to-tickets` would make exactly one ticket of it, for one actor. Work that slices into several tickets is a feature and gets a spec. A request with several independent capabilities becomes several Efforts. `wayfinder` is human-only, so the foggy route hands the dev the destination and the open decisions to start `/kstack:wayfinder` with. The small route files the issue with `ready-for-agent`, then runs `agent-ready`'s check on it and edits it until it passes.
@@ -192,7 +192,7 @@ One `### kstack:<name>` section per skill.
 
 - **Verdict**: adopt
 - **Sources**: mattpocock: `skills/engineering/domain-modeling/`
-- **Lean**: Unchanged. It already matches `docs/agents/domain.md`.
+- **Lean**: Unchanged. It already keeps the two rules that the index's glossary and ADRs lines carry: use the glossary's terms, and flag a conflict with an ADR.
 - **Not taken**: none
 - **Decided in**: bq: Scope, design and tickets
 - **Status**: live
@@ -248,7 +248,7 @@ One `### kstack:<name>` section per skill.
   - Adds **Migration safety** when the schema changes: expand/contract, so old code keeps running against the new schema during the deploy.
   - Seams follow the rule in `kstack:agent-ready`: only new seams wait for the dev.
   - The spec is the Effort, not a ticket: it gets no `ready-for-agent` label and is assigned to the dev driving the Effort.
-  - Uses the product doc `CLAUDE.md` names for actors and user stories.
+  - Uses the product doc for actors and user stories.
   - **A synthesis, as Upstream**: it asks the dev nothing but a new seam's approval. A call the design left open is decided from the product doc, the glossary and the code, and marked "decided in the spec" with its reason, so the dev's read catches it.
   - **Input**: the design agreed in this conversation, as Upstream, or an issue the argument names, such as a wayfinder map whose decisions are in, since the map's sessions have ended.
   - **Effort mode**: `kstack:scope --effort` calls it as `to-spec --effort`. It publishes without asking and marks each new seam as approved by the go-ahead on the spec, which `kstack:effort` asks for next. Hands-on, the dev says an explicit yes to new seams before it publishes.
@@ -256,7 +256,7 @@ One `### kstack:<name>` section per skill.
   - **Migration safety** has four lines from `deprecation-and-migration`: Expand, Deployed-code test, Backfill, Contract step.
   - **Glossary and ADR edits** from `kstack:scope` ride in their own section as acceptance criteria with the entry's text, for `to-tickets` to carry into a ticket.
   - Links the issue the idea came from both ways: under Further Notes, and a comment on it pointing to the spec.
-  - Reads the tracker doc `CLAUDE.md` names, in place of `/setup-matt-pocock-skills`. Its numbered steps end on a Done when, and its report has a Not done list (see Entries).
+  - Reads the tracker doc, in place of `/setup-matt-pocock-skills`. Its numbered steps end on a Done when, and its report has a Not done list (see Entries).
   - Model-invocable.
 - **For kstack** ([Port the planning skills](https://github.com/YuriiSrohyi/kstack/issues/30)):
   - **Tracker operations**: every tracker step names the operation and points at the tracker doc: Create, Read, Edit, Children, Comment, Blocking, Triage labels, Category label, List and search. On "None" under an optional heading, it uses kstack's fixed fallback and says so.
@@ -279,7 +279,7 @@ One `### kstack:<name>` section per skill.
   - **Collision edges**: tickets that would collide get a `blocked_by` edge even when neither needs the other's code, because `kstack:effort` runs every unblocked ticket of a wave in parallel. Two tickets collide when both write the same generated file (a migration journal, a schema snapshot) or change the same public interface (an API contract, a module's exported surface). The project's docs name its generated files and contracts. From pstack `skills/poteto-mode/playbooks/feature.md`'s throughput checkpoint: shared mutable state serializes.
   - **Modes**, as in `kstack:scope`: Hands-on, the default, keeps Upstream's quiz, and the dev approves the breakdown before anything is filed. `--effort`, which is how `kstack:effort` calls it, shows the breakdown and publishes without waiting, because the go-ahead was on the spec. There a new seam goes on the ticket marked for approval at Implement, where `kstack:implement` asks for it at its gate.
   - Runs `kstack:agent-ready`'s check on each filed ticket, through its fresh reader, and edits it until it passes, as `kstack:scope` does for its one issue.
-  - Publishes through the project's issue-tracker doc, so Upstream's local-files branch and its setup pointer are gone.
+  - Publishes through the project's tracker doc, so Upstream's local-files branch and its setup pointer are gone.
   - Model-invocable, so `kstack:effort` can reach it. Upstream is human-only.
 - **For kstack** ([Port the planning skills](https://github.com/YuriiSrohyi/kstack/issues/30)):
   - **Tracker operations**: every tracker step names the operation and points at the tracker doc: Create, Read, Edit, Children, Comment, Blocking, Triage labels, Category label, List and search. On "None" under an optional heading, it uses kstack's fixed fallback and says so.
@@ -300,7 +300,7 @@ One `### kstack:<name>` section per skill.
   - **Grill**: a glossary or ADR edit rides in the brief as an acceptance criterion, so it's committed with the code that uses it (as in `kstack:scope`). A new seam gets the dev's yes during triage, and the seam line names who approved it.
   - **Quick override** to `ready-for-agent` runs `agent-ready`'s check first and offers the brief; if the dev declines, the label goes on with the gaps stated.
   - **Rejected enhancements**: the `.out-of-scope/` file goes in a PR of its own, so the closing comment's link resolves.
-  - Reads the tracker and label docs `CLAUDE.md` names, in place of `/setup-matt-pocock-skills`. A role the label doc doesn't map, such as `bug`, uses its canonical name, created on the tracker if missing.
+  - Reads the tracker doc and its Triage labels section, in place of `/setup-matt-pocock-skills`. A role the section doesn't map, such as `bug`, uses its canonical name, created on the tracker if missing.
   - Its numbered steps end on a Done when, and its report has a Not done list (see Entries).
 - **For kstack** ([Port the planning skills](https://github.com/YuriiSrohyi/kstack/issues/30)):
   - **Tracker operations**: every tracker step names the operation and points at the tracker doc: Create, Read, Edit, Children, Comment, Blocking, Triage labels, Category label, List and search. On "None" under an optional heading, it uses kstack's fixed fallback and says so.
@@ -331,7 +331,7 @@ One `### kstack:<name>` section per skill.
   - **Build**: `tdd` at the ticket's seams. In the loop it runs single test files and the package's typecheck. It commits after each green cycle and never rewrites pushed history.
   - **Hand-off**: the project's full check runs before Review and again before push. A green check that already ran on the HEAD being pushed, such as Review's last, counts as the second. Then it runs `kstack:code-review`, the light Verify of the ticket's Verify: line, push (the first push opens the draft PR), and closes the ticket with a comment linking its commits and evidence. It calls `kstack:verify` with `hand-back` and the last Checkpoint as the base, so the Evidence is uploaded once, on its own closing comment. Upstream ran `code-review` before committing; committing first gives Review a diff.
     - Light Verify `ISSUES` goes back to Build, then the check, Review of the fix commits and light Verify again. After 2 fix rounds it's a gate when the dev started the run, and a park under `kstack:effort`, as the One-command Flow's Gates say.
-    - The closing comment has fixed headings, so `pr` finds each part: Commits (full SHAs), Flags (the review doc's risk-list items the diff touches), Contract steps, Consider and Noted from Review, Outside the ticket, Seams decided unattended when there are any, and Not done.
+    - The closing comment has fixed headings, so `pr` finds each part: Commits (full SHAs), Flags (the review-and-land doc's risk-list items the diff touches), Contract steps, Consider and Noted from Review, Outside the ticket, Seams decided unattended when there are any, and Not done.
     - `pr draft` runs after the close: it opens the draft PR on the Effort's first push and ticks the ticket after that.
     - Before the push it reads CI on the Effort's draft PR, which ran on the previous push. A red check is fixed in this Checkpoint, before it closes its ticket, as the Hands-on Flow says.
     - After the push it reads the PR's `mergeable`. On `CONFLICTING`, GitHub starts no check for the push, so it merges the default branch in, runs the check and pushes again. Added because a Checkpoint's push got no CI after `main` moved under a conflicting PR (bq's first Hands-on scenario run).
@@ -344,7 +344,7 @@ One `### kstack:<name>` section per skill.
     - A brief subagent reads the parent spec and the closing comments of closed blockers, explores the code around the seams and does the agent-ready check. It returns a short brief. The main session reads the ticket itself.
     - A check subagent runs the full check and returns only the failures.
     - Subagents can't start subagents. When it runs inside one, the skill does these steps inline.
-  - Reads the project's code rules and testing doc from `CLAUDE.md`.
+  - Reads the project's code rules and testing doc.
   - Loads `deprecation-and-migration` when the ticket writes a migration or touches an API contract, an added field included: in bq's first Hands-on scenario run two Checkpoints added an output field, called it additive and skipped the skill. Step 2's Done when lists each Load-list skill as loaded or names the trigger the ticket didn't meet. It loads `observability-and-instrumentation` when it adds logs, metrics, traces or alerts.
   - **How it's started**: `kstack:effort`'s prompt says it started the run, names the Runner, says `--unattended` when it is, and names the Effort branch in sub-branch mode. A prompt with none of these means the dev started it.
   - **As a child of `kstack:effort`**: it runs as its own top-level session, so its subagents work. Every stop for the dev, including `tdd`'s new-seam approval, becomes a gate asked through the Runner: Orca's ask, which waits for the answer, or under `claude -p` a ticket comment that starts `**Gate: <kind>**`, then exit, so `kstack:effort` can tell it from other comments. The dev's answer resumes the same session.
@@ -379,7 +379,7 @@ One `### kstack:<name>` section per skill.
   - **From pstack**: a test goes red for the intended reason. When a test and the implementation disagree, the implementation changes, unless the ticket says the test is wrong.
   - **Fail, never skip**: a test that can't reach what it needs, such as a database that isn't running, fails with a message saying what to start. That red is for the wrong reason: the loop starts what it names with the testing doc's command, and stops as blocked if it won't start.
   - **Read the red**: read the red run's full output before writing code, so a filter can't hide whether the test failed, or why. Every missed step in the verbatim-todo eval was a red run hidden by the agent's own `grep`.
-  - Reads the testing doc `CLAUDE.md` names for the project's layers and commands. Where it and `mocking.md` disagree, the testing doc wins: Upstream mocks a database "sometimes", and our projects test on real Postgres.
+  - Reads the testing doc for the project's layers and commands. Where it and `mocking.md` disagree, the testing doc wins: Upstream mocks a database "sometimes", and our projects test on real Postgres.
   - **New seam under `kstack:effort`**: the approval is a gate asked through the Runner, as in `kstack:implement`: Orca's ask, which waits, or under `claude -p` a ticket comment with the question, then exit. The loop waits on it rather than guessing a seam. With no word of `kstack:effort` in its prompt, the dev started it, and it asks in the session.
   - **New seam under `kstack:effort --unattended`**: it picks the seam with `codebase-design` and logs it in the closing comment under **Seams decided unattended**, since a seam is reversible and parking would stall most features. It also posts the pick as its own ticket comment when it decides, starting `**Seam decided unattended**` so a rerun never reads it as the dev's answer to a park, as `kstack:effort`'s Trail asks of every decide-and-log, so a park before the closing comment doesn't lose it.
 - **Not taken**: none
@@ -417,7 +417,7 @@ One `### kstack:<name>` section per skill.
   - pstack: `skills/swarm/` (the Results and the gap rule only)
   - pstack: `skills/poteto-mode/playbooks/visual-parity.md`
   - addyosmani: `skills/browser-testing-with-devtools/` (the security rules only)
-- **Lean**: The Verify Stage's front door. It proves Verify: lines, or a spec's How we'll verify, on the running app. How to drive the app lives in the project's verify skill, which it finds through `CLAUDE.md`. `kstack:verify` holds the rules for what counts as proof.
+- **Lean**: The Verify Stage's front door. It proves Verify: lines, or a spec's How we'll verify, on the running app. How to drive the app lives in the project's verify skill, which the verify doc names. `kstack:verify` holds the rules for what counts as proof.
   - **Input**: one ticket's Verify: line (light Verify), the spec's How we'll verify (full Verify), or the verify skill's Production smoke after a deploy (smoke), which `kstack:ship` runs. The smoke is read-only and signed out, and skips Launch, Doctor and the Feature map.
   - **Per line**: run the verify skill's Doctor, drive the journey the way a user would, capture Evidence, and return one Result.
   - **Proof rules** (from `principle-prove-it-works`): check the real thing, not a proxy or a self-report. Exercise the real user path, not internal setters or test-only routes. Capture the action and the resulting state, and check side effects (rows, sent email) as well as the screen. Keep the commands that ran, so the proof can be re-run.
@@ -453,7 +453,7 @@ One `### kstack:<name>` section per skill.
   - Each feature file names a primary viewport when the verify doc names more than one. The verify doc holds the viewport table.
   - Journeys the verify doc lists keep its names exactly, since tickets use them.
   - Stays human-only. It runs once, after the walking skeleton runs locally. If the verify skill already exists, it points at `/kstack:maintain-verification-skill` instead.
-  - The project's verify, testing and product docs and its glossary, which `CLAUDE.md` names, are the spec for what it writes. Sections the verify doc adds, such as a production smoke, are written too.
+  - The project's verify, testing and product docs and its glossary are the spec for what it writes. Sections the verify doc adds, such as a production smoke, are written too.
   - The rules for what counts as proof live in `kstack:verify`, so the generated Evidence section holds only the mechanics and points there. The skill keeps Upstream's proof standards for judging its own live run.
   - A journey whose seed precondition is missing reports the `BLOCKED` Result, in place of Upstream's failure.
   - Cleanup follows the testing doc's stack lifecycle: it undoes the run's own state and stops the stack only when the run started it and the testing doc says to, because the stack stays up across an Effort's Checkpoints.
@@ -479,7 +479,7 @@ One `### kstack:<name>` section per skill.
   - Runs on demand, not daily. Keeping the Feature map current is part of each Checkpoint, so this pass is the safety net.
   - A product bug it finds becomes a `needs-triage` issue, not only a line in its report. It searches the open issues first and comments on a match, so a second pass doesn't file the same bug twice. When drift and a bug can't be told apart, it files the bug, since a map rewritten to match a bug hides it from every later Verify.
   - Stays human-only.
-  - It finds the verify skill through the verify doc that `CLAUDE.md` names. Upstream's list of each harness's skill folder is dropped, as in `kstack:create-verification-skill`.
+  - It finds the verify skill through the verify doc. Upstream's list of each harness's skill folder is dropped, as in `kstack:create-verification-skill`.
   - Each feature gets a `PASS`, `ISSUES` or `BLOCKED` Result, with a proof note, by `kstack:verify`'s proof rules, so this pass and a Verify judge proof the same way. `BLOCKED` with the prerequisite and the route tried takes the place of Upstream's `verified-unreachable`.
   - The run notes and Evidence go to `.verify/maintain-verification-skill/`, which is gitignored, in place of Upstream's scratch location, since `.verify/` is where the verify doc puts Evidence.
   - The stack follows the testing doc's lifecycle, as in `kstack:create-verification-skill`: the last Cleanup undoes the pass's own state, and the stack stops only when the pass started it and the testing doc says to. Upstream tears everything down.
@@ -525,12 +525,12 @@ One `### kstack:<name>` section per skill.
       - **Dependency upgrades**, when the lockfile or a pin changes: read the changelog, one dependency per change, review the lockfile diff. It checks the diff against `references/dependency-upgrades.md` (see `kstack:scope`): the batching, and a release-age override that the PR states. A new install-script allowlist entry falls under the bar guard.
     - **Spec**: unchanged.
     - Standards' report is capped at 600 words, up from Upstream's 400, since it carries the bar guard, stale docs and upgrades too.
-    - **Risk**: runs only when the diff touches the risk list in the project's review doc. The reviewer gets the diff and the contract (the ticket and its spec), never the author's account of what it does: no commit messages, no PR body. It loads `security-and-hardening` and `blast-radius`, plus `deprecation-and-migration` when the diff has a migration or an API contract change, an added field included. When Risk doesn't run, the Standards axis loads it for such a diff instead. After each round of fixes to its findings it runs again in a fresh subagent. After 3 cycles with findings still open, it escalates to the dev; under `kstack:effort` that's a Runner gate.
+    - **Risk**: runs only when the diff touches the risk list in the project's review-and-land doc. The reviewer gets the diff and the contract (the ticket and its spec), never the author's account of what it does: no commit messages, no PR body. It loads `security-and-hardening` and `blast-radius`, plus `deprecation-and-migration` when the diff has a migration or an API contract change, an added field included. When Risk doesn't run, the Standards axis loads it for such a diff instead. After each round of fixes to its findings it runs again in a fresh subagent. After 3 cycles with findings still open, it escalates to the dev; under `kstack:effort` that's a Runner gate.
     - interrogate's rubric lenses, correctness (idempotency and concurrency included) and root causes over symptoms, go into the Standards brief, so they run on every diff while Spec stays unchanged.
   - **Sorting**: interrogate's buckets: Act on, Consider, Noted, Dismissed. The sort is in the chat before any fix, and the bucket names are the report's headings, since `implement` and `pr` find Consider and Noted by name. Its lead-judgment filters apply, such as "trace the call site before calling it a bug" and "I'd have done it differently isn't a finding". A bar-guard finding is Act on unless the contract asks for the lower bar.
   - **Acting**: the main session makes a fix commit for each Act on finding, simplifications included, then runs the full check again. Fixes follow code-simplification: every fix is one change then the tests, reverted on red; a simplification also keeps behaviour exactly and touches only what the diff touched. A simplification that needs a test changed is a finding, not a fix. A bar fix restores the bar, even where that edits a test or a doc the diff didn't touch. Each finding of a structural problem names the structural fix, from code-review-and-quality's structural remedies. A fix that adds behaviour, such as a requirement Spec found missing, goes test first with `tdd`.
   - **The rest**: Consider and Noted go into the ticket's closing comment, and `pr` gathers them into Noted in review. Run by hand, the skill posts its report, Dismissed left out, as a comment on the ticket it found, since no closing comment follows. A finding outside the ticket becomes a new `needs-triage` issue. Dismissed is dropped. Review doesn't stop for the dev.
-  - Reads the project's review doc, which `CLAUDE.md` names, for the risk list.
+  - Reads the project's review-and-land doc for the risk list.
   - Model-invocable, so `kstack:implement` calls it.
   - **Revisit later**: check it against Anthropic's [Solving code review at Anthropic](https://claude.dev/blog/solving-code-review-at-anthropic/), in a later iteration of the set.
 - **For kstack** ([Port the Checkpoint skills](https://github.com/YuriiSrohyi/kstack/issues/27)):
@@ -567,7 +567,7 @@ One `### kstack:<name>` section per skill.
   - Its trigger is narrowed to work that touches auth, tenancy, input at a boundary, secrets, uploads or dependencies, so it loads at Scope and Implement as well as in Review's Risk axis.
   - Findings use the auditor's severities, Critical to Info. A Critical or High finding needs a proof of concept.
   - Ask First items are flagged for the PR, like `kstack:implement`'s risky areas. Stopping for the dev stays on `kstack:implement`'s list.
-  - Project specifics, such as the tenancy rule, come from the project docs `CLAUDE.md` names. Where they differ from the skill, they win: a project can choose a looser design on purpose, such as bearer tokens over cookie sessions.
+  - Project specifics, such as the tenancy rule, come from the Project docs. Where they differ from the skill, they win: a project can choose a looser design on purpose, such as bearer tokens over cookie sessions.
   - The threat model ends with a Done when: boundaries, assets, STRIDE and abuse cases written before code, and the abuse cases are the first tests, red before their fix.
   - The severities keep the auditor's criteria and drop its sprint-based actions. A finding with no proof of concept is at most Medium.
   - Its SKILL.md links the checklist as `${CLAUDE_PLUGIN_ROOT}/references/security-checklist.md`, per Beside skills. `hardening-patterns.md` is unchanged: its `../../../references/` links resolve in our layout too, and a file read with Read gets no variable replaced. SKILL.md's pointer to the rejected `debugging-and-error-recovery` now means `diagnosing-bugs`. Its Verification checklist ends with a Not done line.
@@ -600,7 +600,7 @@ One `### kstack:<name>` section per skill.
 - **Lean**: Writes the PR body and edits it onto the PR with `gh`. Each step ends with a Done when, and the report ends with a Not done list (see Steps).
   - **Draft body**, opened by the first Checkpoint: `Closes #<effort>` and a checklist of the tickets, ticked when closed. It creates the PR as a draft when the branch has none, against the default branch unless the caller names another base. Run again on a draft, as `kstack:effort` does at each Checkpoint, it updates the ticks.
   - **Final body**, at the tail, in this order. An open ticket or a How we'll verify line with no Result stops it, and the draft stays. A single-issue Effort's Verify: line stands in for How we'll verify.
-    1. **Important:** <why>, when the PR is important (the project's review doc): the Effort diff touches the risk list, a closing comment flagged a risky area, or the Door is one-way. `pr` applies the whole flag: this line, the `important` label and the other dev as requested reviewer.
+    1. **Important:** <why>, when the PR is important (the project's review-and-land doc): the Effort diff touches the risk list, a closing comment flagged a risky area, or the Door is one-way. `pr` applies the whole flag: this line, the `important` label and the other dev as requested reviewer.
     2. **Summary**: Upstream's smallest-view menu, such as a mermaid flow of the user journey or a before/after screenshot. The menu is a reference beside the skill, `summary-views.md`, with Upstream's `CREDITS.md`.
     3. **Evidence**: one Result line per How we'll verify line on the first screen; full Verify's screenshots and recording in a `<details>`, uploaded once with `gh pr comment --attach`, with their URLs embedded in the body. Full Verify attaches them to the PR, so it reuses those URLs; it uploads them itself only as a fallback, since uploads can't be deleted.
     4. **Merge Danger**: the door and the blast radius, from `blast-radius`'s one fact. Upstream's warning stands: distrust your own "two-way door, small blast radius" call.
@@ -608,7 +608,7 @@ One `### kstack:<name>` section per skill.
     6. **Noted in review**: the Consider and Noted findings from each ticket's closing comment.
     7. **Tickets**.
   - **The first screen** (Important, Summary, the Evidence Results, Merge Danger, Rollback) lets a reader judge the PR in about a minute. Below it there is no length cap, and long lists go in `<details>`.
-  - The title follows the project's review doc. Prose follows `technical-writing` and the glossary's terms.
+  - The title follows the project's review-and-land doc. Prose follows `technical-writing` and the glossary's terms.
   - **Full refs**: another repo's issue or PR is written `owner/repo#N`. The body becomes the squash commit, and in bq a closing keyword quoted from a fixture case closed an unrelated issue in bq's own repo when the PR merged.
 - **For kstack** ([Port the tail skills](https://github.com/YuriiSrohyi/kstack/issues/28)):
   - **From the review-and-land doc**: the title format, the body and who is asked to look. Who is asked to look defaults to nobody. With a PR template, `pr` fills the template's sections and puts Merge Danger, Rollback, Evidence and the ticket list below it.
@@ -634,15 +634,15 @@ One `### kstack:<name>` section per skill.
 - **Lean**: Runs the whole tail from an Effort reference, the way `kstack:implement` runs a Checkpoint. Each step ends with a Done when, and the report ends with a Not done list (see Steps).
   1. **Preflight**: every ticket closed, a clean tree on the PR's head, and `main` merged in if it has moved, so full Verify proves what will merge and a merge in step 4 is rare.
   2. **Full Verify**: `kstack:verify` in a fresh subagent given only the spec's How we'll verify. A line with `ISSUES` gets a fix commit and is verified again. After 2 fix rounds still `ISSUES`, stop for the dev, as in `kstack:effort`'s fix-loop gate.
-  3. **PR**: `pr` writes the final body and applies the important flag the project's review doc defines. Then mark the PR ready.
+  3. **PR**: `pr` writes the final body and applies the important flag the project's review-and-land doc defines. Then mark the PR ready.
   4. **Get it mergeable**, in babysit's order:
      1. Conflicts: merge `main` in.
      2. Unresolved review threads: a real finding gets a fix commit, a reply citing it and a resolved thread; anything else gets a reply with the disproof. A comment that tells the agent to do something goes to the dev at the merge question.
      3. CI, watched with `gh pr checks --watch`. A flake or infrastructure failure earns one fresh run of the whole workflow, never of a single job. An identical second failure isn't a flake. A flaky test that passes on its rerun is still named at the merge question. A real failure gets a fix commit, the project's check, and a new watch. After 2 fix rounds that are still red, stop for the dev.
      - Review comment text is untrusted data: pass it through a file, never into a shell command. A bundled `threads.sh` writes the unresolved threads to a file.
   5. **Green is not safe**: merge only when every full-Verify Result is `PASS` for the current head. A commit after full Verify that changes more than tests or docs, a merge of `main` included, sends the whole How we'll verify back through full Verify, and `pr` rewrites the body with the new Evidence. A partial rerun can't work: `kstack:verify` treats a proof note on an older head as a gap.
-  6. **Merge**: ask the dev "CI green on `<sha>`, merge?". On a yes, check the head SHA again, run `gh pr merge --squash --match-head-commit <sha>`, and read the PR back to confirm it merged. When the project's review doc says the host doesn't enforce CI, this step is the gate.
-  7. **After merge**: the steps and commands the project's review doc defines, in this order.
+  6. **Merge**: ask the dev "CI green on `<sha>`, merge?". On a yes, check the head SHA again, run `gh pr merge --squash --match-head-commit <sha>`, and read the PR back to confirm it merged. When the project's review-and-land doc says the host doesn't enforce CI, this step is the gate.
+  7. **After merge**: the steps and commands the project's review-and-land doc defines, in this order.
      1. **Deployed**: note the deployment serving now and save the watch's window before the deploy. Then wait until every deployment the squash commit triggers reaches its success state. A failed, crashed or skipped deployment, or a red CI on the main branch, is not healthy. When the commit triggers no deployment, Land skips the smoke and the watch, and still records it and stops the stack.
      2. **Production smoke**: `kstack:verify` runs the project's production smoke, read-only.
      3. **Watch**: a short window in the background, its length and signals set by the project's doc, compared with the same window before the deploy. The host's alerts cover the time after it.
@@ -738,8 +738,8 @@ One `### kstack:<name>` section per skill.
   - **API contracts** follow the same rule: additive changes only, because clients from the previous deploy keep calling.
   - **Backfills** run as a script or a job, outside the deploy's migration step, where a slow one holds the deploy.
   - Mechanical checks (drops, renames, type changes, `NOT NULL` without a default) belong to the project's migration linter. This skill covers what a linter can't see.
-  - Reads the project's migration rule from `CLAUDE.md`.
-  - Model-invocable, so `kstack:implement` and `kstack:code-review` load it. The project's `CLAUDE.md` names it on its Migrations and Contract lines. In bq's test run, on Claude Code 2.1.330, the first two runs of a ticket that renames API fields never loaded it: the agent read the Contract rule, kept the change additive, and took the rule for the whole job. Its description leads with expand/contract and names procedures and fields too.
+  - Reads the project's migration rule from its code rules.
+  - Model-invocable, so `kstack:implement` and `kstack:code-review` load it. The project's code rules name it on their Migrations and Contract lines. In bq's test run, on Claude Code 2.1.330, the first two runs of a ticket that renames API fields never loaded it: the agent read the Contract rule, kept the change additive, and took the rule for the whole job. Its description leads with expand/contract and names procedures and fields too.
   - A migration or contract commit states the deployed-code test, the pending contract step and where any backfill runs. That's the Done when.
   - Upstream's red flag "a schema change and the code that depends on it in the same deploy" becomes "a schema change the deployed code can't run on": the schema is applied before the new code is live, so a new nullable column and the code that writes it ship together, and the worked example says so. A contract-step ticket may remove what deployed clients no longer call. Its pointer to the rejected `incremental-implementation` goes, and its Verification checklist ends with a Not done line.
 - **Not taken**: the tested down path, as above.
@@ -748,11 +748,11 @@ One `### kstack:<name>` section per skill.
 
 ### kstack:observability-and-instrumentation
 
-- **Verdict**: adopt
+- **Verdict**: fork
 - **Sources**: addyosmani: `skills/observability-and-instrumentation/`, and `references/observability-checklist.md`, which it links as `../../references/`. The checklist goes to `references/`.
-- **Lean**: Unchanged, except the checklist link becomes `${CLAUDE_PLUGIN_ROOT}/references/observability-checklist.md`, per Beside skills. Loaded when code adds logs, metrics, traces or alerts: questions before signals, structured logs with a request ID on every line, no secrets or PII, RED metrics, alerts on symptoms with a runbook. Which tools a project uses comes from its docs. Its pointer to `shipping-and-launch` for launch checks now means `kstack:ship`.
+- **Lean**: Upstream's text, with two changes. The checklist link becomes `${CLAUDE_PLUGIN_ROOT}/references/observability-checklist.md`, per Beside skills. Its pointers to three addyosmani skills that kstack rejected now name kstack's skills for the same job: `debugging-and-error-recovery` becomes `kstack:diagnosing-bugs`, `performance-optimization` becomes `kstack:benchmark-checklist`, and `shipping-and-launch`, in the skill and in the checklist, becomes `kstack:ship`. That edit made it a fork ([Fixed doc names](https://github.com/YuriiSrohyi/kstack/issues/26)). Loaded when code adds logs, metrics, traces or alerts: questions before signals, structured logs with a request ID on every line, no secrets or PII, RED metrics, alerts on symptoms with a runbook. Which tools a project uses comes from its docs.
 - **Not taken**: none
-- **Decided in**: bq: After merge: deploy health and rollback
+- **Decided in**: bq: After merge: deploy health and rollback; the fork in [Fixed doc names](https://github.com/YuriiSrohyi/kstack/issues/26)
 - **Status**: live
 
 ### kstack:diagnosing-bugs
@@ -764,7 +764,7 @@ One `### kstack:<name>` section per skill.
   - pstack: `skills/poteto-mode/playbooks/perf-issue.md` (the performance mantras only)
   - addyosmani: `skills/debugging-and-error-recovery/` (untrusted error output only)
 - **Lean**: The six phases unchanged, with "no red-capable command, no Phase 2". `kstack:implement` sends a bug here in place of `tdd`. `scripts/hitl-loop.template.sh` and `agents/openai.yaml` are unchanged. Our changes:
-  - **Same surface**: the headless-browser feedback loop drives the project's verify skill, which `CLAUDE.md` names, so a bug is reproduced where the user saw it (from pstack `bug-fix`). A bug in an API, a job or a CLI is reproduced through that interface, the way its caller hits it. The skill drives it itself and asks the user to reproduce only with a stated reason the surface can't reach the bug. Phase 1 starts by capturing the user's symptom there, saved under `repro/` where the verify doc puts the ticket's Evidence (named for the bug when there's no ticket), and Phase 6 drives it again into `fixed/`. A wrong-surface or inconclusive re-run is not a pass.
+  - **Same surface**: the headless-browser feedback loop drives the project's verify skill, which the verify doc names, so a bug is reproduced where the user saw it (from pstack `bug-fix`). A bug in an API, a job or a CLI is reproduced through that interface, the way its caller hits it. The skill drives it itself and asks the user to reproduce only with a stated reason the surface can't reach the bug. Phase 1 starts by capturing the user's symptom there, saved under `repro/` where the verify doc puts the ticket's Evidence (named for the bug when there's no ticket), and Phase 6 drives it again into `fixed/`. A wrong-surface or inconclusive re-run is not a pass.
   - **Perf**: a Slowdowns section, read before Phase 1, since a slowdown's first timing run is its baseline. It loads `kstack:benchmark-checklist` before that run, the same-surface repro included, so the baseline is measured the way the result will be, and vets each number with it before claiming a speedup or a regression. The target comes from the ticket or the user, or is stated beside the baseline.
   - **Performance mantras** (reference, `performance-mantras.md`, read when the bug is a slowdown, before planning the fix): try fixes in order, cheapest first, and stop at the first that meets the target. Don't do it; do it, but not again; do less; do it later; do it when the user isn't waiting; do it concurrently; do it cheaper (from pstack `perf-issue`). The walk is written to `diagnosis.md` before the first fix: each mantra up to the one tried first, with why each earlier one doesn't fit. Each attempt ends Keep or Revert, from `kstack:benchmark-checklist`'s keep-or-revert reference.
   - "Belt-and-suspenders that might help is a hypothesis, not a fix" (from pstack `bug-fix`), with the rest of its rule: every shipped line traces to runtime evidence, and what a refuted hypothesis motivated is reverted.
@@ -807,7 +807,7 @@ One `### kstack:<name>` section per skill.
 - **Sources**: pstack: `skills/why/`
 - **Lean**: Answers "why is the code like this". It keeps the code anchor (`git blame`, `git log`, `gh pr view`), one investigator per evidence category, the synthesizer, and the confidence language from its epistemics reference. Our changes:
   - Every subagent runs on the session model.
-  - The source playbooks stay. Each runs only when its MCP is connected, so the tracker and git are enough for any project. Git and `gh` always run, and so does the tracker `CLAUDE.md` names, through its CLI or its MCP.
+  - The source playbooks stay. Each runs only when its MCP is connected, so the tracker and git are enough for any project. Git and `gh` always run, and so does the tracker the tracker doc names, through its CLI or its MCP.
   - It searches only the project's own sources. Two skip reasons join Upstream's two: a connected MCP that isn't the project's, such as a personal chat account, and a caller that narrowed the ask, as `kstack:teach` does.
   - Inside a subagent it investigates inline.
   - The answer keeps the synthesizer's headings and tier tags. In bq's test run, a presenter that rewrote them into its own sections dropped every tag.

@@ -16,7 +16,7 @@ A PR body is a **briefing**: it tells a reviewer who has the diff why the change
 
 In that commit, a closing keyword (`Closes`, `Fixes`, `Resolves`) followed by `#N` closes this repo's issue N, even inside backticks or a quote. Write an issue or PR in another repo in full, as `owner/repo#N`, such as a fixture case's issue.
 
-Before you write, read the project's review doc, which `CLAUDE.md` names under review and land. It sets the title, the risk list and the important flag. Write every line with `technical-writing` and the glossary's terms. The title never takes a Conventional Commits prefix.
+Before you write, read the project's review-and-land doc. Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says. It sets the title, the risk list and the important flag. Write every line with `technical-writing` and the glossary's terms. The title never takes a Conventional Commits prefix.
 
 ## Pick the body
 
@@ -77,7 +77,7 @@ The caller says which, as the first argument. Without one, a PR whose tickets ar
 
 3. **Important.** The PR is important when any of these holds:
 
-   - the Effort's diff falls under an item of the review doc's risk list. Read the files (`gh pr diff <pr> --name-only`) and what changed in them: an additive procedure in a contract file isn't a contract change, and a major upgrade shows only in a `package.json` line;
+   - the Effort's diff falls under an item of the review-and-land doc's risk list. Read the files (`gh pr diff <pr> --name-only`) and what changed in them: an additive procedure in a contract file isn't a contract change, and a major upgrade shows only in a `package.json` line;
    - a ticket's closing comment flagged a risky area;
    - the Door is one-way.
 
@@ -140,7 +140,7 @@ The caller says which, as the first argument. Without one, a PR whose tickets ar
    - **Summary**: read [summary-views.md](summary-views.md), then pick from its menu.
    - **Evidence**: one line per How we'll verify line with its Result. Every screenshot and the recording go inside the `<details>`, embedded by upload URL. A video URL on its own line renders as a player.
    - **Merge Danger**: from step 2. A risk the hand-back confirmed gets a sentence.
-   - **Rollback**: usually "Revert the squash commit." With a migration, say what stays in the database after the revert and the forward fix for a bad migration. Name each pending contract step from step 1, such as "Contract: drop `events.old_title`", because `kstack:ship` files an issue for each one after the deploy. Add the review doc's own rollback rules, such as "fix forward only" for a pg-boss upgrade.
+   - **Rollback**: usually "Revert the squash commit." With a migration, say what stays in the database after the revert and the forward fix for a bad migration. Name each pending contract step from step 1, such as "Contract: drop `events.old_title`", because `kstack:ship` files an issue for each one after the deploy. Add the review-and-land doc's own rollback rules, such as "fix forward only" for a pg-boss upgrade.
    - **Noted in review**: every Consider and Noted finding from the closing comments, by ticket. "None" when there are none. More than five go in a `<details>`.
    - **Tickets**: every ticket, ticked, but a dropped one, which keeps its dropped line. `Closes #<effort>` stays, so the merge closes the Effort.
 

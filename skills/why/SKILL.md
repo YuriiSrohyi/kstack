@@ -49,7 +49,7 @@ Map each source to one evidence category:
 6. Error / exception tracking
 7. Product analytics warehouse
 
-Two categories are always available. **Source control** is git and `gh`. The **issue tracker** is the one the project's `CLAUDE.md` names, through its CLI (such as `gh` for GitHub Issues) or its MCP. Together they answer for any project.
+Two categories are always available. **Source control** is git and `gh`. The **issue tracker** is the one the project's tracker doc names (`${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says how to find it), through its CLI (such as `gh` for GitHub Issues) or its MCP. Together they answer for any project.
 
 The other five run only when an MCP for that category is connected. Classify each connected MCP using its name, server instructions, tool names, and resource descriptors. If an MCP could fit more than one category, choose the one matching its primary evidence. Record ambiguous cases in the coverage map. Search only the project's own sources: an MCP connected to something the project doesn't use, such as a personal chat account or another team's tracker, is skipped with that reason.
 

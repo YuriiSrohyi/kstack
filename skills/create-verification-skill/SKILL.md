@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Generate the project's `verify-<app>` skill: the scripted way an agent drives the running app the way a user does and captures the proof. `kstack:verify` and every later Verify run through it. Write it for the next agent, not for a human: it will be read cold, mid-task, by an agent that has never seen the app.
 
-The project's docs are the spec for what you write. `CLAUDE.md` names them:
+The project's docs are the spec for what you write. Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says. They are:
 
 - the **verify doc**: where the skill lives, its first journeys, the drivers, the viewports, Evidence and anything else the skill must hold;
 - the **testing doc**: the stack command and, where it names them, the health check, ports, logs and when the stack is torn down;

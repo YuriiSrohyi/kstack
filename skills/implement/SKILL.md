@@ -12,12 +12,12 @@ A **Checkpoint** is one ticket's pass on the Effort branch: Implement, Review, l
 
 ## Read first
 
-`CLAUDE.md` names the project's docs. Read these before step 1, and follow them over anything general here:
+Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says. Read these before step 1, and follow them over anything general here:
 
-- the Code rules;
+- the code rules;
 - the testing doc: the test layers, the loop's commands, the full check, and how the stack starts and reports healthy;
-- the issue tracker doc: how to read, assign, comment on and close an issue;
-- the review doc's risk list, for the flags in step 7.
+- the tracker doc: how to read, assign, comment on and close an issue;
+- the review-and-land doc's risk list, for the flags in step 7.
 
 ## Who started you
 
@@ -89,7 +89,7 @@ Read the ticket yourself, in full; the brief doesn't replace it. When you are a 
 
 In this order, every time, even when you can already see a later item will stop. The claim comes first so no second session starts on the ticket while this one checks it, and the claim and its release leave the attempt on the ticket's history. A stop here comes before any edit and names why. It's a gate, parked when unattended, except at item 1: someone else's claim is theirs, so report it and leave the ticket as it is.
 
-1. **Claim.** Read the ticket in full, as the issue tracker doc says: body, comments, labels, assignee, parent. Assigned to someone else: stop, naming who holds it. Unassigned: assign it to yourself (`gh issue edit <n> --add-assignee @me`). Already yours: this resumes an interrupted Checkpoint. State the ticket's title in the chat.
+1. **Claim.** Read the ticket in full, as the tracker doc says: body, comments, labels, assignee, parent. Assigned to someone else: stop, naming who holds it. Unassigned: assign it to yourself (`gh issue edit <n> --add-assignee @me`). Already yours: this resumes an interrupted Checkpoint. State the ticket's title in the chat.
 2. **Agent-ready.** Start the brief subagent and wait for it. With a gap, name each one and who closes it, then stop: as a gate, or parked when unattended.
 3. **Clean tree.** `git status --porcelain` must print nothing. Otherwise stop, listing the files: they're someone's work, and they would leak into this ticket's commits.
 4. **Branch.** In sub-branch mode, stay on the sub-branch: fetch, the base is `git merge-base HEAD origin/<effort branch>`, and of the list below only Parked before applies. Otherwise be on the Effort branch: on the default branch, check it out, or create it as `<effort>-<slug of the Effort's title>`. On another branch, that branch is the Effort's, unless it plainly belongs to another Effort: its PR closes another issue, or its name starts with another issue's number. Then stop, naming the branch and that issue. Then:
