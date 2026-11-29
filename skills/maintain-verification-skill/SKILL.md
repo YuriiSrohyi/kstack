@@ -133,7 +133,7 @@ For **clean** or **blocked**, make no branch and no PR.
 
 - **Outcome**: clean, changed or blocked. For blocked, what blocked it.
 - **Coverage**: one row per feature, with its Result, the drift fixed and the path of its proof note.
-- **Product bugs**: each filed item's link or path, each comment on an item that already covered one, or "none".
+- **Product bugs**: each filed item's link or path, each comment on an item that already covered one, each bug's title and body held for the dev to file, or "none".
 - **Missing journeys** added, and each `BLOCKED` feature's prerequisite.
 - **The PR** URL, or why there is none. In the Local home: the files changed in place.
 - **Not done**: every step you skipped or did differently, with why, or "none".
