@@ -80,7 +80,7 @@ Before tax.
    - **A ticket**: `k<n>-<short-name>.md` in its Effort's folder.
    - **A follow-up**: `inbox/k<n>-<short-name>.md`.
 
-It returns the id, `k<n>`, which is unique in the repo and safe in a branch name, and the file's path, which opens the item.
+It returns the id, `k<n>`, which is unique in the repo and safe in a branch name, and the file's path, which opens the item. A branch starts with the id: `k<n>-<short-name>`.
 
 ## Read
 
