@@ -61,7 +61,7 @@ Move your commits off the Effort branch, so the next ticket doesn't build on unr
 
 ### The trail
 
-A **Parked** or **Seam decided unattended** comment stays as posted: never edit or delete it. When something in it turns out wrong, post a new comment on the same ticket that starts `**Supersedes:` with the reference of the one it corrects, as Comment says, and say what changes. When that changes the question or options of a park that still has the `parked` label and no answer, post a new **Parked** comment instead, complete, with that reference under its first line: it is the latest park, so only an answer after it counts.
+A **Parked** or **Seam decided unattended** comment stays as posted: never edit or delete it. When something in it turns out wrong, post a new comment on the same ticket that starts `**Supersedes:` with the reference of the one it corrects, as Comment says, and say what changes. When that changes the question or options of a park that still has the `parked` mark, as Triage labels says, and no answer, post a new **Parked** comment instead, complete, with that reference under its first line: it is the latest park, so only an answer after it counts.
 
 ### Sent back
 
