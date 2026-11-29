@@ -195,5 +195,5 @@ What a skill reads today that no Project doc or heading holds. The issue that po
 - **`wayfinder` deletes tickets** (`skills/wayfinder/SKILL.md:126`). No tracker operation deletes an item, and the local tracker deletes nothing.
 - **The dev's own `~/.claude/CLAUDE.md`**, for the Runner and the visual tool (`skills/effort/runners.md:5`, `skills/verify/SKILL.md:120`, `skills/visuals/SKILL.md:13`, `skills/retro/SKILL.md:42`). It belongs to the dev, not the project.
 - **`retro` reads two things in the project's `CLAUDE.md`**: whether it says the plugin is a synced copy (`skills/retro/SKILL.md:102`), and how to make a worktree (`skills/retro/SKILL.md:90`).
-- **`code-review` reads `CONTRIBUTING.md`** as a standards source (`skills/code-review/SKILL.md:39`), the project's own file.
+- **`code-review` reads `CONTRIBUTING.md`** as a standards source (`skills/code-review/SKILL.md:39`), a repo file, not a Project doc.
 - **`effort` reads the project's permission deny rules** (`skills/effort/runners.md:31`, `skills/effort/unattended.md:40`), which are settings, not a doc.
