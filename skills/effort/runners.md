@@ -38,7 +38,7 @@ Load the `orchestration` skill first (`orca skills get orchestration`). This ses
   cd <worktree> && claude -p --session-id <uuid> --permission-mode <mode> <plugin-dir flag> "$(cat <prompt file>)" > <log file> 2>&1
   ```
 
-  The `<worktree>` is the Effort worktree, or for a child worktree a new one off the Effort branch: `git worktree add --no-track -b <effort branch>--<ticket> ../<repo>-<ticket> origin/<effort branch>`.
+  The `<worktree>` is the Effort worktree, or for a child worktree a new one off the Effort branch: `git worktree add --no-track -b <effort branch>--<ticket> ../<repo>-<ticket> origin/<effort branch>`. Then run `sh <root>/scripts/index.sh` from that worktree, with `<root>` the plugin folder as Plugin folder gives it. It makes the worktree's `.scratch` link, so the child's Evidence lands in the Local home, not in a folder that goes with the worktree.
 - **Session**: the uuid. **To step in**: `cd <worktree> && claude --resume <uuid>`, once the child has exited.
 - **It ends**: the background command exits, and you're re-invoked. Read its log's last lines beside the tracker.
 - **A child an earlier run started**, still live on a rerun: its exit wakes nobody, so wait on it through Bash with `run_in_background: true`: `while pgrep -f -- '[-]-(session-id|resume) <uuid>' >/dev/null; do sleep 30; done`. When that wait hits its timeout, start it again.
