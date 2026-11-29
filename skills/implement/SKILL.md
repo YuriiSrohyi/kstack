@@ -199,7 +199,7 @@ Add `### Seams decided unattended` after Flags when `tdd` decided one, and `### 
 
 Then close the ticket as done, as the tracker doc's Close says. A closed blocker blocks nothing, so the next ticket reaches the frontier. In sub-branch mode, leave it open: `kstack:effort` closes it once it has merged your sub-branch.
 
-Then, except in sub-branch mode, call the Skill tool with `kstack:pr`, passing `draft <effort>`. On the Effort's first push it opens the draft PR; after that it ticks this ticket in the PR's list.
+Then, except in sub-branch mode, call the Skill tool with `kstack:pr`, passing `draft <effort> base <base branch>`, so the PR targets the branch the Effort was cut from. On the Effort's first push it opens the draft PR; after that it ticks this ticket in the PR's list.
 
 **Done when** a Read of the ticket, as the tracker doc says, shows the comment with its attachments or its Evidence paths, and the ticket closed as done (open in sub-branch mode), and, outside sub-branch mode, `gh pr view <effort-branch> --json isDraft,body` shows the draft PR with this ticket ticked.
 
