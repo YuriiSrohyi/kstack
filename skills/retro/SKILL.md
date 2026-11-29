@@ -76,7 +76,7 @@ Show every row in one table, highest rung first, and the most severe first withi
 | # | Lesson and evidence | Category | Rung | Why not higher | Size | Change | Lands as |
 |---|---|---|---|---|---|---|---|
 
-**Lands as** is one of: a commit in `<repo>`, naming each file it changes; an issue in `<repo>`; a line in Local notes; a line in the report, for the dev to raise with the team; or a link to the open issue that tracks it.
+**Lands as** is exactly one of these five: a commit in `<repo>`, naming each file it changes; an issue in `<repo>`; a line in Local notes; a line in the report, for the dev to raise with the team; or a link to the open issue or PR that tracks it. A repo file that describes the work, such as a plan or a case, is no tracker item: the row lands in the report, and the report names that file.
 
 Below the table, give the exact text of every new kstack issue and every line for Local notes: the issue's title and body, word for word as you would file it. The dev's yes approves that text.
 
@@ -141,4 +141,4 @@ The PR waits for review and the dev's merge.
 
 ## Report
 
-Each PR's URL, each filed or linked issue, the lines written to Local notes with the file's path, the lessons for the dev to raise with the team, the declined rows, and the dropped lessons with the reason for each. End with **Not done**: every step you skipped or did differently, with why, or "none".
+Each PR's URL, each filed or linked issue, the lines written to Local notes, word for word, with the file's path, the lessons for the dev to raise with the team, the declined rows, and the dropped lessons with the reason for each. End with **Not done**: every step you skipped or did differently, with why, or "none".
