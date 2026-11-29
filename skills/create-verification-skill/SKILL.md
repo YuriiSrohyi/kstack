@@ -41,7 +41,7 @@ Then read the other three docs in full, and the code where they're silent. Answe
 - **Observe:** what evidence can be captured: screenshots, recordings, response bodies, logs, sent email, rows.
 - **Isolate:** how two instances run side by side (slots, ports, browser profiles). If they can't, the generated skill says so: refusing to double-drive a shared instance beats corrupting the dev's session.
 
-If the checkout doesn't start as-is, fix that first, or report precisely what fails: a skill written against a broken base teaches wrong steps. In the Shared home, a fix to the base is its own commit, and a line in the report. In the Local home, the repo gets no change: leave the base as it is, and report the fix it needs for the dev to make. When an irrelevant missing asset blocks startup (a static dir the API never serves, a sample config), the generated skill may create it, marked as verification scaffolding, and remove it in Cleanup.
+If the checkout doesn't start as-is, fix that first, or report precisely what fails: a skill written against a broken base teaches wrong steps. In the Shared home, a fix to the base is its own commit, on the run's branch, and a line in the report: make the branch first, as step 5 names it, so the fix goes into the PR. In the Local home, the repo gets no change: leave the base as it is, and report the fix it needs for the dev to make. When an irrelevant missing asset blocks startup (a static dir the API never serves, a sample config), the generated skill may create it, marked as verification scaffolding, and remove it in Cleanup.
 
 **Done when** each question has an answer and its source (a doc line, a file, a command's output) in your notes for the report, or is listed as asked, and the stack command's output shows the app ready.
 
@@ -102,7 +102,7 @@ Fix what fails in the generated skill, run its Cleanup after every failed attemp
 
 **Done when** `git status --porcelain` in the repo shows no file this run made, and the skill's folder and the verify doc's heading hold what steps 2 and 3 wrote.
 
-**In the Shared home**, make one commit with the skill's folder, its helper scripts and their task-runner entries, and the verify doc, on a branch made for this run: `verify/create-verify-<app>`, off the Base branch that the review-and-land doc's Merge heading names, or off the default branch when the doc is not used. Push it and open the PR into that base with `gh pr create`, with the title the doc's PR heading asks for and a body written with `kstack:technical-writing`: the skill's sections, its feature files, the live run and its Evidence. Leave the merge to the dev.
+**In the Shared home**, make one commit with the skill's folder, its helper scripts and their task-runner entries, and the verify doc, on the branch made for this run: `verify/create-verify-<app>`, off the Base branch that the review-and-land doc's Merge heading names, or off the default branch when the doc is not used. Step 1 made it when it fixed the base; otherwise make it now. Push it and open the PR into that base with `gh pr create`, with the title the doc's PR heading asks for and a body written with `kstack:technical-writing`: the skill's sections, its feature files, the live run and its Evidence. Leave the merge to the dev.
 
 **Done when** `git show --stat HEAD` lists only those files, on a branch that isn't the base branch, and the PR's URL is in your notes.
 
