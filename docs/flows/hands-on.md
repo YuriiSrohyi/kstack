@@ -57,7 +57,7 @@ Each ticket gets a fresh session, and `/kstack:implement <ticket>` runs the whol
 
 The next Checkpoint doesn't wait for CI. A red check on the draft PR gets fixed in the next Checkpoint, before that ticket closes.
 
-The Checkpoint stops for you at three kinds of gate: an action `git revert` can't undo, a new test seam, and a cause outside the ticket that blocks the work. It also stops before any edit when someone else holds the ticket's claim, the ticket isn't agent-ready, the working tree holds someone's files, or the branch belongs to another Effort, and it stops when a fix loop is still red after 2 rounds or a project command no longer runs. It goes ahead without asking on everything else.
+The Checkpoint stops for you at three kinds of gate: an action `git revert` can't undo, a new test seam, and a cause outside the ticket that blocks the work. It also stops before any edit when someone else holds the ticket's claim, the ticket isn't agent-ready, the working tree holds someone's files, or the branch belongs to another Effort, and it stops when a fix loop is still red after 2 rounds or a project command no longer runs. Review stops for you after its third Risk cycle, and drops a fix it can't land in 2 rounds to a Consider finding, as [`rules.md`](rules.md#the-eight-fixed-rules) says. The Checkpoint goes ahead without asking on everything else.
 
 ## Tail
 
