@@ -31,7 +31,7 @@ Every change lands where the next agent in this project reads it: the repo, its 
 - Then read the repo's guardrails: `CLAUDE.md`, every Project doc the index names (as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says), the coding standards, the check command itself (the `package.json` scripts or the Makefile, and the CI workflow), the lint config and the hooks. Read the testing doc's Checks when the index names a testing doc. A repo file that looks like one, such as `docs/agents/testing.md`, is only a repo file here, as `project-docs.md` says.
 - Then find where lessons land: which of the three kinds of repo in [Where a lesson lands](#where-a-lesson-lands) this one is.
 
-**Done when** the digest file exists, the chat names the kind of repo, and it lists the lessons, each with its evidence: a digest line, a commit SHA or a comment link. Every `DEV` line in the digest is accounted for: a lesson, or a plain go-ahead. A dev who picks an option the agent didn't recommend has corrected it, and that is a lesson.
+**Done when** the digest file exists, the chat names the kind of repo, and it lists the lessons, each with its evidence: a digest line, a commit SHA or a comment link. The chat names each guardrail file it read, and Not done names each one in the list above that exists and went unread. Every `DEV` line in the digest is accounted for: a lesson, or a plain go-ahead. A dev who picks an option the agent didn't recommend has corrected it, and that is a lesson.
 
 ## 2. Find candidates
 
@@ -45,7 +45,7 @@ Sort every lesson into exactly one of these categories. A lesson that fits two i
 - **No-ops**: a steering instruction that doesn't change the agent's behaviour.
 - **Information access**: the agent lacked a crucial piece of information, such as dev server logs, a database query, or read-only access to a third-party service.
 
-Then check each lesson against the repo as it is now. Drop a lesson for one of three reasons only: a commit since the session has fixed it; the repo's own guardrail caught the mistake in the session, such as a check that went red or a review that flagged it; or it cost one call that the session put right on the next. A lesson that an open issue already tracks stays, as a row that links it. When an open issue or PR already tracks it, found as the tracker doc's List and search says, the row links that issue in place of a new one. For a fault in a kstack skill outside the kstack repo, search the kstack repo's open issues, as [A lesson about a kstack skill](#a-lesson-about-a-kstack-skill) says.
+Then check each lesson against the repo as it is now. Drop a lesson for one of three reasons only: a commit since the session has fixed it; the repo's own guardrail caught the mistake in the session, such as a check that went red or a review that flagged it; or it cost a single tool call, and the session's very next tool call put it right. A slip put right later, after other calls, stays a lesson. A lesson that an open issue already tracks stays, as a row that links it. When an open issue or PR already tracks it, found as the tracker doc's List and search says, the row links that issue in place of a new one. For a fault in a kstack skill outside the kstack repo, search the kstack repo's open issues, as [A lesson about a kstack skill](#a-lesson-about-a-kstack-skill) says.
 
 **Done when** the chat lists every lesson as a candidate under exactly one category, or as dropped with its reason: the commit that fixed it, the guardrail that caught it, or the call that put it right.
 
