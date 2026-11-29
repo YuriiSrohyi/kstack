@@ -37,7 +37,7 @@ Specs, tickets and Efforts are Markdown files in the Local home, at `~/.kstack/p
 ```
 
 - **One counter per repo** numbers Efforts, tickets and follow-ups. An id is written `k12`, never `#12`, so GitHub links nothing by accident.
-- **Names are built from the id**: the folder `k12-discount-line` is also the Effort's branch name.
+- **Names are built from the id**: the folder `k12-discount-line` is also the Effort's branch name under the default Branch name pattern, `<id>-<short-name>`. Another pattern keeps the id, such as `feature/PROJ-123-k12-discount-line`.
 - **Evidence is not here.** It sits in `.scratch/verify/<ticket id>/`, as Attachments says.
 
 **File format.** One line per job at the top of the file, then the body, then the comments:
@@ -128,10 +128,10 @@ None: files have no native edges. kstack's fallback writes them in the `Blocked 
 
 ## Effort state
 
-`kstack:effort`'s `scripts/state-local.sh <effort>`. It reads the Effort's folder, in `.scratch/tracker/` or in `done/`, and the merged PRs of the Effort branch, and prints the JSON that `state.jq` reads. To print the states, hand that JSON to `state.sh`:
+`kstack:effort`'s `scripts/state-local.sh <effort> <effort branch>`. It reads the Effort's folder, in `.scratch/tracker/` or in `done/`, and the merged PRs of the Effort branch, and prints the JSON that `state.jq` reads. The branch follows the review-and-land doc's Branch name pattern; with no branch given, the script takes the folder's name, the default pattern's. To print the states, hand that JSON to `state.sh`:
 
 ```sh
-f="$(mktemp)" && sh state-local.sh k12 > "$f" && KSTACK_STATE_JSON="$f" sh state.sh k12 <effort branch>
+f="$(mktemp)" && sh state-local.sh k12 <effort branch> > "$f" && KSTACK_STATE_JSON="$f" sh state.sh k12 <effort branch>
 ```
 
 ## Attachments

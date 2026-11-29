@@ -12,7 +12,7 @@ You are the **orchestrator** of one Effort. You own the Effort, never the code: 
 ## Terms
 
 - **The Effort**: one branch and one PR. It's a spec with its tickets as children, or a single issue when Spec was skipped.
-- **Ids**: `<effort>` and `<ticket>` are ids as the tracker doc's Create returns them, such as `12` on GitHub Issues or `k12` on local files. Commands, branch names and paths take them as they are; text on GitHub Issues writes `#12`, so GitHub links it.
+- **Ids**: `<effort>` and `<ticket>` are ids as the tracker doc's Create returns them, such as `12` on GitHub Issues or `k12` on local files. Commands, branch names and paths take them as they are, so drop a leading `#` from an id you're handed, such as `#12` from an older park's Resume line; text on GitHub Issues writes `#12`, so GitHub links it.
 - **Tickets**: the Effort's children, as the tracker doc's Children says. A single-issue Effort is its own only ticket.
 - **The Effort branch**: the branch its PR comes from, named as the review-and-land doc's PR line "Branch name" says: by default `<id>-<short-name>`, the Effort's id and a slug of its title, and a pattern such as `feature/PROJ-123-<id>-<short-name>` keeps its other parts as written. A title can change between runs, so the branch is found by the id, as Baseline says. **The base branch**: the review-and-land doc's Merge line "Base branch", by default the repo's default branch. **The Effort worktree**: the one this session runs in.
 - **A Checkpoint**: one ticket's pass, run by `/kstack:implement` in a **child** session started through the Runner.
@@ -26,7 +26,7 @@ You are the **orchestrator** of one Effort. You own the Effort, never the code: 
 
 Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says. Read these before step 1, and follow them over anything general here:
 
-- the tracker doc: its operations Read, Edit, Children, Blocking, Claim, Comment, Close, Triage labels, Effort state, PR link, and List and search. Each step below names the operation it runs: run it as the doc's heading says. On "None" under an optional heading, use the fallback the step gives, and name it in the report;
+- the tracker doc: its operations Read, Edit, Children, Blocking, Claim, Comment, Close, Triage labels, Effort state, PR link, Shareable link, and List and search. Each step below names the operation it runs: run it as the doc's heading says. On "None" under an optional heading, use the fallback the step gives, and name it in the report;
 - the testing doc: the full check, how the stack starts and stops, and the cap, as its Local stack's "Parallel cap" line;
 - the review-and-land doc: its PR line "Branch name" and its Merge line "Base branch".
 
@@ -36,7 +36,7 @@ Run every project command, such as the full check or a stack's start, as `${CLAU
 
 ## State
 
-The tracker and the pushed branches are the whole state, so a rerun of `/kstack:effort <effort>` picks up where the last run stopped. Keep nothing anywhere else. Read it with the command the tracker doc's Effort state gives, in the Effort worktree, with each script it names at `${CLAUDE_SKILL_DIR}/scripts/<script>`: `state.sh <effort> <effort branch>` for GitHub Issues, and `state-local.sh` handing its JSON to `state.sh` for local files. Below, `state.sh <effort> <effort branch>` stands for that command.
+The tracker and the pushed branches are the whole state, so a rerun of `/kstack:effort <effort>` picks up where the last run stopped. Keep nothing anywhere else. Read it with the command the tracker doc's Effort state gives, in the Effort worktree, with each script it names at `${CLAUDE_SKILL_DIR}/scripts/<script>`: `state.sh <effort> <effort branch>` for GitHub Issues, and `state-local.sh <effort> <effort branch>` handing its JSON to `state.sh` for local files. Below, `state.sh <effort> <effort branch>` stands for that command.
 
 It prints one state per ticket, from the last of the run's comments on it and from what's pushed; step 5's table says what each state needs. Without the branch, it reads the tracker alone. Whether a session is alive is the Runner's to say (runners.md). When Effort state says "None", read each ticket by hand, as Read and Children say, and give it the state `${CLAUDE_SKILL_DIR}/scripts/state.jq` would: the last of the run's markers on it, defined at the top of that file, beside its state, its claim, its blockers and its `parked` mark. Name the fallback in the report.
 
@@ -102,7 +102,7 @@ Only an **unhedged yes** counts: "yes", "go", "run it". "Looks fine I guess", "s
 
    A resumed ticket goes back on the frontier, and its child's prompt names the answer. A resumed Effort goes on from the step it parked at, following the answer. An Effort parked as "tickets parked" resumes once any of its tickets does. A park with no answer stays as it is, with nothing new posted. A dev running `/kstack:effort` attended on a parked Effort is here: put its question to them in the chat, post their answer on the Effort as a comment, then resume it as above.
 
-**Done when** every ticket is `dropped`; or the tree is clean and HEAD is the Effort branch, not detached, with `@{u}` set, or a live child holds both; and `state.sh`'s output is in the chat, with each `started` ticket marked live or gone.
+**Done when** every ticket is `dropped`; or the tree is clean and HEAD is the Effort branch, not detached, with `@{u}` set, or a live child holds both; and `state.sh`'s output is in the chat as it printed, with each `started` ticket marked live or gone.
 
 ### 4. Tickets
 
@@ -128,10 +128,10 @@ Rows 2 to 7 take a ticket only once its session is gone. When a pass first shows
 | 6 | `ready`, the Effort worktree free, and no gate of the run's own open | Merge back |
 | 7 | `started`, the run not stopping | Start one fresh child on the same ticket and worktree. Gone again in this run: the run **stops**. |
 | 8 | `frontier`, a free slot, the Effort worktree free, no ticket `ready`, `landed`, `sent-back` or `closed-early`, no gate open, the Effort not closed under the run, the run not stopping | Start a Checkpoint |
-| 9 | Every ticket `closed` or `dropped`, the Effort not closed under the run, nothing live | With one `closed` or more: when `state.sh` says a `dropped` ticket's work is in the Effort branch, ask first, as a gate of the run's own, unless an answer on the Effort issue posted after that ticket closed settles it, the latest winning: Read gives the close time, and where it gives none, as on local files, take the time of the ticket's last comment: ship it with that work in, or the run **stops**, so the dev reverts it on the Effort branch and then answers "ship it" on the Effort issue. Unattended, an answer to revert parks the Effort again with the same question. Then tick any the PR's list lacks (`kstack:pr draft <effort> base <base branch>`), and step 6. With none, the Effort was **dropped**: stop the Effort worktree's stack if it's up. The run ends here, without step 6. Go to Report. |
+| 9 | Every ticket `closed` or `dropped`, the Effort not closed under the run, nothing live | With one `closed` or more: when `state.sh` says a `dropped` ticket's work is in the Effort branch, ask first, as a gate of the run's own, unless an answer on the Effort issue posted after that ticket closed settles it, the latest winning: as Read gives the close time; where it gives none, as on local files, no answer settles it: ship it with that work in, or the run **stops**, so the dev reverts it on the Effort branch and then answers "ship it" on the Effort issue. Unattended, an answer to revert parks the Effort again with the same question. Then tick any the PR's list lacks (`kstack:pr draft <effort> base <base branch>`), and step 6. With none, the Effort was **dropped**: stop the Effort worktree's stack if it's up. The run ends here, without step 6. Go to Report. |
 | 10 | Nothing live, no gate open, and a ticket still open, `parked` or `answered` with the run not stopping, or the Effort closed under the run | The run **stops** |
 
-- **Free**: no live session but yours works in the Effort worktree, and no `started` or `asking` ticket's worktree is this one. A child there owns the files and git: leave both alone until it ends.
+- **Free**: no live session but yours works in the Effort worktree, no `started` or `asking` ticket's worktree is this one, and `git status --porcelain` there prints nothing. A child there owns the files and git: leave both alone until it ends. Files left with no live session, such as a Checkpoint that parked with work in no commit, are a gate of the run's own: ask the dev, naming the worktree and the files.
 - **Stops**: the rows that say "not stopping" are out, and the others carry on until nothing is live. Then send a push notification and report to the dev: what stopped it, and each park with its reference and question. The dev answers on the ticket, or on the Effort issue for a gate of the run's own, and runs `/kstack:effort <effort>` again. Where the tracker doc's Shareable link says "None", as on local files, the dev answers at the desk: give each park's file path, since no phone can open it.
 - **A gate is open** from the question to the answer passed on. **The run's own** are the ones no child asked, such as a check that couldn't run.
 - **No row** takes `theirs` (someone else's), `claimed` (held by the dev with no session of yours), `answered` (the next Resume takes it) or `blocked`. Name the first two in the report.
@@ -192,6 +192,8 @@ Not for a dropped Effort. Call the Skill tool with `kstack:ship`, passing `<effo
 **Done when** `kstack:ship` has reported, with Land's record on the merged PR, or it stopped for the dev, saying where.
 
 ## Report
+
+Whenever the run ends, whether at the tail's end, at a stop for the dev such as `kstack:ship`'s merge question or a park, or dropped, end your turn with the Report as your reply. A stop's question goes first, word for word, and the rest follows it:
 
 - The Effort, its route, its PR.
 - Each Checkpoint line, in the order they ended.

@@ -1,18 +1,20 @@
 #!/bin/sh
 # Prints the JSON that state.jq reads, in the shape of state.sh's GraphQL answer, for an Effort on the local
-# tracker. Usage: state-local.sh <effort>, such as k12. Run it in a worktree whose .scratch links to the
+# tracker. Usage: state-local.sh <effort> [<effort branch>], such as k12. The branch defaults to the folder's
+# name, the default Branch name pattern; pass it when the review-and-land doc names another pattern. Run it in a worktree whose .scratch links to the
 # Local home. To print the states, hand the JSON to state.sh:
-#   f="$(mktemp)" && sh state-local.sh k12 > "$f" && KSTACK_STATE_JSON="$f" sh state.sh k12 <effort branch>
+#   f="$(mktemp)" && sh state-local.sh k12 <effort branch> > "$f" && KSTACK_STATE_JSON="$f" sh state.sh k12 <effort branch>
 # The Effort is its folder in .scratch/tracker/ or in done/, and its tickets are the k*.md files beside
 # spec.md. Where the files and GitHub differ:
 # - Every claim is this dev's, as on GitHub, where the run and the dev share one login. No ticket reads theirs.
 # - Comment times are local, and so is the Effort PR's merge time here, so the two compare.
 # - The files keep no reopen. Every ticket is closed before its Effort's PR merges, so an item that is open
 #   after that merge reads as reopened: its comments from before it are history, unless it's parked.
-# - The merged PRs are the Effort branch's, the folder's name, since no PR closes a file.
+# - The merged PRs are the Effort branch's, since no PR closes a file.
 # - Each item gives its last 100 comments, as the GraphQL query does.
 set -eu
-effort="${1:?usage: state-local.sh <effort, such as k12>}"
+effort="${1:?usage: state-local.sh <effort, such as k12> [<effort branch>]}"
+branch="${2:-}"
 case "$effort" in k | k*[!0-9]* | [!k]*) echo "not an id such as k12: $effort" >&2; exit 2 ;; esac
 tracker="$(git rev-parse --show-toplevel)/.scratch/tracker"
 
@@ -24,8 +26,9 @@ for d in "$tracker/$effort"-* "$tracker/done/$effort"-*; do
 done
 [ -n "$folder" ] || { echo "no folder for $effort in $tracker or its done/" >&2; exit 1; }
 
-prs="$(gh pr list --head "${folder##*/}" --state merged --json mergedAt --limit 100)" ||
-  { echo "gh pr list failed for the branch ${folder##*/}" >&2; exit 1; }
+branch="${branch:-${folder##*/}}"
+prs="$(gh pr list --head "$branch" --state merged --json mergedAt --limit 100)" ||
+  { echo "gh pr list failed for the branch $branch" >&2; exit 1; }
 merged="$(printf '%s' "$prs" | jq -c '[.[] | {state: "MERGED", mergedAt: (.mergedAt | fromdateiso8601 | strflocaltime("%Y-%m-%dT%H:%M:%S"))}]')"
 landed="$(printf '%s' "$merged" | jq -r '[.[].mergedAt] | max // ""')"
 # Each item's State: line, by id, for the Blocked by: lines. An Effort's is its spec.md's.
