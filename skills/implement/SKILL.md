@@ -16,7 +16,7 @@ Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-
 
 - the code rules;
 - the testing doc: the test layers, the loop's commands, the full check, and how the stack starts and reports healthy;
-- the tracker doc: its operations Read, Claim, Comment, Attachments, Close and Triage labels. Each step below names the operation it runs: run it as the doc's heading says. On "None" under an optional heading, such as Attachments, use the fallback the step gives, and name it in the report;
+- the tracker doc: its operations Read, Claim, Comment, Attachments, Close, Triage labels, Blocking, PR link and Follow-ups. Each step below names the operation it runs: run it as the doc's heading says. On "None" under an optional heading, such as Attachments, use the fallback the step gives, and name it in the report;
 - the review-and-land doc: its Risk list, for the flags in step 7, and its PR and Merge headings, for the Effort branch's name and the base branch.
 
 Run every project command, such as the full check or the stack's start, as `${CLAUDE_PLUGIN_ROOT}/references/project-commands.md` says: the heading is the source, a command that is missing or no longer runs goes to the dev, and every commit and push goes through the project's hooks.
