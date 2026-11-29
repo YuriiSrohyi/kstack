@@ -56,7 +56,7 @@ How to read a row:
 | `triage` | Testing doc | Local stack | a bug report | starting the worktree's stack |
 | `triage` | Testing doc | Checks | a PR | running the relevant tests or commands |
 | `triage` | Review-and-land doc | PR, Merge | a rejected enhancement | opening the PR that records it as out of scope |
-| `wayfinder` | Tracker doc | Wayfinding operations, Create, Read, Edit, Children, Blocking, List and search | always | the map, its child tickets and the frontier |
+| `wayfinder` | Tracker doc | Wayfinding operations, Create, Read, Edit, Children | always | the map, its child tickets and the frontier |
 | `wayfinder` | Tracker doc | Claim, Comment, Close | working through the map | claiming and resolving a ticket |
 | `wayfinder` | Review-and-land doc | PR | a research ticket | its `research/<name>` branch |
 | `implement` | Local notes | the whole doc | always | the code rules |
