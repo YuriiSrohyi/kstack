@@ -184,7 +184,6 @@ What a skill reads today that no Project doc or heading holds. The issue that po
 
 - **`agent-ready`'s "project's rule for new seams"**, which a run with no dev to ask follows (`skills/agent-ready/SKILL.md:31`). No shaped doc has a heading for it.
 - **`effort` reads "the Flows doc"** (`skills/effort/SKILL.md:30`). It isn't a Project doc: the Flow docs are for people, and [Port kstack:effort](https://github.com/YuriiSrohyi/kstack/issues/29) drops the line.
-- **`implement` reads "the Hands-on Flow"** (`skills/implement/SKILL.md:150`), the same kind of read as `effort`'s.
 - **`triage` reads `.out-of-scope/*.md`** (`skills/triage/SKILL.md:75`), its own record, not a Project doc.
 - **`bro` and `domain-modeling` read `GLOSSARY-MAP.md`** (`skills/bro/SKILL.md:11`, `skills/domain-modeling/SKILL.md:24`), which has no line in the index.
 - **`code-review` reads spec files** under `docs/`, `specs/` or `.scratch/` (`skills/code-review/SKILL.md:31`).
