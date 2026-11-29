@@ -134,7 +134,7 @@ How to read a row:
 | `ketchup` | Tracker doc | Read | always | the current state of each issue |
 | `prototype` | Tracker doc | Comment | a prototype for an issue | the pointer to the prototype's branch |
 | `prototype` | Review-and-land doc | Merge | always | the default branch the prototype stays out of |
-| `blast-radius` | Tracker doc | Read, PR link | always | the PR's ticket |
+| `blast-radius` | Tracker doc | Read, PR link | always | the PR's Effort |
 | `blast-radius` | Dependencies doc | Pins | always | the pinned version of a library the change calls |
 | `blast-radius` | Review-and-land doc | Merge | always | the merge method, for whether a revert undoes the change |
 | `source-driven-development` | Dependencies doc | Pins | always | the exact version the lockfile pins |

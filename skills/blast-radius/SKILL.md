@@ -27,7 +27,7 @@ Rung 4 is usually one small script that imports the same library the app ships a
 
 ## Steps
 
-1. **Read the change.** The diff, the symbols it adds, changes, and deletes, and what it now does differently, including the part the diff doesn't spell out. Pull the PR and its commits with `gh pr view` and `git log`, and its ticket as the tracker doc's Read says: the PR names it on its Effort line, as PR link says. Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says.
+1. **Read the change.** The diff, the symbols it adds, changes, and deletes, and what it now does differently, including the part the diff doesn't spell out. Pull the PR and its commits with `gh pr view` and `git log`, and its Effort as the tracker doc's Read says: the PR names it on its Effort line, as PR link says. Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says.
 
    **Done when** you can write the hand-back's What it does, the non-obvious part included.
 
