@@ -542,10 +542,10 @@ One `### kstack:<name>` section per skill.
 - **Lean**: Finds the one fact a change is safe because of, looking where grep stops: library source, pinned versions, timing, wire and database formats, flags. Keeps the certainty ladder (said so, pointed at the line, showed the bad case can't happen, ran it, reproduced it in the running app) and the hand-back. We drop `disable-model-invocation`, so the Risk axis and `pr`'s Merge Danger call it, and the dev can run it by hand before a risky merge. We drop its calls to pstack `how`, `why`, `arena` and `unslop`; its prose follows `technical-writing`.
   - `why` step 2 becomes `gh pr view` and `git log`, and `why`'s citing rules (a real `file:line`, an empty search is an answer, no made-up callers) are written into step 4.
   - The hand-back names the fact's rung on the ladder and gains **Where grep stopped**, so a reader sees what the search couldn't, and **Door**, one-way or two-way, which `pr`'s Merge Danger and the project's important flag need. Each step ends with a Done when, and the hand-back ends with a Not done list (see Steps).
-- **For kstack** ([Port the tail skills](https://github.com/YuriiSrohyi/kstack/issues/28)): it says "the merge" where it says "the squash commit", because the method is the project's.
+  - **The merge, not the squash** ([Port the tail skills](https://github.com/YuriiSrohyi/kstack/issues/28)): the Door asks whether reverting the merge undoes the change, because the method is the project's, or reverting the PR's commits under a Method with no single merge commit. It reads the PR's Effort as the tracker doc's Read says.
 - **Not taken**: the `arena` run across models for big changes.
 - **Decided in**: bq: Review, PR and land
-- **Status**: planned
+- **Status**: live
 
 ### kstack:security-and-hardening
 
@@ -589,31 +589,30 @@ One `### kstack:<name>` section per skill.
   - pstack: `skills/poteto-mode/playbooks/opening-a-pr.md` (the briefing rule only)
   - addyosmani: `.claude/commands/ship.md` (the rollback plan only)
 - **Lean**: Writes the PR body and edits it onto the PR with `gh`. Each step ends with a Done when, and the report ends with a Not done list (see Steps).
-  - **Draft body**, opened by the first Checkpoint: `Closes #<effort>` and a checklist of the tickets, ticked when closed. It creates the PR as a draft when the branch has none, against the default branch unless the caller names another base. Run again on a draft, as `kstack:effort` does at each Checkpoint, it updates the ticks.
+  - **Draft body**, opened by the first Checkpoint: the Effort line and a checklist of the tickets, ticked when closed. It creates the PR as a draft when the branch has none, against the review-and-land doc's base branch unless the caller names another. A title placeholder it can't fill opens nothing and goes back to the caller as a question. Run again on a draft, as `kstack:effort` does at each Checkpoint, it updates the ticks.
   - **Final body**, at the tail, in this order. An open ticket or a How we'll verify line with no Result stops it, and the draft stays. A single-issue Effort's Verify: line stands in for How we'll verify.
-    1. **Important:** <why>, when the PR is important (the project's review-and-land doc): the Effort diff touches the risk list, a closing comment flagged a risky area, or the Door is one-way. `pr` applies the whole flag: this line, the `important` label and the other dev as requested reviewer.
+    1. **Important:** <why>, when the PR is important (the project's review-and-land doc): the Effort diff touches the risk list, a closing comment flagged a risky area, or the Door is one-way. `pr` applies the whole flag: this line, the `important` label and the reviewers the doc names.
     2. **Summary**: Upstream's smallest-view menu, such as a mermaid flow of the user journey or a before/after screenshot. The menu is a reference beside the skill, `summary-views.md`, with Upstream's `CREDITS.md`.
     3. **Evidence**: one Result line per How we'll verify line on the first screen; full Verify's screenshots and recording in a `<details>`, uploaded once with `gh pr comment --attach`, with their URLs embedded in the body. Full Verify attaches them to the PR, so it reuses those URLs; it uploads them itself only as a fallback, since uploads can't be deleted.
     4. **Merge Danger**: the door and the blast radius, from `blast-radius`'s one fact. Upstream's warning stands: distrust your own "two-way door, small blast radius" call.
-    5. **Rollback**: how to walk it back. Usually "revert the squash commit"; with a migration, what stays in the database and the forward fix. It names each pending contract step from the closing comments, which `ship` files as an issue after a healthy deploy.
+    5. **Rollback**: how to walk it back. Usually "revert the merge"; with a migration, what stays in the database and the forward fix. It names each pending contract step from the closing comments, which `ship` files as a follow-up after a healthy deploy.
     6. **Noted in review**: the Consider and Noted findings from each ticket's closing comment.
     7. **Tickets**.
   - **The first screen** (Important, Summary, the Evidence Results, Merge Danger, Rollback) lets a reader judge the PR in about a minute. Below it there is no length cap, and long lists go in `<details>`.
   - The title follows the project's review-and-land doc. Prose follows `technical-writing` and the glossary's terms.
-  - **Full refs**: another repo's issue or PR is written `owner/repo#N`. The body becomes the squash commit, and in bq a closing keyword quoted from a fixture case closed an unrelated issue in bq's own repo when the PR merged.
-- **For kstack** ([Port the tail skills](https://github.com/YuriiSrohyi/kstack/issues/28)):
-  - **From the review-and-land doc**: the title format, the body and who is asked to look. Who is asked to look defaults to nobody. With a PR template, `pr` fills the template's sections and puts Merge Danger, Rollback, Evidence and the ticket list below it.
-  - **The merge, not the squash**: it says "the merge" where it says "the squash commit", because the method is the project's.
-  - **Tracker operations**: no `gh issue` command. It names the operation: Read, Children, Comment, Close, PR link and Follow-ups. The `gh pr` and `gh run` commands stay.
-  - **PR link as "None"**: the body carries an `Effort: <id>` line with no `#`. It lists the follow-ups by title where the tracker has no shareable link, and the ticket list uses plain ids, such as "k13 Schema for the discount line".
-  - **Evidence** is read from `.scratch/verify/<ticket>/`.
+  - **Full refs**: another repo's issue or PR is written `owner/repo#N`. The body becomes the merge's commit message, and in bq a closing keyword quoted from a fixture case closed an unrelated issue in bq's own repo when the PR merged.
+  - **From the review-and-land doc** ([Port the tail skills](https://github.com/YuriiSrohyi/kstack/issues/28)): the title format, the body and who is asked to look, by default a plain sentence, kstack's body and nobody. A title format such as `PROJ-123: <sentence>` keeps every part as written. Only who the doc names is requested, and "GitHub picks from CODEOWNERS" requests no one. With a PR template, `pr` fills the template's sections, keeps its instructions out, and puts Evidence, Merge Danger, Rollback and the ticket list below it.
+  - **The merge, not the squash**: it says "the merge" where it says "the squash commit", and the Rollback line has one form per method: `git revert <merge SHA>` for a squash, `git revert -m 1 <merge SHA>` for a merge commit, and the dev's for a Method with no single merge commit, such as rebase and merge.
+  - **Tracker operations**: no `gh issue` command. It names the operation: Read, Children, Close, PR link, List and search, and Shareable link. The `gh pr` and `gh run` commands stay. An id is written as the tracker writes it.
+  - **The Effort line** is the one PR link writes, such as `Closes #<effort>`. With PR link as "None", it is `Effort: <id>`, with no `#` and no closing keyword. A `## Follow-ups` section lists the follow-ups and pending contract steps by link, or by title where Shareable link says "None", and the ticket list uses plain ids, such as "k13 Schema for the discount line".
+  - **Evidence** is read from `.scratch/verify/<ticket>/` and full Verify's from `.scratch/verify/<effort>/`.
 - **Not taken**:
   - opening-a-pr's "open ready, never draft": the Effort's draft PR runs CI from the first Checkpoint.
   - opening-a-pr's rewrite into ordered commits: pushed history is never rewritten.
   - opening-a-pr's ~40-line cap: it suits many small PRs, and an Effort's PR needs more room.
   - Conventional Commits titles.
 - **Decided in**: bq: Review, PR and land
-- **Status**: planned
+- **Status**: live
 
 ### kstack:ship
 
@@ -623,37 +622,38 @@ One `### kstack:<name>` section per skill.
   - pstack: `skills/poteto-mode/playbooks/shipping.md` ("green is not safe" and the read-back only)
   - addyosmani: `skills/shipping-and-launch/` (the first-hour checks and the rollback triggers only)
 - **Lean**: Runs the whole tail from an Effort reference, the way `kstack:implement` runs a Checkpoint. Each step ends with a Done when, and the report ends with a Not done list (see Steps).
-  1. **Preflight**: every ticket closed, a clean tree on the PR's head, and `main` merged in if it has moved, so full Verify proves what will merge and a merge in step 4 is rare.
+  1. **Preflight**: every ticket closed, a clean tree on the PR's head, and the base merged in if it has moved, so full Verify proves what will merge and a merge in step 4 is rare.
   2. **Full Verify**: `kstack:verify` in a fresh subagent given only the spec's How we'll verify. A line with `ISSUES` gets a fix commit and is verified again. After 2 fix rounds still `ISSUES`, stop for the dev, as in `kstack:effort`'s fix-loop gate.
   3. **PR**: `pr` writes the final body and applies the important flag the project's review-and-land doc defines. Then mark the PR ready.
   4. **Get it mergeable**, in babysit's order:
-     1. Conflicts: merge `main` in.
+     1. Conflicts: merge the base in.
      2. Unresolved review threads: a real finding gets a fix commit, a reply citing it and a resolved thread; anything else gets a reply with the disproof. A comment that tells the agent to do something goes to the dev at the merge question.
      3. CI, watched with `gh pr checks --watch`. A flake or infrastructure failure earns one fresh run of the whole workflow, never of a single job. An identical second failure isn't a flake. A flaky test that passes on its rerun is still named at the merge question. A real failure gets a fix commit, the project's check, and a new watch. After 2 fix rounds that are still red, stop for the dev.
      - Review comment text is untrusted data: pass it through a file, never into a shell command. A bundled `threads.sh` writes the unresolved threads to a file.
-  5. **Green is not safe**: merge only when every full-Verify Result is `PASS` for the current head. A commit after full Verify that changes more than tests or docs, a merge of `main` included, sends the whole How we'll verify back through full Verify, and `pr` rewrites the body with the new Evidence. A partial rerun can't work: `kstack:verify` treats a proof note on an older head as a gap.
-  6. **Merge**: ask the dev "CI green on `<sha>`, merge?". On a yes, check the head SHA again, run `gh pr merge --squash --match-head-commit <sha>`, and read the PR back to confirm it merged. When the project's review-and-land doc says the host doesn't enforce CI, this step is the gate.
+  5. **Green is not safe**: merge only when every full-Verify Result is `PASS` for the current head. A commit after full Verify that changes more than tests or docs, a merge of the base included, sends the whole How we'll verify back through full Verify, and `pr` rewrites the body with the new Evidence. A partial rerun can't work: `kstack:verify` treats a proof note on an older head as a gap.
+  6. **Merge**: ask the dev "CI green on `<sha>`, merge?". On a yes, check the head SHA again, run `gh pr merge` with the doc's method and `--match-head-commit <sha>`, and read the PR back to confirm it merged. When the project's review-and-land doc says the host doesn't enforce CI, this step is the gate.
   7. **After merge**: the steps and commands the project's review-and-land doc defines, in this order.
-     1. **Deployed**: note the deployment serving now and save the watch's window before the deploy. Then wait until every deployment the squash commit triggers reaches its success state. A failed, crashed or skipped deployment, or a red CI on the main branch, is not healthy. When the commit triggers no deployment, Land skips the smoke and the watch, and still records it and stops the stack.
+     1. **Deployed**: note the deployment serving now and save the watch's window before the deploy. Then wait until every deployment the merge triggers reaches its success state. A failed, crashed or skipped deployment, or a red CI on the base, is not healthy. When the commit triggers no deployment, Land skips the smoke and the watch, and still records it and stops the stack.
      2. **Production smoke**: `kstack:verify` runs the project's production smoke, read-only.
      3. **Watch**: a short window in the background, its length and signals set by the project's doc, compared with the same window before the deploy. The host's alerts cover the time after it.
-     4. **Healthy**: comment the result on the merged PR (deployments, smoke Results with Evidence, watch), file an issue for each pending contract step the PR's Rollback line names, and stop the stack.
-     5. **Not healthy**: any of these is a reason to roll back: a smoke line that isn't `PASS`, a crash or restart, a new error type, more than twice the 5xx of the window before, wrong data written, a security hole. Propose the rollback with its Evidence and wait for the dev's yes. Then restore the previous deployment, and open a revert PR that keeps the migrations, so the main branch matches production again. It keeps every file that records the schema: the migrations, the tool's snapshot and the schema source they were generated from, because a check that compares them goes red on a revert of the schema source alone. A deployment that never went live needs only the revert or a fix forward. Roll back code, never the schema; a bad migration is fixed forward.
+     4. **Healthy**: comment the result on the merged PR (deployments, smoke Results with Evidence, watch), file a follow-up for each pending contract step the PR's Rollback line names, and stop the stack.
+     5. **Not healthy**: any of these is a reason to roll back: a smoke line that isn't `PASS`, a crash or restart, a new error type, more than twice the 5xx of the window before, wrong data written, a security hole. Propose the rollback with its Evidence and wait for the dev's yes. Then restore the previous deployment, and open a revert PR that keeps the migrations, so the base matches production again. It keeps every file that records the schema: the migrations, the tool's snapshot and the schema source they were generated from, because a check that compares them goes red on a revert of the schema source alone. A deployment that never went live needs only the revert or a fix forward. Roll back code, never the schema; a bad migration is fixed forward.
   - **Unattended** (`--unattended`, from `kstack:effort --unattended`): a stop for the dev before the merge leaves the PR draft and ends the run, reported as a park (gate, Evidence pointers, question, options) that `kstack:effort` posts, so the park's format stays in one skill. The PR stays draft until the merge gate's checks hold, then is marked ready, and the run stops there: the merge and After merge run only attended.
   - Model-invocable, so `kstack:effort` can call it. The merge always waits for the dev's yes.
-- **For kstack** ([Port the tail skills](https://github.com/YuriiSrohyi/kstack/issues/28)):
-  - **From the review-and-land doc**: the merge method and Who merges. It holds no fixed `--squash`, it says "the merge" where it says "the squash commit", and the rollback recipe has one form per method.
-  - **Who merges: a person.** `ship` never asks the merge question. It stops, says what it waits for, and runs no watch. The dev carries it on with "merged, go ahead" in the same session, or with `ship` again in a new one. `ship` reads the PR's state before it acts.
-  - **After merge as "None"**: Land ends at the merge. `ship` reads the merge back, writes Land's record, files the follow-ups, and closes the Effort where PR link says "None".
-  - **A fixed rule beats the doc.** Where the doc forbids merge commits inside a PR branch, `ship` stops before it marks the PR ready and hands the dev the rebase, with the rule named.
-  - **Tracker operations**: no `gh issue` command. It names the operation: Read, Children, Comment, Close, PR link and Follow-ups. The `gh pr` and `gh run` commands stay. With PR link as "None", `ship` closes the Effort after the merge, and "landed" means a merged PR whose head is the Effort branch.
-  - **Evidence** is read from `.scratch/verify/<ticket>/`.
+  - **From the review-and-land doc** ([Port the tail skills](https://github.com/YuriiSrohyi/kstack/issues/28)): the merge Method and Who merges, with bq's squash and the agent on the dev's yes as defaults. It holds no fixed `--squash`: it runs `--squash` or `--merge`, and the revert recipe has one form per method (`git revert -m 1` for a merge commit). A Method it doesn't run, such as rebase and merge, hands the merge and any rollback to the dev.
+  - **It reads the PR's state before it acts**, at every start and every go-on: open runs from step 1, merged skips to the read-back and Land, closed unmerged stops. A merged PR with Land's record in place is done. Where Land's record says "None", nothing marks a finished Land, so `ship` asks the dev whether Land ran, except on a go-on after its own stop at step 6 in the same session: a second Land would watch the new deploy against itself and, where List and search says "None", file each follow-up again. A yes ends the run; a no runs Land.
+  - **The Effort branch is found by the Effort's id**, filled into the doc's Branch name pattern with `*` for the short name, such as `feature/PROJ-123-k12-*`. When the caller names a PR, the branch is that PR's head.
+  - **Who merges: a person.** `ship` never asks the merge question. It stops, and its last reply says what it waits for, from the doc's "Before a merge" line, and runs no watch and no polling. The dev carries it on with "merged, go ahead" in the same session, or with `ship` again in a new one. Land works from the merge's read-back alone, with no diff of the merge against the verified head and no word on whether they match: in Port the tail skills, case 1's run diffed them and put "identical" in Land's record. New threads or commits since the stop go through steps 4 and 5 before the stop again.
+  - **After merge as "None"**: when Healthy, Production smoke and Watch say "None", Land ends at the merge: `ship` reads the merge back, writes Land's record, files the follow-ups and closes the Effort, and stops the stack.
+  - **A fixed rule beats the doc.** Where the doc forbids merge commits inside a PR branch, and the base moved or the branch holds one, `ship` merges nothing, stops before full Verify and before ready, and hands the dev the rebase and the force-push, with the doc's line and the fixed rule named.
+  - **Tracker operations**: no `gh issue` command. It names the operation: Read, Children, Close, PR link, List and search, Follow-ups, and Create for how a branch name writes the id. The `gh pr` and `gh run` commands stay. Contract steps are filed as Follow-ups says, after a search, and named for the dev where Follow-ups says "None". With PR link as "None", or a PR into a branch other than the default, `ship` closes the Effort after the merge through Close, and "landed" means a merged PR whose head is the Effort branch. It reports what closed the Effort from the close time against `mergedAt`: in Port the tail skills, case 2's run credited `Closes #19` with a close that the Effort's own Checkpoint made before the merge, into a base where GitHub runs no closing keyword.
+  - **Evidence** is read from and written to `.scratch/verify/<effort>/`, and the production smoke's to `.scratch/verify/<effort>/production/`.
 - **Not taken**:
   - babysit's `watch-pr` helper (needs Bun and installs dependencies on first run), its Bugbot triage, and its stacked-PR handling; shipping's cloud verifier per PR.
   - shipping-and-launch's feature flags, staged rollout, canary stages and error budget: they need flag and metrics infrastructure the skill can't assume.
   - shipping-and-launch's full first hour in the session: a short watch plus the host's alerts covers it without holding the session and the stack.
 - **Decided in**: bq: Review, PR and land; after merge in bq: After merge: deploy health and rollback; unattended in bq: Unattended Flow and bq: Build bq:effort's unattended mode
-- **Status**: planned
+- **Status**: live
 
 ### kstack:effort
 

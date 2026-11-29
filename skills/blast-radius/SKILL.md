@@ -27,7 +27,7 @@ Rung 4 is usually one small script that imports the same library the app ships a
 
 ## Steps
 
-1. **Read the change.** The diff, the symbols it adds, changes, and deletes, and what it now does differently, including the part the diff doesn't spell out. Pull the PR, its ticket and the commits with `gh pr view` and `git log`.
+1. **Read the change.** The diff, the symbols it adds, changes, and deletes, and what it now does differently, including the part the diff doesn't spell out. Pull the PR and its commits with `gh pr view` and `git log`, and its Effort as the tracker doc's Read says: the PR names it on its Effort line, as PR link says. Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says, and read the review-and-land doc's Merge Method, by default squash, for the Door.
 
    **Done when** you can write the hand-back's What it does, the non-obvious part included.
 
@@ -54,7 +54,7 @@ Rung 4 is usually one small script that imports the same library the app ships a
 - **Where grep stopped.** The library source, versions, timing, wire and database formats or flags you followed past a symbol search, and what each showed.
 - **Risks.** Each names how it breaks, the `file:line`, how likely and how bad, and how to check. Paste the proof for the ones that matter.
 - **Cleared.** What you checked and why it's fine.
-- **Door.** One-way or two-way: can reverting the squash commit undo everything the change does, data and external effects included? Say why.
+- **Door.** One-way or two-way: can reverting the merge undo everything the change does, data and external effects included? Under a Method with no single merge commit, such as rebase and merge, ask it of reverting the PR's commits. Say why.
 - **Before you merge.** The cheapest test or repro that catches the real bug, including the script you wrote.
 - **Not done.** Each step you skipped or did differently, with why.
 
