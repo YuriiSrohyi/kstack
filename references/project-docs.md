@@ -8,7 +8,7 @@ A skill asks for a Project doc by its fixed name: the **tracker doc**, the **tes
 2. **Open the doc at its path.** A path under `.scratch/` is in the Local home. When a doc is in both homes, the index already gives the Local one: it replaces the Shared doc whole.
 3. **Act on what you find**, as the next section says.
 
-**Only the index makes a file a shaped doc.** A file that looks like one, such as a `docs/agents/testing.md` or a `CONTRIBUTING.md`, is the project's own file until an index line names it. A repo with no index has no shaped docs yet, whatever files it holds: each one is in neither home. A link inside a Project doc, such as "See `docs/agents/testing.md`, Layers", is that doc's answer: follow it when you need that heading.
+**Only the index makes a file a shaped doc.** A file that looks like one, such as a `docs/agents/testing.md` or a `CONTRIBUTING.md`, is just a repo file until an index line names it. A repo with no index has no shaped docs yet, whatever files it holds: each one is in neither home. A link inside a Project doc, such as "See `docs/agents/testing.md`, Layers", is that doc's answer: follow it when you need that heading.
 
 ## What you find
 
