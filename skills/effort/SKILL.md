@@ -102,7 +102,7 @@ Only an **unhedged yes** counts: "yes", "go", "run it". "Looks fine I guess", "s
 
    A resumed ticket goes back on the frontier, and its child's prompt names the answer. A resumed Effort goes on from the step it parked at, following the answer. An Effort parked as "tickets parked" resumes once any of its tickets does. A park with no answer stays as it is, with nothing new posted. A dev running `/kstack:effort` attended on a parked Effort is here: put its question to them in the chat, post their answer on the Effort as a comment, then resume it as above.
 
-**Done when** every ticket is `dropped`; or the tree is clean and HEAD is the Effort branch, not detached, with `@{u}` set, or a live child holds both; and `state.sh`'s output is in the chat as it printed, with each `started` ticket marked live or gone.
+**Done when** every ticket is `dropped`; or the tree is clean and HEAD is the Effort branch, not detached, with `@{u}` set, or a live child holds both; and `state.sh`'s output, as it printed, with each `started` ticket marked live or gone, is written to `${TMPDIR:-/tmp/}kstack-effort-<effort>/baseline.txt` for the Report.
 
 ### 4. Tickets
 
@@ -196,6 +196,7 @@ Not for a dropped Effort. Call the Skill tool with `kstack:ship`, passing `<effo
 Whenever the run ends, whether at the tail's end, at a stop for the dev such as `kstack:ship`'s merge question or a park, or dropped, end your turn with the Report as your reply. Under Orca as a worker, send your `worker_done` first. A stop's question goes first, word for word, and the rest follows it:
 
 - The Effort, its route, its PR.
+- **State at Baseline**: the text of `baseline.txt`, word for word.
 - Each Checkpoint line, in the order they ended.
 - Each gate with its answer, and each park with its link and question.
 - `kstack:ship`'s report: the merge SHA, the deploy and the smoke Results. Or, for a dropped Effort, that it was dropped, with the draft PR's link if there is one: closing the PR and the branch is the dev's call.
