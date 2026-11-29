@@ -45,9 +45,9 @@ Sort every lesson into exactly one of these categories. A lesson that fits two i
 - **No-ops**: a steering instruction that doesn't change the agent's behaviour.
 - **Information access**: the agent lacked a crucial piece of information, such as dev server logs, a database query, or read-only access to a third-party service.
 
-Then check each lesson against the repo as it is now. Drop a lesson for one of two reasons only: a commit since the session has fixed it, or the repo's own guardrail caught the mistake in the session, such as a check that went red or a review that flagged it. A lesson that the session fixed by itself, or that some open issue already tracks, stays. When an open issue or PR already tracks it, found as the tracker doc's List and search says, the row links that issue in place of a new one. For a fault in a kstack skill outside the kstack repo, search the kstack repo's open issues, as [A lesson about a kstack skill](#a-lesson-about-a-kstack-skill) says.
+Then check each lesson against the repo as it is now. Drop a lesson for one of three reasons only: a commit since the session has fixed it; the repo's own guardrail caught the mistake in the session, such as a check that went red or a review that flagged it; or it cost one call that the session put right on the next. A lesson that an open issue already tracks stays, as a row that links it. When an open issue or PR already tracks it, found as the tracker doc's List and search says, the row links that issue in place of a new one. For a fault in a kstack skill outside the kstack repo, search the kstack repo's open issues, as [A lesson about a kstack skill](#a-lesson-about-a-kstack-skill) says.
 
-**Done when** the chat lists every lesson as a candidate under exactly one category, or as dropped with its reason: the commit that fixed it, or the guardrail that caught it.
+**Done when** the chat lists every lesson as a candidate under exactly one category, or as dropped with its reason: the commit that fixed it, the guardrail that caught it, or the call that put it right.
 
 ## 3. Place each on the ladder
 
