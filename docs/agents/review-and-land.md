@@ -38,11 +38,11 @@ Two steps, decided in [Maintaining kstack](https://github.com/YuriiSrohyi/kstack
 
 ### Healthy
 
-Step 1 has run, and `claude plugin list` shows `kstack@kstack` with a Version that is the first 12 characters of the merge SHA.
+Step 1 has run, and `claude plugin list` shows `kstack@kstack` with a Version that is the first 12 characters of the merge SHA, or of a later commit on `main`.
 
 ### Production smoke
 
-Step 2, when the merge touched how the plugin loads: a fresh session in a set-up project, such as a worktree of this repo, prints the `## kstack skills` lines and the index. For any other merge, None: the proof ran before the merge.
+Step 2, when the merge touched how the plugin loads. Run it directly, not through `kstack:verify`, since kstack has no verify skill: in a fresh worktree of this repo, `claude -p --output-format stream-json --verbose "Say ok."` with no `--plugin-dir`, and its SessionStart hook output holds the `## kstack skills` lines and the index. For any other merge, None: the proof ran before the merge.
 
 ### Watch
 
@@ -50,7 +50,7 @@ None: kstack has no running service, logs or metrics. A fault shows up in the ne
 
 ### Rollback
 
-Revert the merge on `main` with a PR of its own, merged as Merge says, then run step 1 again.
+Restoring the previous deployment: none. `claude plugin update` only moves to the head of `main`, so the installed copy can't go back until a revert merges. The revert PR is the rollback: merge it as Merge says, then run step 1 again.
 
 ### Land's record
 
