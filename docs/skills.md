@@ -532,7 +532,7 @@ One `### kstack:<name>` section per skill.
   - Reads the project's review-and-land doc for the risk list.
   - Model-invocable, so `kstack:implement` calls it.
   - **Revisit later**: check it against Anthropic's [Solving code review at Anthropic](https://claude.dev/blog/solving-code-review-at-anthropic/), in a later iteration of the set.
-  - **Project commands, hooks and settings** ([Port the Checkpoint skills](https://github.com/YuriiSrohyi/kstack/issues/27)) follow `references/project-commands.md`, as in `kstack:implement`. The fallback to "the check CI runs" is gone: a missing full check goes to the dev. A hook that blocks a fix commit is a failed check: the fix is made to pass, or reverted to Consider.
+  - **Project commands, hooks and settings** ([Port the Checkpoint skills](https://github.com/YuriiSrohyi/kstack/issues/27)) follow `references/project-commands.md`, as in `kstack:implement`. The fallback to "the check CI runs" is gone: a missing full check goes to the dev. A hook that blocks a fix commit is a failed check: its cause is fixed within 2 rounds. Still blocked, or blocked for a cause outside the diff, the fix is discarded and the finding goes to Consider with the hook's output.
   - **Tracker operations**: the contract is read, the report posted and a finding outside the diff filed as a follow-up, each as the tracker doc says. With no base named, "since the branch point" uses the review-and-land doc's base branch.
 - **Not taken**:
   - interrogate's multi-model fan-out: under Claude Code both reviewers run on Claude.
