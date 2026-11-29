@@ -81,7 +81,7 @@ Build what the ticket asks and nothing beside it. Anything you notice outside th
 You keep the claim, git, the `tdd` loop and every commit. Two subagents do the reading and the checking:
 
 - **Brief subagent**, in step 1. Its prompt holds the ticket's id, the repo path, the tracker doc's path and this brief: "Read the ticket's parent spec, and the closing comment of each closed ticket that blocked it, as the tracker doc's Read and Blocking say. Explore the code around the ticket's seams with `kstack:how`: the modules, their tests, the callers. Then check the ticket against `kstack:agent-ready` (`${CLAUDE_PLUGIN_ROOT}/skills/agent-ready/SKILL.md`, its Checking an issue). A seam marked `(new, approval at Implement)` is no gap: list it as a new seam. <Unattended only:> So is a seam the ticket lacks for a behaviour it asks for. Return under 60 lines: the agent-ready verdict with one line per gap, what the spec and the blockers' closing comments say this ticket must fit, and the files and tests around each seam with what they do. Edit nothing."
-- **Check subagent**, wherever a step runs the full check. Its prompt: "In <worktree>, run <the full check command> on HEAD (<sha>). Edit nothing. When it stops at its first failing task, run it again so that every task runs. Return `green on <sha>` with the summary line, or each failure: the task, the file:line and the error, verbatim."
+- **Check subagent**, wherever a step runs the full check. Its prompt: "In <worktree>, run <the full check command> on HEAD (<sha>). Edit nothing. When it stops at its first failing task, run it again so that every task runs. Return `green on <sha>` with the summary line, or each failure: the task, the file:line and the error, verbatim. When the command fails before it checks anything, such as a missing script, return `does not run` with its error, verbatim, and run nothing in its place."
 
 Read the ticket yourself, in full; the brief doesn't replace it. When you are a subagent yourself and have no Agent tool, do both jobs inline.
 
@@ -127,7 +127,7 @@ With "stop after commit", go to the report after this step.
 
 ### 3. Check
 
-Run the check subagent. On failures, fix them in a new commit and run it again. After 2 fix rounds still red, it's a gate when the dev started you, and a park under `kstack:effort`, as light Verify's is. A red check in step 6 is fixed the same way, within the same bound.
+Run the check subagent. On `does not run`, the command is stale: take the fallback in `project-commands.md`, then run the check subagent again with the command it settles on. On failures, fix them in a new commit and run it again. After 2 fix rounds still red, it's a gate when the dev started you, and a park under `kstack:effort`, as light Verify's is. A red check in step 6 is fixed the same way, within the same bound.
 
 **Done when** the check subagent returned `green on <HEAD>`.
 
