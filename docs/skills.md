@@ -105,12 +105,11 @@ One `### kstack:<name>` section per skill.
 - **Verdict**: build
 - **Sources**: none
 - **Lean**: Reviews Upstream changes since the pins with the dev, one Take per change, and opens a PR that moves the pins every run, even when everything is skipped. It's human-only and runs on demand, usually after a big Upstream release. A new playbook or reference file is reviewed like a new skill, because a playbook we keep becomes a skill or a reference (see Beside skills).
-- **For kstack** ([Port the upkeep skills](https://github.com/YuriiSrohyi/kstack/issues/32), from [Maintaining kstack](https://github.com/YuriiSrohyi/kstack/issues/11#issuecomment-7219491677)):
-  - **Its first step** looks for the Skill Ledger at `docs/skills.md`. When the ledger is missing, it says that `upstream` runs in the kstack repo, and ends. It ships in the plugin, and the maintainer runs it on demand in the kstack repo.
-  - Every path it names is a path in this repo.
+  - **It runs only in the kstack repo.** It ships in the plugin, and the maintainer runs it there. Its first step looks for the Skill Ledger at `docs/skills.md`. When the ledger is missing, it says that `upstream` runs in the kstack repo, and ends with no change ([Maintaining kstack](https://github.com/YuriiSrohyi/kstack/issues/11#issuecomment-7219491677)).
+  - Every path it names is a path in the kstack repo. It opens its issues as the tracker doc's Create and Triage labels say, and takes its base branch from the review-and-land doc.
 - **Not taken**: none
-- **Decided in**: bq: Skill Ledger and bq:upstream; new playbook and reference files in bq: Playbooks and other artifacts beside skills
-- **Status**: planned
+- **Decided in**: bq: Skill Ledger and bq:upstream; new playbook and reference files in bq: Playbooks and other artifacts beside skills; the first step in [Port the upkeep skills](https://github.com/YuriiSrohyi/kstack/issues/32)
+- **Status**: live
 
 ### kstack:setup
 
@@ -905,20 +904,20 @@ One `### kstack:<name>` section per skill.
   - **Places** each one on `correct`'s ladder, highest rung first: architecture, then types, then a lint or CI check whose error names the fix, then a test. Docs and agent rules come last, for judgement calls only; those go to `CODING_STANDARDS.md` or the project's `docs/agents/`.
   - **Proves** each new check fails on a real past mistake.
   - **Asks** the dev to approve each change, one row at a time, before applying anything (from `reflect`).
-  - **Lands** the approved changes as one PR per repo it changes. Work too big for this session becomes a GitHub issue. Nothing goes to personal agent memory.
-  - **A lesson about a kstack skill** edits that skill and its ledger entry in the same PR, and keeps the skill project-agnostic. An adopted skill that gets edited becomes a fork. In bq, where the fixture held a synced copy, the edit went to bq's home repo, since the next sync overwrote the copy.
+  - **Lands** where the project is, decided in [Maintaining kstack](https://github.com/YuriiSrohyi/kstack/issues/11#issuecomment-7219491677) and [Existing project tooling](https://github.com/YuriiSrohyi/kstack/issues/8#issuecomment-7214872576). Nothing goes to personal agent memory.
+    - **A Shared-home project**, one with a `## kstack` section: the approved changes arrive as one PR per repo it changes, and work too big for this session becomes an issue, as the tracker doc's Create says. A row that changes a file kstack didn't write names the file, and `retro` changes it only on that row's yes.
+    - **A repo that didn't take kstack**, its docs in the Local home or not set up: every project lesson goes to Local notes, and the repo gets no branch, commit, PR or issue. A lesson that needs a new lint, check, test or type, or work too big for the session, goes in the report, for the dev to raise with the team.
+    - **The kstack repo**, the one with the Skill Ledger at `docs/skills.md`: a skill lesson is a row like any other, a commit on the retro's branch that edits the skill and its ledger entry together and keeps the skill project-agnostic. An adopted skill that gets edited becomes a fork.
+  - **A lesson about a kstack skill outside the kstack repo becomes an issue in the kstack repo**, and `retro` edits no kstack file. It finds the repo from the `repository` field in the plugin's `.claude-plugin/plugin.json`, so no skill holds the account name. The issue names the skill, the step, what went wrong and the proposed change. It holds no project name, no code, no ticket text and no transcript quote, because the kstack repo is public and the transcript belongs to the project.
+    - **The issue is a row** that the dev approves with its exact text. Before that, `retro` looks for an open kstack issue on the same fault and links it in place of a new one.
+    - **Until the fix lands**, where a line in the project's own docs would prevent the fault, `retro` proposes it as a second, separate row. The line names the kstack issue. Nothing reminds anyone to remove it.
+    - In bq, where the fixture held a synced copy, the edit went to bq's home repo. kstack has no synced copy, so that branch is gone.
+  - **Runs the full check** from the testing doc's Checks before a push. When Checks has no command, or it no longer runs, it offers the task runner's script, and runs it and writes it under Checks on the dev's yes.
   - Loads `writing-for-agents` for any doc or skill it edits.
   - Stays human-only.
-- **For kstack** ([Port the upkeep skills](https://github.com/YuriiSrohyi/kstack/issues/32), from [Maintaining kstack](https://github.com/YuriiSrohyi/kstack/issues/11#issuecomment-7219491677)):
-  - **Outside the kstack repo, a lesson about a kstack skill becomes an issue in the kstack repo**, and `retro` edits nothing there. It finds the repo from the `repository` field in the plugin's `.claude-plugin/plugin.json`, so no skill holds the account name. The issue names the skill, the step, what went wrong and the proposed change. It holds no project name, no code, no ticket text and no transcript quote, because the kstack repo is public and the transcript belongs to the project.
-  - **The issue is a row** that the dev approves with its exact text. Before that, `retro` looks for an open kstack issue on the same fault and links it in place of a new one.
-  - **Until the fix lands**, where a line in the project's own docs would prevent the fault, `retro` proposes it as a second, separate row. The line names the kstack issue.
-  - **Inside the kstack repo**, a skill lesson is a row like any other: a commit on the retro's branch.
-  - **In a repo that refused kstack**, `retro` writes only to Local notes. A lesson that needs a new lint or check goes in its report, for the dev to raise with the team.
-  - **A project lesson in a Shared-home project** arrives as a PR, and `retro` changes no file that kstack didn't write without the dev's yes.
 - **Not taken**: `reflect`'s three-reviewer fan-out over the transcript.
-- **Decided in**: bq: Helpers and self-improvement
-- **Status**: planned
+- **Decided in**: bq: Helpers and self-improvement; where a lesson lands in [Port the upkeep skills](https://github.com/YuriiSrohyi/kstack/issues/32)
+- **Status**: live
 
 ### kstack:writing-for-agents
 
