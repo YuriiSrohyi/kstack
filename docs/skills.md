@@ -246,7 +246,7 @@ One `### kstack:<name>` section per skill.
   - Adds a **How we'll verify** section: each line passes or fails, as a test seam or a check on the running app. It's the done-predicate (the idea comes from pstack `figure-it-out`), and the tail's full Verify walks it.
   - Adds **Migration safety** when the schema changes: expand/contract, so old code keeps running against the new schema during the deploy.
   - Seams follow the rule in `kstack:agent-ready`: only new seams wait for the dev.
-  - The spec is the Effort, not a ticket: it gets no `ready-for-agent` label and is assigned to the dev driving the Effort.
+  - The spec is the Effort, not a ticket: it gets no `ready-for-agent` label and is claimed for the dev driving the Effort, as the tracker doc's Claim takes it.
   - Uses the product doc for actors and user stories.
   - **A synthesis, as Upstream**: it asks the dev nothing but a new seam's approval. A call the design left open is decided from the product doc, the glossary and the code, and marked "decided in the spec" with its reason, so the dev's read catches it.
   - **Input**: the design agreed in this conversation, as Upstream, or an issue the argument names, such as a wayfinder map whose decisions are in, since the map's sessions have ended.
@@ -257,7 +257,7 @@ One `### kstack:<name>` section per skill.
   - Links the issue the idea came from both ways: under Further Notes, and a comment on it pointing to the spec.
   - Reads the tracker doc, in place of `/setup-matt-pocock-skills`. Its numbered steps end on a Done when, and its report has a Not done list (see Entries).
   - Model-invocable.
-  - **Tracker operations** ([Port the planning skills](https://github.com/YuriiSrohyi/kstack/issues/30)): each tracker step names its tracker doc heading: Create, Read and Claim publish the spec and give the dev its claim, and Comment links the issue the idea came from. The spec carries no state role.
+  - **Tracker operations** ([Port the planning skills](https://github.com/YuriiSrohyi/kstack/issues/30)): each tracker step names its tracker doc heading: Create, Read and Claim publish the spec and take its claim for the dev, and Comment links the issue the idea came from. The spec carries no state role.
   - **A team item**: a spec that came from the team's own tracker carries a `Source:` line, read as the tracker doc's Source item heading says. When Source item says the Efforts start in this tracker, or says "None", there is no `Source:` line.
   - **No seed or no viewports**: with no seed, an App line's first action makes its records through the app; with Viewports as "None", it names no viewport. Either way the report names it. Its two examples name no feature of a real project.
 - **Not taken**: none

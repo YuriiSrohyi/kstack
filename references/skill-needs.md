@@ -31,7 +31,7 @@ How to read a row:
 | `to-spec` | Product doc | the whole doc | always | the actors, and each user story's actor |
 | `to-spec` | Glossary | the whole doc | always | the spec's terms |
 | `to-spec` | ADRs | the whole doc | always | the decisions the spec keeps to |
-| `to-spec` | Tracker doc | Create, Read, Claim | always | creating the spec, assigning it to the dev, and reading it back |
+| `to-spec` | Tracker doc | Create, Read, Claim | always | creating the spec, taking its claim for the dev, and reading it back |
 | `to-spec` | Tracker doc | Comment, Source item | the idea came from an issue or a team item | linking the item the Effort came from |
 | `to-spec` | Verify doc | Driving the app, Viewports | always | the seeded accounts and the viewports of the App lines |
 | `to-spec` | Testing doc | Local stack | a count read from a freshly seeded stack | starting the stack |
