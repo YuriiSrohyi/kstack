@@ -28,14 +28,14 @@ Every change lands where the next agent in this project reads it: the repo, its 
 
   Each line is one dev message, agent message, tool call, Skill call or tool error, with the transcript line it came from. Only `DEV` lines are the dev: `NOTE` is text the harness or another agent wrote, such as a task notification or a worker's message, and `PROMPT` is the parent agent's brief in a subagent's transcript. Where the digest clips something you need, open that record: `sed -n '<line>p' <transcript> | jq`.
 - Then read what the session left behind: its commits, fix commits and reverts (`git log`); its PR and review threads; the issues and comments it wrote, as the tracker doc's Read says. When it ran a case for a build or scenario issue, that issue's Result comments say what had to be corrected and why.
-- Then read the repo's guardrails: `CLAUDE.md`, every Project doc the index names (as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says), the coding standards, the testing doc's Checks, the CI workflow, the lint config and the hooks.
+- Then read the repo's guardrails: `CLAUDE.md`, every Project doc the index names (as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says), the coding standards, the check command itself (the `package.json` scripts or the Makefile, and the CI workflow), the lint config and the hooks. Read the testing doc's Checks when the index names a testing doc. A repo file that looks like one, such as `docs/agents/testing.md`, is only a repo file here, as `project-docs.md` says.
 - Then find where lessons land: which of the three kinds of repo in [Where a lesson lands](#where-a-lesson-lands) this one is.
 
 **Done when** the digest file exists, the chat names the kind of repo, and it lists the lessons, each with its evidence: a digest line, a commit SHA or a comment link.
 
 ## 2. Find candidates
 
-Sort every lesson into one of these categories:
+Sort every lesson into exactly one of these categories. A lesson that fits two is two lessons:
 
 - **Navigation**: the agent took long to find a file or a fact, or missed a hidden dependency between files. The fix is often a **navigation pointer**.
 - **Automated checks**: a lint, a typecheck, a test or a filesystem check could have caught a mistake the agent made. Read the repo's own check command, under the testing doc's Checks, first: a check that exists but sits unwired or silently broken is the finding, not a new one. A repo with no **guardrail** (no pre-commit hook, and no CI job that runs its lint, typecheck and tests) is itself a finding.
@@ -73,8 +73,8 @@ For each row, also record:
 
 Show every row in one table, highest rung first, and the most severe first within a rung:
 
-| # | Lesson and evidence | Category | Rung | Why not higher | Change | Lands as |
-|---|---|---|---|---|---|---|
+| # | Lesson and evidence | Category | Rung | Why not higher | Size | Change | Lands as |
+|---|---|---|---|---|---|---|---|
 
 **Lands as** is one of: a commit in `<repo>`, naming each file it changes; an issue in `<repo>`; a line in Local notes; a line in the report, for the dev to raise with the team; or a link to the open issue that tracks it.
 
@@ -106,7 +106,7 @@ Three kinds of repo, told apart in this order:
 
 - **The kstack repo**: the repo root has the Skill Ledger at `docs/skills.md`. A lesson about a kstack skill is a row like any other: a commit on the retro's branch, as [A lesson about a kstack skill](#a-lesson-about-a-kstack-skill) says. Project lessons land as in a Shared-home project.
 - **A Shared-home project**: its `CLAUDE.md`, or its `AGENTS.md`, has a `## kstack` section. A project lesson lands as a commit on the retro's branch, and the branch arrives as a PR. A row that changes a file kstack didn't write names that file in its Lands as, and you change it only on that row's yes. kstack wrote the `## kstack` section and the shaped docs under the index's paths; everything else, such as the rest of `CLAUDE.md`, the coding standards, the lint config and the tests, is the project's.
-- **A repo that didn't take kstack**: no `## kstack` section, either because its docs are in the Local home or because it isn't set up. Every project lesson lands in Local notes, and nothing in the repo changes: no branch, no commit, no PR and no issue. A lesson whose rung is a lint, a check, a test, a type or an architecture change, or that needs work too big for this session, lands in the report, for the dev to raise with the team. Local notes are at the path the index gives, or at `local-notes.md` in the Local home that `sh "${CLAUDE_PLUGIN_ROOT}/scripts/index.sh" --home` prints. Make the folder with `mkdir -p` when it doesn't exist yet. Prove nothing red and green here: a Local notes line is a rule for the agent, and no check runs it.
+- **A repo that didn't take kstack**: no `## kstack` section, either because its docs are in the Local home or because it isn't set up. Every project lesson lands in Local notes, and nothing in the repo changes: no branch, no commit, no PR and no issue. A lesson whose rung is a lint, a check, a test, a type or an architecture change, or that needs work too big for this session, lands in the report, for the dev to raise with the team. Local notes are at the path the index gives, or at `local-notes.md` in the Local home that `sh "${CLAUDE_PLUGIN_ROOT}/scripts/index.sh" --home` prints. Add each approved line to the file and keep every line already in it: another session or the dev may have written there. Append with `>>`, or edit the file, and make the folder with `mkdir -p` when it doesn't exist yet. Prove nothing red and green here: a Local notes line is a rule for the agent, and no check runs it.
 
 ### A lesson about a kstack skill
 
