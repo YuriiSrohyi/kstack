@@ -104,13 +104,13 @@ Sort each confirmed disagreement and each drift found live, as Edit scope says:
 - **Product bug**: each tracker step here runs as the tracker doc's heading says.
   1. **Search** the open items for it first, as List and search says. When one already covers it, add a comment there with this pass's commit and Evidence, as Comment says.
   2. **Otherwise file it** as Follow-ups says, made as Create says, with the `needs-triage` role that Triage labels gives. Title it after what breaks for the user, and write the body with `technical-writing`: what the user does, what they should get (quote the product doc, the glossary or the feature file), what the app does instead, the commit, the verify skill's commands that show it, and the Evidence folder.
-  3. **Attach** the key screenshot as Attachments says. When Attachments uploads the file, first check that it shows only seeded test data, because uploads can't be deleted. When it names the file's path in the Evidence folder, name it so.
+  3. **Attach** the key screenshot as Attachments says. When Attachments uploads the file, first check that it shows only seeded test data, because uploads can't be deleted. When it names the file's path in the Evidence folder, or says "None", name that path in the body, and the report names the fallback.
 
   On "None" under List and search, file with no search, and say so in the report. On "None" under Follow-ups, file nothing: the report gives the bug's title and body for the dev to file. Keep titles and bodies in files, since a quote breaks a shell command. The bug stays out of the skill's corrections.
 
 Then drive every changed feature file and every changed helper live again, the way step 5 does, and update its proof note. After the last drive, run Cleanup, and ask it to reset the data when any drive in the pass wrote rows or moved the clock, so the pass leaves none of its own state behind. The stack follows the testing doc's lifecycle: stop it only when this pass started it and the testing doc says to.
 
-**Done when** each confirmed disagreement and each drift is a change that was driven live again, with its proof note updated, or has its filed item's link or path in the notes; each missing journey has a feature file in the README's list, driven live, with a proof note; and the last Cleanup exited 0 with the Evidence still in place.
+**Done when** each confirmed disagreement and each drift is a change that was driven live again, with its proof note updated, or, for a product bug, has in the notes its filed item's link or path, the item it commented on, or the title and body held for the dev; each missing journey has a feature file in the README's list, driven live, with a proof note; and the last Cleanup exited 0 with the Evidence still in place.
 
 ### 7. Ship or stop
 
