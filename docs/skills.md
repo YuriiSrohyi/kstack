@@ -710,8 +710,8 @@ One `### kstack:<name>` section per skill.
   - pstack `feature.md`'s `how` and `architect` steps, which `kstack:scope` and `kstack:codebase-design` cover. Its throughput checkpoint is a Source of `kstack:to-tickets`.
   - `orchestrate.md`'s state store, sub-coordinators, cloud workers and retro watcher: one run is one Effort, its state is on the tracker, and `kstack:ship` watches its deploy.
   - `/build auto`'s plan file and plan approval: tickets live on the tracker, and the go-ahead is on the spec.
-- **Decided in**: bq: One-command Flow; unattended mode in bq: Unattended Flow
-- **Status**: planned
+- **Decided in**: bq: One-command Flow; unattended mode in bq: Unattended Flow; ported in [Port kstack:effort](https://github.com/YuriiSrohyi/kstack/issues/29)
+- **Status**: live
 
 ### kstack:deprecation-and-migration
 
