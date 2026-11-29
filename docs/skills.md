@@ -546,7 +546,7 @@ One `### kstack:<name>` section per skill.
   - **The merge, not the squash** ([Port the tail skills](https://github.com/YuriiSrohyi/kstack/issues/28)): the Door asks whether reverting the merge undoes the change, because the method is the project's, or reverting the PR's commits under a Method with no single merge commit. It reads the PR's Effort as the tracker doc's Read says.
 - **Not taken**: the `arena` run across models for big changes.
 - **Decided in**: bq: Review, PR and land
-- **Status**: planned
+- **Status**: live
 
 ### kstack:security-and-hardening
 
@@ -613,7 +613,7 @@ One `### kstack:<name>` section per skill.
   - opening-a-pr's ~40-line cap: it suits many small PRs, and an Effort's PR needs more room.
   - Conventional Commits titles.
 - **Decided in**: bq: Review, PR and land
-- **Status**: planned
+- **Status**: live
 
 ### kstack:ship
 
@@ -654,7 +654,7 @@ One `### kstack:<name>` section per skill.
   - shipping-and-launch's feature flags, staged rollout, canary stages and error budget: they need flag and metrics infrastructure the skill can't assume.
   - shipping-and-launch's full first hour in the session: a short watch plus the host's alerts covers it without holding the session and the stack.
 - **Decided in**: bq: Review, PR and land; after merge in bq: After merge: deploy health and rollback; unattended in bq: Unattended Flow and bq: Build bq:effort's unattended mode
-- **Status**: planned
+- **Status**: live
 
 ### kstack:effort
 
