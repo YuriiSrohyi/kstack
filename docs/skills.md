@@ -911,7 +911,7 @@ One `### kstack:<name>` section per skill.
     - **Until the fix lands**, where a line in the project's own docs would prevent the fault, `retro` proposes it as a second, separate row. The line names the kstack issue. Nothing reminds anyone to remove it.
     - In bq, where the fixture held a synced copy, the edit went to bq's home repo. kstack has no synced copy, so that branch is gone.
   - **Rows**: each lesson sits under one category, and each row gives its rung, why not higher, its size and one of five lanes: a commit, an issue, a Local notes line, a report line, or a link to the open issue or PR that tracks it. A lesson is dropped only when a commit or a Local notes line fixed it, the repo's guardrail caught it, or it cost one call and the very next call put it right, and every dev message is accounted for: a choice against the agent's recommendation is a lesson.
-  - **Runs the full check** from the testing doc's Checks before a push. When Checks has no command, or it no longer runs, it offers the task runner's script, and runs it and writes it under Checks, in a Shared-home project as a commit of its own, on the dev's yes.
+  - **Runs the full check** from the testing doc's Checks before a push, as `references/project-commands.md` says: when Checks has no command, or it no longer runs, it offers the task runner's script, and runs it and writes it under Checks on the dev's yes. In a Shared-home project that line is a commit of its own.
   - Loads `writing-for-agents` for any doc or skill it edits.
   - Stays human-only.
 - **Not taken**: `reflect`'s three-reviewer fan-out over the transcript.

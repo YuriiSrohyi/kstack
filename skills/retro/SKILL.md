@@ -96,7 +96,7 @@ Work on a branch `retro/<session-id>` off each repo's default branch, in a workt
 
 - **Prove each check.** A new check or test, or an architecture or types change that makes the mistake fail to build, goes **red** on the real past mistake and **green** on your branch. Take the mistake from the commit that made it: check it out in a scratch worktree, or apply your check on top of that commit, and run the check command. Keep both outputs for the PR. A check that stays green on the real mistake doesn't catch it: tell the dev what happened, and rework the row with them.
 - **File each issue** approved for work too big for this session, as the tracker doc's Create says, with its evidence, its rung and why that rung. Link it from the PR.
-- **Run the full check** under the testing doc's Checks before the push. When Checks gives no command, or its command no longer runs, look at the project's task runner: the `package.json` scripts first, or a Makefile where the project uses one. Show the dev the script you would use, and ask. On a yes, run it, and write the line under Checks, so the next run doesn't ask. In a Shared-home project that line is a commit of its own on the branch, listed under Rows in the PR.
+- **Run the full check** under the testing doc's Checks before the push, and make every commit and push, as `${CLAUDE_PLUGIN_ROOT}/references/project-commands.md` says. A line its fallback writes into a doc in the repo is a commit of its own on the branch, listed under Rows in the PR.
 
 **Done when** every approved row is a commit with its red and green output, a filed issue, a line in Local notes, or a line kept for the report, and the full check passes on each branch.
 
