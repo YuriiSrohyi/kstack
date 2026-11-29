@@ -57,7 +57,7 @@ Each ticket gets a fresh session, and `/kstack:implement <ticket>` runs the whol
 
 The next Checkpoint doesn't wait for CI. A red check on the draft PR gets fixed in the next Checkpoint, before that ticket closes.
 
-The Checkpoint stops for you at three kinds of gate: an action `git revert` can't undo, a new test seam, and a cause outside the ticket that blocks the work. It also stops before any edit when someone else holds the ticket's claim, the ticket isn't agent-ready, the working tree holds someone's files, or the branch belongs to another Effort, and it stops when a fix loop is still red after 2 rounds or a project command no longer runs. Review stops for you after its third Risk cycle, and drops a fix it can't land in 2 rounds to a Consider finding, as [`rules.md`](rules.md#the-eight-fixed-rules) says. The Checkpoint goes ahead without asking on everything else.
+The Checkpoint stops for you at three kinds of gate: an action `git revert` can't undo, a new test seam, and a cause outside the ticket that blocks the work. It also stops before any edit when someone else holds the ticket's claim, the ticket isn't agent-ready, the working tree holds someone's files, or the branch belongs to another Effort, and it stops when a fix loop is still red after 2 rounds or a project command no longer runs. Review stops for you after its third Risk cycle, and moves a fix to a Consider finding when a hook still blocks it after 2 rounds or it turns the tests red, as [`rules.md`](rules.md#the-eight-fixed-rules) says. The Checkpoint goes ahead without asking on everything else.
 
 ## Tail
 
@@ -71,6 +71,8 @@ Once the last ticket is closed, `/kstack:ship <effort>` runs the tail:
 6. **After merge**, as the doc's After merge headings say. See below.
 
 The tail has no second Review. The Checkpoints already reviewed every commit.
+
+`kstack:ship` stops for you at the merge, at a rollback, when full Verify or CI still fails after 2 fix rounds, at a `BLOCKED` Result with a cause outside the Effort, at a merge conflict it can't resolve from the code, at a PR title placeholder it can't fill, at a rebase the doc's rules need, and to ask whether Land ran on a merged PR that nothing marks as landed. It goes ahead without asking on everything else.
 
 ### Merge when the agent merges
 

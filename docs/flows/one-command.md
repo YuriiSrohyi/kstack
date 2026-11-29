@@ -53,7 +53,7 @@ An idea with several capabilities runs the first one. The report lists the rest,
 
 - **A Wave** is the open tickets that nobody holds, with no open blocker and no `parked` mark, up to the testing doc's parallel cap.
 - **The graph decides what runs together.** `kstack:to-tickets` chains tickets that would collide with blocking edges when it writes them: any two that write the same generated file, such as a migration journal, or the same public interface, such as an API contract. The project's code rules name these. The orchestrator never judges it.
-- **A Wave of one** runs in the Effort worktree, on the Effort branch, when every other open ticket is blocked, parked, or held by someone outside the run. A ticket still running or waiting to merge back sends the next one to a child worktree.
+- **A Wave of one** runs in the Effort worktree, on the Effort branch, when every other open ticket is blocked, parked, or held by someone outside the run. A ticket still running sends the next one to a child worktree. A ticket waiting to merge back holds the next Checkpoint until its merge lands.
 - **A wider Wave** gives each ticket a child worktree off the Effort branch, with its own stack. The orchestrator stops the Effort worktree's stack before each child starts, and starts it only to check a merge. Each child merges the Effort branch's tip in and runs the full check before it reports.
 - **Merge back**, one ticket at a time: the orchestrator merges the sub-branch on a detached HEAD, runs the full check there, and pushes it to the Effort branch only when it's green. Then it closes the ticket. The Effort branch never holds a merge that no check passed on.
 - **The orchestrator never edits code.** A conflict or a red check goes back to the child as a **Sent back** comment on the ticket, and the child fixes it on its sub-branch. A ticket that still doesn't merge after 2 rounds parks.
@@ -66,7 +66,7 @@ The orchestrator stops for you at:
 - **Go-ahead**: on the spec or the single ticket.
 - **Inside a Checkpoint**: the Hands-on Checkpoint's stops, mainly an action `git revert` can't undo, a new seam, and `BLOCKED` for a cause outside the ticket.
 - **In the run**: questions only you can answer, such as a ticket you closed in the middle of the run, or a check that couldn't run.
-- **In the tail**: full Verify or CI still failing after 2 fix rounds, the merge, and a rollback.
+- **In the tail**: `kstack:ship`'s stops, as in [the Hands-on tail](hands-on.md#tail), mainly full Verify or CI still failing after 2 fix rounds, the merge, and a rollback.
 
 At a gate, running children finish their work, no new Checkpoint starts, and you get a push notification. A ticket that still fails light Verify or the full check after 2 fix rounds parks with a comment, and the rest of the Wave carries on.
 
