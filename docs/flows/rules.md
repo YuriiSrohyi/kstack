@@ -17,7 +17,7 @@ A project's docs can't change these.
 7. No force-push without the dev's say-so.
 8. A fix loop gets 2 rounds, then stops for the dev.
 
-`kstack:code-review` differs from rule 8 in two ways today. It runs its Risk axis again after each round of fixes, and stops for the dev after the third cycle, not the second. And a fix that a hook still blocks after 2 rounds, or that turns the tests red, doesn't stop for the dev: Review drops the fix and lists the finding under Consider, for the closing comment and the PR.
+Under `kstack:effort`, a ticket whose fix loop is still red after 2 rounds parks, and waits for the dev there while the rest of the run carries on. `kstack:code-review` differs from rule 8 in two ways today. It runs its Risk axis again after each round of fixes, and stops for the dev after the third cycle, not the second. And a fix that a hook still blocks after 2 rounds, or that turns the tests red, doesn't stop for the dev: Review drops the fix and lists the finding under Consider, for the closing comment and the PR.
 
 kstack also merges the base branch into the Effort branch and never rebases it. There is no rebase setting.
 
@@ -39,7 +39,7 @@ Each default is one line in the project's review-and-land doc. To change it, wri
 | Merge | Who merges | The agent, on the dev's yes | A person |
 
 - **The branch name keeps the Effort's id**, because the skills find the Effort branch by the id.
-- **With a PR template**, `kstack:pr` fills the template's sections in its order. Below the template it adds what the template has no place for: Evidence, Merge Danger, Rollback, and the ticket list.
+- **With a PR template**, `kstack:pr` fills the template's sections in its order. Below the template it adds what the template has no place for: Evidence, Merge Danger, Rollback, the follow-ups when there are any, and the ticket list.
 - **The Risk list** and four of the **After merge** headings (Healthy, Production smoke, Watch and Rollback) have no default value. They hold the project's own steps, or "None" with the project's reason. **Land's record** has no default in the doc either, but where its heading holds no value, `kstack:ship` writes one comment on the merged PR.
 - **Commit message rules**, such as Conventional Commits, are not a setting. They are code rules, in the project's `CLAUDE.md` or in Local notes.
 - **Two Wave rules live in other docs.** `kstack:to-tickets` finds collision points in the project's code rules. The cap on parallel stacks is the testing doc's `Parallel cap` line.

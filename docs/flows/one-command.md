@@ -8,7 +8,7 @@ The [Hands-on](hands-on.md) shape, with three differences:
 
 1. **One go-ahead.** You answer Scope's questions, then say yes once, on the spec or the single ticket Scope writes. After that you can walk away.
 2. **A fresh session per Checkpoint, started for you.** The orchestrator runs `/kstack:implement <ticket>` as a separate top-level session through your Runner, so the Checkpoint's subagents work and its context starts clean.
-3. **Waves.** Every unblocked ticket runs at once, up to the testing doc's parallel cap, each on a sub-branch that the orchestrator merges back into the Effort branch.
+3. **Waves.** Every unblocked ticket runs at once, up to the testing doc's parallel cap. In a wider Wave each ticket runs on a sub-branch that the orchestrator merges back into the Effort branch.
 
 The tail runs in the orchestrator's own session, because the merge needs your yes.
 
