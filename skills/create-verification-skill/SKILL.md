@@ -49,7 +49,7 @@ Note the commit you start from, `git rev-parse HEAD`, as `<start>` for step 5. I
 
 ## 2. Generate the skill
 
-Write it in the home's folder, as [The home](#the-home) says, never inside the kstack plugin: it holds project specifics. Then write the folder's path under the verify doc's "Verify skill" heading, in place of what the heading held, such as its Open line.
+Write it in the home's folder, as [The home](#the-home) says, never inside the kstack plugin: it holds project specifics. In the Local home, when `.scratch` isn't the link to the Local home, write it under the Local home's path, which `sh "${CLAUDE_PLUGIN_ROOT}/scripts/index.sh" --home` prints, so it outlives the worktree. Then write the folder's path under the verify doc's "Verify skill" heading, in place of what the heading held, such as its Open line.
 
 **A thin layer.** Where the project has end-to-end tooling, the skill calls it: Launch, sign-in, seed data and Drive go through the project's own commands and helpers, and the skill re-implements none of them. A helper of the skill's own covers only what the tooling lacks.
 
