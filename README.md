@@ -44,7 +44,7 @@ The [Flow docs](docs/flows/README.md) explain each Stage. For the full graph of 
 
 ## Skills
 
-A skill written `/kstack:<name>` is one you type. Other skills also load when the work calls for them.
+A skill written `/kstack:<name>` runs only when you type it. You can type any other skill too, and it also loads when the work calls for it.
 
 ### Stages
 
