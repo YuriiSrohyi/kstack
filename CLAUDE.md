@@ -16,5 +16,5 @@ The Project docs. Each line gives the doc's name, its path, and when to read it.
 
 ## Working on kstack
 
-- **Same PR.** A PR that changes what a skill does also updates the skill's entry in the Skill Ledger, `docs/skills.md`, and the Flow doc in `docs/flows/` that describes it. When it changes which Project docs or headings the skill reads, it also updates the skill's rows in `references/skill-needs.md`. The skill is the source of truth.
+- **Same PR.** A PR that changes what a skill does also updates the skill's entry in the Skill Ledger, `docs/skills.md`, and the Flow doc in `docs/flows/` that describes it. A PR that adds, removes or renames a skill, or changes what it's for, also updates its row in `README.md`. When it changes which Project docs or headings the skill reads, it also updates the skill's rows in `references/skill-needs.md`. The skill is the source of truth.
 - **Reload after edits.** After you edit a `SKILL.md`, run `/reload-plugins` or start a new session.
