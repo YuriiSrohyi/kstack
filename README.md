@@ -40,11 +40,11 @@ flowchart LR
   effort -.-> land
 ```
 
-The [Flow docs](docs/flows/README.md) explain each Stage. For the full graph of skills, open [`docs/skills-graph.html`](docs/skills-graph.html) locally.
+See the [Flow docs](docs/flows/README.md) for each Stage, and open [`docs/skills-graph.html`](docs/skills-graph.html) locally for the full skill graph.
 
 ## Skills
 
-A skill written `/kstack:<name>` runs only when you type it. You can type any other skill too, and it also loads when the work calls for it.
+A `/kstack:<name>` skill runs only when you type it. The others also load when the work calls for them.
 
 ### Stages
 
