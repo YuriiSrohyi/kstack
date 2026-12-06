@@ -199,7 +199,7 @@ Write the closing comment to a temp file, with `kstack:technical-writing`, and p
 
 Add `### Seams decided unattended` after Flags when `tdd` decided one, and `### Refactor` after Light Verify with [refactoring.md](refactoring.md)'s report on a refactor. Write the commits with full SHAs, so the code host links them.
 
-Then close the ticket as done, as the tracker doc's Close says. A closed blocker blocks nothing, so the next ticket reaches the frontier. In sub-branch mode, leave it open: `kstack:effort` closes it once it has merged your sub-branch.
+Then close the ticket as done, as the tracker doc's Close says. A closed blocker blocks nothing, and a ticket is unblocked once all of its blockers are closed. In sub-branch mode, leave it open: `kstack:effort` closes it once it has merged your sub-branch.
 
 Then, except in sub-branch mode, call the Skill tool with `kstack:pr`, passing `draft <effort> base <base branch>`, so the PR targets the branch the Effort was cut from. On the Effort's first push it opens the draft PR; after that it ticks this ticket in the PR's list.
 
