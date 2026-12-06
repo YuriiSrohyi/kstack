@@ -66,7 +66,7 @@ Read the PR's state before you act, every time you start and every time the dev 
 
 3. **PR.** Run `kstack:pr final <effort>`: it writes the final body, with the title, the body and who is asked to look as the doc says. Then mark the PR ready with `gh pr ready <pr>`, unless unattended.
 
-   **Done when** `gh pr view <pr> --json isDraft,body,labels` shows a ready PR (a draft, unattended) whose body has a `## Merge Danger` section, and the `important` label when `pr` reported the PR important.
+   **Done when** `gh pr view <pr> --json isDraft,body,labels` shows a ready PR (a draft, unattended) whose body has a `## Merge Danger` section, and the `important` label when `kstack:pr` reported the PR important.
 
 4. **Get it mergeable**, in this order. Batch every fix you know of into one push, because each push restarts CI.
 
