@@ -11,7 +11,7 @@ Break a spec into **tickets**: tracer-bullet vertical slices, each one agent-rea
 
 A collision point is a **generated file** (a migration journal, a schema snapshot) or a **public interface** (an API contract, a module's exported surface). Shared mutable state serializes. A ticket writes a public interface when it adds, changes or removes anything on it, a new procedure or a new export included, so two tickets that each add their own procedure to one contract collide. Each API contract and each module's exported surface is one collision point, unless the project's docs name a finer one. A file two tickets edit by hand, such as a page component, is no collision point: git merges it.
 
-The project's Project docs hold its specifics: the tracker doc's Read, Create, Edit, Children, Blocking, Claim and Triage labels headings, the product doc, the glossary and the ADRs, and the code rules that name its generated files and contracts. Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says. Each tracker step below names the heading it follows. Load `agent-ready` before the first ticket you write: it is the bar every ticket clears.
+The project's Project docs hold its specifics: the tracker doc's Read, Create, Edit, Children, Blocking, Claim and Triage labels headings, the product doc, the glossary and the ADRs, and the code rules that name its generated files and contracts. Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says. Each tracker step below names the heading it follows. Load `kstack:agent-ready` before the first ticket you write: it is the bar every ticket clears.
 
 ## Modes
 
@@ -95,7 +95,7 @@ File the tickets in dependency order, blockers first, so every edge can name a r
 
 Leave the spec itself as it is.
 
-Then run `agent-ready`'s **Checking an issue** on every filed ticket, as its own pass after filing, through the fresh reader that skill starts for an issue you wrote. It reads each ticket back as Read says. Edit each ticket that has a gap, as Edit says; a missing edge in a `Blocked by:` top line is rewritten in that line, since Edit leaves the top lines as they are. Then have a fresh reader check the edited ones again, until each reports agent-ready. A draft you checked before filing still gets this pass, because the tracker holds what the next session reads. In Effort mode, a new seam awaiting approval at Implement is the one gap a ticket may keep.
+Then run `kstack:agent-ready`'s **Checking an issue** on every filed ticket, as its own pass after filing, through the fresh reader that skill starts for an issue you wrote. It reads each ticket back as Read says. Edit each ticket that has a gap, as Edit says; a missing edge in a `Blocked by:` top line is rewritten in that line, since Edit leaves the top lines as they are. Then have a fresh reader check the edited ones again, until each reports agent-ready. A draft you checked before filing still gets this pass, because the tracker holds what the next session reads. In Effort mode, a new seam awaiting approval at Implement is the one gap a ticket may keep.
 
 **Done when** every slice is a filed ticket with its role, a child of the spec when the spec is on the tracker, its edges read back from the tracker (through Blocking, or its `Blocked by:` line) match the step 3 table, and the fresh reader's last check of each filed ticket reports agent-ready, or only that new-seam gap in Effort mode.
 

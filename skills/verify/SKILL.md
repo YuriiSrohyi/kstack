@@ -32,7 +32,7 @@ A **gap** is a line with no proof note, or a note that doesn't name the commit i
 - **Side effects.** When the line's action writes or sends, read the result back through the verify skill's helpers: the row, and the email in Mailpit. Save what they print into the Evidence folder. When the screen and a side effect disagree, the line is `ISSUES`.
 - **Re-runnable.** The verify skill's command log keeps the browser commands. The proof note keeps every other command that ran. When a check can be a command, such as a query, a pixel diff or a `curl`, run it and keep its output.
 - **Suspect the observation first.** Before you call `ISSUES`, check the failing step a second way: a snapshot as well as a screenshot, or the row as well as the page.
-- **Numbers.** A line that claims a speed, a size or a count of requests loads `benchmark-checklist` before its Result.
+- **Numbers.** A line that claims a speed, a size or a count of requests loads `kstack:benchmark-checklist` before its Result.
 
 ## Browser safety
 

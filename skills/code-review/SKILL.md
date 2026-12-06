@@ -39,7 +39,7 @@ Then read the ticket's parent, when it has one: that's its spec. With no contrac
 Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says.
 
 1. **Standards sources**: every file in the repo that documents how code is written. The code rules, `CONTRIBUTING.md`, and any other doc in the repo about how code is written are on the list whenever they exist.
-2. **The review-and-land doc**: its risk list. Match the diff's files against it. A match runs the Risk axis. A migration or a **contract change**, which adds, renames, removes or retypes a procedure, an input field or an output field, additive ones included, loads `deprecation-and-migration`: on the Risk axis when it runs, otherwise on the Standards axis. When the doc is "not used" or its Risk list says "None", Risk doesn't run, and the report says why.
+2. **The review-and-land doc**: its risk list. Match the diff's files against it. A match runs the Risk axis. A migration or a **contract change**, which adds, renames, removes or retypes a procedure, an input field or an output field, additive ones included, loads `kstack:deprecation-and-migration`: on the Risk axis when it runs, otherwise on the Standards axis. When the doc is "not used" or its Risk list says "None", Risk doesn't run, and the report says why.
 3. **Dependencies**: when the diff changes the lockfile or a pin, the Standards axis takes its dependency branch. Its references are `${CLAUDE_PLUGIN_ROOT}/references/dependency-upgrades.md` and the project's dependencies doc. Note the paths for the brief. When the dependencies doc is "not used", the branch doesn't run, and the report says why.
 4. **The full check**: the command under the testing doc's Checks. Run it as `${CLAUDE_PLUGIN_ROOT}/references/project-commands.md` says: when Checks names none, or its command no longer runs, that reference's fallback asks the dev, and every fix commit goes through the project's hooks.
 
@@ -83,7 +83,7 @@ Make one fix commit per Act on finding, simplifications included, through the pr
 
 - **A simplification**, a structural fix included, keeps behaviour exactly, touches only what the diff touched, and leaves the tests as they are. One that needs a test changed moves to Consider: it changes behaviour.
 - **A structural finding** gets the structural fix the finding names.
-- **A fix that adds behaviour**, such as a requirement Spec found missing, goes test first with `tdd`.
+- **A fix that adds behaviour**, such as a requirement Spec found missing, goes test first with `kstack:tdd`.
 - **A bar fix** restores the bar: the test runs again, the checker speaks again, the stale doc tells the truth.
 
 Then run the project's full check, the one its testing doc names. A red check is fixed or its cause reverted before you go on.
@@ -94,7 +94,7 @@ Then run the project's full check, the one its testing doc names. A red check is
 
 ## 7. Report
 
-Load `technical-writing` for the prose. The bucket names are the report's headings, word for word: `kstack:implement` and `pr` find Consider and Noted by them. Report:
+Load `kstack:technical-writing` for the prose. The bucket names are the report's headings, word for word: `kstack:implement` and `pr` find Consider and Noted by them. Report:
 
 - the fixed point and the contract;
 - the axes that ran, and why Risk did or didn't;

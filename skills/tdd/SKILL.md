@@ -27,7 +27,7 @@ Every seam you test at is one of three kinds:
 - **Existing**: tests already call this interface, such as a module's `index.ts` that a test file imports. Reusing it needs no approval, even when the ticket adds a function to it.
 - **New**: an interface no test calls yet, such as that of a module the ticket creates, even when the testing doc's layers name its kind. A new seam is a new public interface, so the dev approves it before any test is written there.
 
-When the shape of that interface is itself in question (how deep the module is, where the seam belongs, what the interface should expose), call the Skill tool with "codebase-design" for the vocabulary. It is the shared source of the module, interface, depth, seam, adapter, leverage and locality terms, and it is a reference to consult, not a session to run.
+When the shape of that interface is itself in question (how deep the module is, where the seam belongs, what the interface should expose), call the Skill tool with "kstack:codebase-design" for the vocabulary. It is the shared source of the module, interface, depth, seam, adapter, leverage and locality terms, and it is a reference to consult, not a session to run.
 
 ### A new seam waits for the dev
 
@@ -37,7 +37,7 @@ Who answers depends on how you were started. Your prompt says when `kstack:effor
 
 - **By the dev**: ask in this session and wait.
 - **Under `kstack:effort`**: the approval is a gate, asked through the Runner. Under Orca it's an `orchestration ask`, which waits for the answer. Under `claude -p` it's a comment on the ticket that starts `**Gate: New seam**`, with the question, then exit; the dev's answer resumes the session.
-- **Under `kstack:effort --unattended`**: no one answers, so decide. Pick the seam with `codebase-design` and post it on the ticket as a comment that starts `**Seam decided unattended**`: the seam, what it catches and misses, and why you picked it. Then carry on, and list it again in the ticket's closing comment under **Seams decided unattended**.
+- **Under `kstack:effort --unattended`**: no one answers, so decide. Pick the seam with `kstack:codebase-design` and post it on the ticket as a comment that starts `**Seam decided unattended**`: the seam, what it catches and misses, and why you picked it. Then carry on, and list it again in the ticket's closing comment under **Seams decided unattended**.
 
 ## Anti-patterns
 
@@ -53,7 +53,7 @@ Who answers depends on how you were started. Your prompt says when `kstack:effor
 4. **Next slice.** Back to step 2 with one more slice. **Done when** every behavior the ticket asks for that the seams can catch has a test that went red, then green.
 5. **Report**: the seams and their kinds, with any decided unattended; each test with the failure its red run printed; and a **Not done** list: each behavior left untested and each step skipped or done differently, with why. **Done when** each test's red reason is quoted from its run.
 
-**Refactoring is not part of the loop.** It belongs to the review stage (see the `code-review` skill), not the red → green implementation cycle.
+**Refactoring is not part of the loop.** It belongs to the review stage (see the `kstack:code-review` skill), not the red → green implementation cycle.
 
 ## Fail, never skip
 

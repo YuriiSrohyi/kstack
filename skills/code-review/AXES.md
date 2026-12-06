@@ -4,7 +4,7 @@ The prompts for `code-review`'s three axes. Each subagent sees only what its pro
 
 Every brief opens with its axis's **leaf line**:
 
-> You are the <axis> reviewer. Do this review yourself and return your report: don't invoke the `code-review` skill or spawn further agents.
+> You are the <axis> reviewer. Do this review yourself and return your report: don't invoke the `kstack:code-review` skill or spawn further agents.
 
 Every finding in every report carries: its location (`file:line` or the symbol), what's wrong, the evidence (the call chain or hunk that shows it), and the fix. Say "no findings" when there are none: an empty review is a valid outcome.
 
@@ -15,9 +15,9 @@ The prompt carries:
 - the leaf line;
 - the diff command and the commit list;
 - the standards sources from step 3, and **The bar**, **Stale docs**, **The smell baseline**, **Structural fixes** and **Lenses** below, pasted in full;
-- when the diff has `.ts` or `.tsx` files: "Load the `typescript-best-practices` skill and review against it too.";
+- when the diff has `.ts` or `.tsx` files: "Load the `kstack:typescript-best-practices` skill and review against it too.";
 - when the dependency branch applies: **Dependency upgrades** below, with the reference paths from step 3;
-- when the diff has a migration or a contract change and Risk doesn't run: "Load the `deprecation-and-migration` skill and review the migration or contract change against it too.";
+- when the diff has a migration or a contract change and Risk doesn't run: "Load the `kstack:deprecation-and-migration` skill and review the migration or contract change against it too.";
 - the brief: "Report, per file and hunk: (a) every place the diff breaks a documented standard, citing the file and the rule; (b) every move that lowers the bar; (c) every doc the diff made wrong; (d) any baseline smell, named, with the hunk quoted; (e) any correctness or root-cause problem from the lenses, with the execution path that shows it; (f) for upgrades, each dependency rule broken. A documented standard can be a hard violation; a smell is always a judgement call, and a documented standard overrides the baseline. Skip what tooling enforces. A structural finding names its structural fix. Under 600 words."
 
 ### The bar
@@ -116,5 +116,5 @@ The prompt carries:
 - the diff command, and nothing about the commits beyond it: no `git log` messages, no PR body, no summary;
 - the contract, fetched in full;
 - the risk-list items the diff touches, with the files;
-- the skills to load first: "Load the `security-and-hardening` and `blast-radius` skills and follow them for this diff.", and, for a migration or a contract change (step 3 of `SKILL.md` defines it), "Load `deprecation-and-migration` too.";
+- the skills to load first: "Load the `kstack:security-and-hardening` and `kstack:blast-radius` skills and follow them for this diff.", and, for a migration or a contract change (step 3 of `SKILL.md` defines it), "Load `kstack:deprecation-and-migration` too.";
 - the brief: "Find what this diff could break at the boundaries listed, and for deployed code and data. Read the code, not the commit messages. For each finding, give the boundary, the execution path or the case that breaks, and the rung of `blast-radius`'s certainty ladder it reached. Under 400 words."
