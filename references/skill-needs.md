@@ -185,7 +185,7 @@ What a skill reads today that no Project doc or heading holds. The issue that po
 
 - **`agent-ready`'s "project's rule for new seams"**, which a run with no dev to ask follows (`skills/agent-ready/SKILL.md:31`). No shaped doc has a heading for it.
 - **`effort`'s docs check reads this table** (`skills/effort/unattended.md`, Queue step 1), which belongs to the stack, not a project.
-- **`triage` reads `.out-of-scope/*.md`** (`skills/triage/SKILL.md:75`), its own record, not a Project doc.
+- **`triage` reads `.out-of-scope/*.md`** (`skills/triage/SKILL.md:79`), its own record, not a Project doc.
 - **`bro` and `domain-modeling` read `GLOSSARY-MAP.md`** (`skills/bro/SKILL.md:11`, `skills/domain-modeling/SKILL.md:24`), which has no line in the index.
 - **`code-review` reads spec files** under `docs/`, `specs/` or `.scratch/` (`skills/code-review/SKILL.md:31`).
 - **`upstream` and `retro` read the Skill Ledger** (`skills/upstream/SKILL.md:14`, `skills/retro/SKILL.md:107`), which belongs to the stack, not a project. Its presence at `docs/skills.md` is how `upstream` tells the kstack repo. `retro` also checks that `git remote get-url origin` names the plugin's `repository` (`skills/retro/SKILL.md:107`).
