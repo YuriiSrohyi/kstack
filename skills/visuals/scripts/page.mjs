@@ -19,9 +19,25 @@ if (/<\/?script/i.test(bundle)) {
 }
 
 const markdown = readFileSync(input, "utf8");
-const blocks = [...markdown.matchAll(/^```mermaid[ \t]*\n([\s\S]*?)^```[ \t]*$/gm)].map((m) => m[1]);
 
-const body = blocks.map((src) => `<pre class="mermaid">\n${escape(src)}</pre>`).join("\n");
+// Text outside the Mermaid blocks becomes plain paragraphs, split on blank lines; no other Markdown is rendered.
+const paragraphs = (text) =>
+  text
+    .split(/\n[ \t]*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean)
+    .map((p) => `<p>${escape(p)}</p>`);
+
+const parts = [];
+let rest = 0;
+for (const m of markdown.matchAll(/^```mermaid[ \t]*\n([\s\S]*?)^```[ \t]*$/gm)) {
+  parts.push(...paragraphs(markdown.slice(rest, m.index)));
+  parts.push(`<pre class="mermaid">\n${escape(m[1])}</pre>`);
+  rest = m.index + m[0].length;
+}
+parts.push(...paragraphs(markdown.slice(rest)));
+
+const body = parts.join("\n");
 const page = `<!doctype html>
 <html>
 <head>

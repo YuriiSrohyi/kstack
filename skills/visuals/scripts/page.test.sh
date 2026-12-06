@@ -30,4 +30,32 @@ grep -qF 'globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"]
 # Self-contained: no src or href holds a URL.
 if grep -Eiq '(src|href)[[:space:]]*=[[:space:]]*["'"'"']?(https?:|//)' "$tmp/one.html"; then fail "self-contained: a src or href holds a URL"; fi
 
+# A build-up series: paragraphs and diagrams keep their order, and every byte of text is escaped.
+cat > "$tmp/series.md" <<'EOF'
+First the user saves.
+
+```mermaid
+flowchart LR
+  A[Save] --> B[Store]
+```
+
+Then the <b>server</b> tells
+the other tabs.
+
+```mermaid
+flowchart LR
+  B[Store] --> C["</pre><script>alert(1)</script>"]
+```
+EOF
+node "$here/page.mjs" "$tmp/series.md" "$tmp/series.html" > /dev/null || fail "series: exit $?"
+line() { grep -nF "$1" "$tmp/series.html" | head -n 1 | cut -d: -f1; }
+p1="$(line '<p>First the user saves.</p>')"
+d1="$(line 'A[Save] --&gt; B[Store]')"
+p2="$(line '<p>Then the &lt;b&gt;server&lt;/b&gt; tells')"
+d2="$(line 'B[Store] --&gt; C[&quot;&lt;/pre&gt;&lt;script&gt;alert(1)&lt;/script&gt;&quot;]')"
+for v in p1 d1 p2 d2; do eval "[ -n \"\$$v\" ]" || fail "series: $v missing or unescaped"; done
+[ "$p1" -lt "$d1" ] && [ "$d1" -lt "$p2" ] && [ "$p2" -lt "$d2" ] || fail "series: out of order ($p1 $d1 $p2 $d2)"
+if grep -qF '<script>alert(1)' "$tmp/series.html"; then fail "series: a raw script tag from the input reached the page"; fi
+if grep -qF '<b>server' "$tmp/series.html"; then fail "series: raw HTML from a paragraph reached the page"; fi
+
 echo "ok: page.mjs writes a self-contained page"
