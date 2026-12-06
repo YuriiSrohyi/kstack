@@ -53,7 +53,7 @@ Each ticket gets a fresh session, and `/kstack:implement <ticket>` runs the whol
 2. **Review** the commits since the last Checkpoint with `kstack:code-review`, and fix what it finds. Findings left for later go in the ticket's closing comment.
 3. **Verify, light.** The session that built the ticket proves only its **Verify:** line. A ticket with `Verify: none` skips this. On `ISSUES`, the session goes back to Implement, and the ticket closes only on `PASS`. On `BLOCKED`, it fixes a cause inside the ticket, such as seed data the ticket should have added, and stops for you on any other cause.
 4. **Push.**
-5. **Close the ticket** with a comment that lists its commits and its Evidence. A closed blocker blocks nothing, so the next ticket reaches the frontier. The PR's Effort line closes nothing before the merge, so the Checkpoint closes the ticket itself. Then `kstack:pr` ticks the ticket in the draft PR's list. The first Checkpoint opens the draft PR at this step.
+5. **Close the ticket** with a comment that lists its commits and its Evidence. A closed blocker blocks nothing, and a ticket is unblocked once all of its blockers are closed. The PR's Effort line closes nothing before the merge, so the Checkpoint closes the ticket itself. Then `kstack:pr` ticks the ticket in the draft PR's list. The first Checkpoint opens the draft PR at this step.
 
 The next Checkpoint doesn't wait for CI. A red check on the draft PR gets fixed in the next Checkpoint, before that ticket closes.
 
