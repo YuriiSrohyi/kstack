@@ -75,7 +75,7 @@ Start one subagent per feature file, all in one message so they run at once. Eac
 
 ### 5. Drive every feature
 
-The live pass runs even when the source looks clean. You drive every feature yourself, through the verify skill's Launch, Doctor, Drive, Evidence and Cleanup, with `maintain-verification-skill` as the ticket. Its Launch section decides the launch model: one long-lived instance driven feature after feature for a server or a UI, or a fresh session per drive for a short-lived CLI.
+The live pass runs even when the source looks clean. You drive every feature yourself, through the verify skill's Launch, Doctor, Drive, Evidence and Cleanup, with `kstack:maintain-verification-skill` as the ticket. Its Launch section decides the launch model: one long-lived instance driven feature after feature for a server or a UI, or a fresh session per drive for a short-lived CLI.
 
 Drive each feature in full on its primary viewport, running its file's commands as written, so a stale command shows up as one. When a step no longer matches the app, take a snapshot to find what the app shows now, carry on the way a user would, and record the drift: the file and line, what the map says, and what the app shows.
 
@@ -105,7 +105,7 @@ Sort each confirmed disagreement and each drift found live, as Edit scope says:
 - **Harness gap**: fix the helper the way the skill's Helpers section asks, such as plain `sh` or `node`, executable, with its exact invocation in the body.
 - **Product bug**: each tracker step here runs as the tracker doc's heading says.
   1. **Search** the open items for it first, as List and search says. When one already covers it, add a comment there with this pass's commit and Evidence, as Comment says.
-  2. **Otherwise file it** as Follow-ups says, made as Create says, with the `needs-triage` role that Triage labels gives. Title it after what breaks for the user, and write the body with `technical-writing`: what the user does, what they should get (quote the product doc, the glossary or the feature file), what the app does instead, the commit, the verify skill's commands that show it, and the Evidence folder.
+  2. **Otherwise file it** as Follow-ups says, made as Create says, with the `needs-triage` role that Triage labels gives. Title it after what breaks for the user, and write the body with `kstack:technical-writing`: what the user does, what they should get (quote the product doc, the glossary or the feature file), what the app does instead, the commit, the verify skill's commands that show it, and the Evidence folder.
   3. **Attach** the key screenshot as Attachments says. When Attachments uploads the file, first check that it shows only seeded test data, because uploads can't be deleted. When it names the file's path in the Evidence folder, or says "None", name that path in the body, and the report names the fallback.
 
   On "None" under List and search, file with no search, and say so in the report. On "None" under Follow-ups, file nothing: the report gives the bug's title and body for the dev to file. Keep titles and bodies in files, since a quote breaks a shell command. The bug stays out of the skill's corrections.
@@ -123,7 +123,7 @@ For **changed**, re-read every changed file in full. Then:
 - **In the Local home**, the corrections are already in place. Make no branch, no commit and no PR. Write in the run notes each change, with what the map said, what the app does and the proof note behind it.
 - **In the Shared home**, when every change is in a verify doc under `.scratch/`, it's already in place: make no branch, no commit and no PR, as in the Local home. Otherwise:
   1. Branch and commit the files Edit scope allows that are in the repo, by path, leaving out a verify doc under `.scratch/`: `git switch -c verify/maintain-$(date +%F)`, then `git add <each path>` and `git commit`.
-  2. Push the branch, and open one PR into the base: `gh pr create --base <base> --title "<title>" --body-file <file>`. The title follows the project's review-and-land doc. Write the commit message and the body with `technical-writing`. The body gives each change, with what the map said, what the app does and the proof note behind it, then the bugs filed and the coverage. Leave the merge to the dev.
+  2. Push the branch, and open one PR into the base: `gh pr create --base <base> --title "<title>" --body-file <file>`. The title follows the project's review-and-land doc. Write the commit message and the body with `kstack:technical-writing`. The body gives each change, with what the map said, what the app does and the proof note behind it, then the bugs filed and the coverage. Leave the merge to the dev.
 
 For **clean** or **blocked**, make no branch and no PR.
 

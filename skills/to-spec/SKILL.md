@@ -56,7 +56,7 @@ Two projects lack a part an App line names:
 
 ## 4. Migration safety
 
-Only when the design changes the database schema; otherwise go to step 5. Load `deprecation-and-migration` and plan the change expand/contract, so the deployed code keeps running against the new schema while the deploy migrates. The section holds:
+Only when the design changes the database schema; otherwise go to step 5. Load `kstack:deprecation-and-migration` and plan the change expand/contract, so the deployed code keeps running against the new schema while the deploy migrates. The section holds:
 
 - **Expand**: what this Effort adds, in additive phases.
 - **Deployed-code test**: why the code serving now runs on the new schema.

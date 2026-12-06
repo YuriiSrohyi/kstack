@@ -42,7 +42,7 @@ Shape the issues by the reference's Effort shape, with these placements:
 
 ## 4. File
 
-Write each issue to `agent-ready`'s template: its brief names the versions, the changelogs to read, any allowlist entry and, for the batch, the commit list. Give it `Seams: none: <why>` and its `Verify:` line by reach, as the reference says; a dev-tooling `Verify:` line also says the full check is its only proof. File it with `ready-for-agent`, unassigned, then run `agent-ready`'s check on the filed issue and edit it until every gap is closed.
+Write each issue to `agent-ready`'s template: its brief names the versions, the changelogs to read, any allowlist entry and, for the batch, the commit list. Give it `Seams: none: <why>` and its `Verify:` line by reach, as the reference says; a dev-tooling `Verify:` line also says the full check is its only proof. File it with `ready-for-agent`, unassigned, then run `kstack:agent-ready`'s check on the filed issue and edit it until every gap is closed.
 
 **Done when** every issue is filed and its check reports agent-ready.
 

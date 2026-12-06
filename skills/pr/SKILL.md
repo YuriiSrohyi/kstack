@@ -21,7 +21,7 @@ Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-
 - **the review-and-land doc**: its PR lines (Title, Body), its Merge lines (Base branch, Method), the risk list, the important flag with its line "Who is asked to look", and Rollback. Each line with no project value keeps its default: a plain sentence as the title, kstack's body, the repo's default branch, squash, and nobody asked to look.
 - **the tracker doc**: each step below names the tracker operation it runs, such as Read or Children. Run it as the doc's heading says. On "None" under an optional heading, use the fallback the step gives, and name it in the report.
 
-Write every line with `technical-writing` and the glossary's terms. The title never takes a Conventional Commits prefix, unless the doc's Title line asks for one.
+Write every line with `kstack:technical-writing` and the glossary's terms. The title never takes a Conventional Commits prefix, unless the doc's Title line asks for one.
 
 ## Pick the body
 
@@ -81,7 +81,7 @@ The caller says which, as the first argument. Without one, a PR whose tickets ar
 
    **Done when** you have, for every ticket, its closing comment read, or known it's dropped with none of its commits in the log, or all reverted, and for every How we'll verify line, its Result and its Evidence files or upload URLs.
 
-2. **Merge Danger.** Run `blast-radius` on the Effort's diff. Take its one fact with the rung it reached, and its Door. Distrust your own "two-way door, small blast radius" call: a change that writes data, sends email, or changes what deployed code or open tabs call has effects a revert doesn't undo. Write Merge Danger no lighter than the hand-back's Risks and Door.
+2. **Merge Danger.** Run `kstack:blast-radius` on the Effort's diff. Take its one fact with the rung it reached, and its Door. Distrust your own "two-way door, small blast radius" call: a change that writes data, sends email, or changes what deployed code or open tabs call has effects a revert doesn't undo. Write Merge Danger no lighter than the hand-back's Risks and Door.
 
    **Done when** you hold `blast-radius`'s hand-back: the one fact and its rung (or "unproven"), and the Door with its why.
 
