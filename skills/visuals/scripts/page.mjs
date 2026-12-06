@@ -31,7 +31,7 @@ try {
 } catch (e) {
   usage(`can't read ${input}: ${e.code ?? e.message}`);
 }
-markdown = markdown.replace(/^﻿/, "").replace(/\r\n?/g, "\n");
+markdown = markdown.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
 const blocks = [...markdown.matchAll(/^```mermaid[ \t]*\n([\s\S]*?)^```[ \t]*$/gm)];
 if (blocks.length === 0) usage(`${input} has no \`\`\`mermaid block`);
 
