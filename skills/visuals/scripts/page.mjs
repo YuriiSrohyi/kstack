@@ -32,7 +32,8 @@ try {
   usage(`can't read ${input}: ${e.code ?? e.message}`);
 }
 markdown = markdown.replace(/^﻿/, "").replace(/\r\n?/g, "\n");
-if (!/^```mermaid[ \t]*\n[\s\S]*?^```[ \t]*$/m.test(markdown)) usage(`${input} has no \`\`\`mermaid block`);
+const blocks = [...markdown.matchAll(/^```mermaid[ \t]*\n([\s\S]*?)^```[ \t]*$/gm)];
+if (blocks.length === 0) usage(`${input} has no \`\`\`mermaid block`);
 
 // Text outside the Mermaid blocks becomes plain paragraphs, split on blank lines; no other Markdown is rendered.
 const paragraphs = (text) =>
@@ -44,7 +45,7 @@ const paragraphs = (text) =>
 
 const parts = [];
 let rest = 0;
-for (const m of markdown.matchAll(/^```mermaid[ \t]*\n([\s\S]*?)^```[ \t]*$/gm)) {
+for (const m of blocks) {
   parts.push(...paragraphs(markdown.slice(rest, m.index)));
   parts.push(`<pre class="mermaid">\n${escape(m[1])}</pre>`);
   rest = m.index + m[0].length;
