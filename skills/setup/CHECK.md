@@ -28,7 +28,7 @@ Check each written answer against the repo, by reading:
 - **An index line's "Read before" text**: it matches `templates/index.md` word for word, since skills rely on it. A line that a newer kstack reworded no longer matches, and the template's text is the fix.
 - **A fact**, such as the merge method or the default branch, against the read-only `gh` calls.
 - **The tracker doc**: its eight core headings, as [TRACKER.md](TRACKER.md), The core headings, says. A tracker doc came from a template when its title is that template's title, `# Tracker: GitHub Issues` or `# Tracker: local files`. Its opening paragraph doesn't tell: setup fills in its path, and a newer kstack can reword it. Step 2 still reads that paragraph for the repo and its check. A refused doc stays as it is.
-- **A GitHub tracker doc's own facts**: run [TRACKER.md](TRACKER.md)'s steps 3 and 4 and its Shareable link read, on the repo the doc names or the one step 2 picks, with `--repo` as TRACKER.md's step 2 says. They give the Issues check, the labels the repo still lacks, and the visibility.
+- **A GitHub tracker doc's own facts**: run [TRACKER.md](TRACKER.md)'s steps 3 and 4 and its Shareable link read, on the repo the doc names or the one step 2 picks, with the repo named as TRACKER.md's step 2 says. They give the Issues check, the labels the repo still lacks, and the visibility.
 
 For each, write the proposed fix: the new line, with what you found that backs it. A stale command whose replacement the repo doesn't show becomes Open, with where you looked.
 
