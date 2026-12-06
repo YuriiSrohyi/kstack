@@ -6,7 +6,7 @@ You type `/kstack:effort <idea or issue>` once. An orchestrator walks the Hands-
 
 The [Hands-on](hands-on.md) shape, with three differences:
 
-1. **One go-ahead.** You answer Scope's questions, then say yes once, on the spec or the single ticket Scope writes. After that you can walk away.
+1. **One go-ahead.** You answer Scope's questions, then say yes once, on the spec or the single issue Scope writes. After that you can walk away.
 2. **A fresh session per Checkpoint, started for you.** The orchestrator runs `/kstack:implement <ticket>` as a separate top-level session through your Runner, so the Checkpoint's subagents work and its context starts clean.
 3. **Waves.** Every unblocked ticket runs at once, up to the testing doc's parallel cap. In a wider Wave each ticket runs on a sub-branch that the orchestrator merges back into the Effort branch.
 
@@ -63,7 +63,7 @@ An idea with several capabilities runs the first one. The report lists the rest,
 
 The orchestrator stops for you at:
 
-- **Go-ahead**: on the spec or the single ticket.
+- **Go-ahead**: on the spec or the single issue.
 - **Inside a Checkpoint**: the Hands-on Checkpoint's stops, mainly an action `git revert` can't undo, a new seam, and `BLOCKED` for a cause outside the ticket.
 - **In the run**: questions only you can answer, such as a ticket you closed in the middle of the run, or a check that couldn't run.
 - **In the tail**: `kstack:ship`'s stops, as in [the Hands-on tail](hands-on.md#tail), mainly full Verify or CI still failing after 2 fix rounds, the merge, and a rollback.

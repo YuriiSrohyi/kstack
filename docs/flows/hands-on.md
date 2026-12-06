@@ -41,7 +41,7 @@ Every change goes through a ticket, so the work can be claimed and the PR can na
 
 ## The Effort branch
 
-- **The Effort** is the spec, or the single ticket when Spec was skipped. The branch is named after it, as the review-and-land doc's Branch name line says: by default `<id>-<short-name>`.
+- **The Effort** is the spec, or the single issue when Spec was skipped. The branch is named after it, as the review-and-land doc's Branch name line says: by default `<id>-<short-name>`.
 - **The first Checkpoint opens a draft PR** whose body names the Effort and lists every ticket. On GitHub Issues the Effort line is `Closes #<effort>`. On local files it is `Effort: <id>`. CI runs on every push, and anyone with access to the repo can follow it.
 - **The base branch** is the review-and-land doc's Base branch line, by default the repo's default branch. When it has moved, each Checkpoint merges it in. kstack never rebases a pushed branch, because that needs a force-push.
 
