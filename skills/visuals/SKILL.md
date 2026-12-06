@@ -10,8 +10,8 @@ A **visual** is a picture: a diagram, a chart, a screenshot, a recording. A Mark
 Pick the medium by where the reader sees it:
 
 - **On GitHub** (a PR body, an issue, a comment): a Mermaid code block. GitHub renders it.
-- **In a session**: the visual tool named in the dev's own user-level `CLAUDE.md` (`~/.claude/CLAUDE.md`, already in your context). Follow its instructions, including any condition it gives for when the tool works.
-- **In a session with no such tool, or when the named tool isn't available**: a self-contained HTML file, opened in the browser. Write it outside the repo, such as in a temp directory, so it never lands in a commit.
+- **In a session**: the visual tool named in the dev's own user-level `CLAUDE.md` (`~/.claude/CLAUDE.md`, already in your context). Follow its instructions, including any condition it gives for when the tool works. When they fall back to an HTML file, write that file with the page script, as the next line says, never by hand.
+- **In a session with no such tool, or when the named tool isn't available**: a self-contained page, opened in the browser. A **self-contained page** makes no network request: no `<script src>`, `<link>` or `<img>` points at a URL, so it draws offline. Write the reply's diagrams, and the text between them, as Markdown to a file, then run `node ${CLAUDE_SKILL_DIR}/scripts/page.mjs <file.md>`. It inlines a pinned Mermaid bundle, writes the page to a fresh temp folder, outside the repo so it never lands in a commit, and prints its path. Open that path.
 
 A terminal shows Mermaid as raw text, so a reply in the session carries the visual through its tool or the HTML file, and the reply's own text holds no diagram source. When a visual goes to GitHub, the Mermaid lives in the posted body, and the session reply links to it.
 

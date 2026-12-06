@@ -839,7 +839,7 @@ One `### kstack:<name>` section per skill.
   - pstack: `skills/ketchup/` (the visual limits only)
   - pstack: `skills/teach/` (building up one diagram at a time only)
 - **Lean**: A reference skill for drawing an explanation.
-  - **Where it renders**: on GitHub (PRs, issues, comments), Mermaid, which renders there. In a session, the visual tool the dev's own `~/.claude/CLAUDE.md` names, such as Orca's chat visuals. Without one, a self-contained HTML file opened in the browser. A terminal shows Mermaid as raw text, so it never goes there.
+  - **Where it renders**: on GitHub (PRs, issues, comments), Mermaid, which renders there. In a session, the visual tool the dev's own `~/.claude/CLAUDE.md` names, such as Orca's chat visuals. Without one, or when the named tool falls back to an HTML file, a self-contained page opened in the browser: one that makes no network request, so no `<script src>`, `<link>` or `<img>` points at a URL. The skill's page script, `scripts/page.mjs`, writes it from the reply's Markdown, with a pinned Mermaid bundle inlined, so the page draws offline. A script makes the offline page the only path, where a definition alone is a rule an agent can skip. A terminal shows Mermaid as raw text, so it never goes there.
   - **How to draw**: at most six boxes per diagram and eight words per box. Build the picture up one diagram at a time, each adding one idea. Ketchup's other limits come along: plain labels, boxes that connect, each fact once, and nothing invented.
   - The HTML fallback is written outside the repo, so it never lands in a commit. A visual posted to GitHub is linked from the session reply, not repeated in it.
   - Names no tool, so it stays project-agnostic.
