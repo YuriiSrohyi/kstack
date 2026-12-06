@@ -168,7 +168,7 @@ How to read a row:
 | `domain-modeling` | Glossary | the whole doc | always | challenging a term, and writing it down |
 | `domain-modeling` | ADRs | the whole doc | recording a decision | numbering the new ADR |
 | `bro` | Glossary | the whole doc | always | the restatement's terms |
-| `setup` | Tracker doc | every heading | a set-up repo | the check: what is missing, what no longer matches, the core headings, and the Open list |
+| `setup` | Tracker doc | every heading, and the opening text | a set-up repo | the check: what is missing, the repo and its check before the first write included, what no longer matches, the core headings, and the Open list |
 | `setup` | Testing doc | every heading | a set-up repo | the check |
 | `setup` | Verify doc | every heading | a set-up repo | the check |
 | `setup` | Review-and-land doc | every heading | a set-up repo | the check |

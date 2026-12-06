@@ -14,9 +14,10 @@ Read the index in each home: the Local home's `index.md`, and the `## kstack` se
 
 - **A doc**: a shaped doc that no index names, or whose file is gone. Fill it as the full form's step 2 says. A missing tracker doc needs the tracker question first, as the one-doc form asks it, and the full form's question 3, about the team's own tracker, in the same message.
 - **A heading**: a heading in a template that the written doc lacks, such as one that a newer kstack added. Fill it the same way, and place it where the template puts it. A tracker doc that came from no template is the dev's own: it gets only the core-heading check in step 3.
+- **The repo and its check**, in a tracker doc that came from the GitHub Issues template: its opening text names no `<owner>/<repo>`, or doesn't tell the agent to check the repo before the session's first write. Offer the template's text for what it lacks as an addition, with the repo filled in, as [TRACKER.md](TRACKER.md), What the dev's answers fill, says. When the doc names a repo, that is the repo. When it names none, pick it as TRACKER.md's step 1 says, and put any question that asks in the draft.
 - **An index line**: a Project doc with no line, such as an own doc the repo has gained.
 
-**Done when** every template heading and every index line is either in place or on your list of additions.
+**Done when** every template heading, every index line, and a GitHub tracker doc's repo and its check, are each either in place or on your list of additions.
 
 ## 3. Find what no longer matches
 
@@ -26,7 +27,8 @@ Check each written answer against the repo, by reading:
 - **A path** a doc or the index names: the file or folder is still there. A doc the index names that was moved: that no longer matches. An own doc marked "(not written yet)" that now exists gets its mark dropped.
 - **An index line's "Read before" text**: it matches `templates/index.md` word for word, since skills rely on it. A line that a newer kstack reworded no longer matches, and the template's text is the fix.
 - **A fact**, such as the merge method or the default branch, against the read-only `gh` calls.
-- **The tracker doc**: its eight core headings, as [TRACKER.md](TRACKER.md), The core headings, says. A tracker doc came from a template when its title is that template's title, `# Tracker: GitHub Issues` or `# Tracker: local files`. Its opening paragraph doesn't tell: setup fills in its path, and a newer kstack can reword it. A refused doc stays as it is.
+- **The tracker doc**: its eight core headings, as [TRACKER.md](TRACKER.md), The core headings, says. A tracker doc came from a template when its title is that template's title, `# Tracker: GitHub Issues` or `# Tracker: local files`. Its opening paragraph doesn't tell: setup fills in its path, and a newer kstack can reword it. Step 2 still reads that paragraph for the repo and its check. A refused doc stays as it is.
+- **A GitHub tracker doc's own facts**: run [TRACKER.md](TRACKER.md)'s steps 3 and 4 and its Shareable link read, on the repo the doc names or the one step 2 picks, with the repo named as TRACKER.md's step 2 says. They give the Issues check, the labels the repo still lacks, and the visibility.
 
 For each, write the proposed fix: the new line, with what you found that backs it. A stale command whose replacement the repo doesn't show becomes Open, with where you looked.
 
@@ -48,7 +50,7 @@ Ask for a yes, which can take some items and leave others, or for corrections. T
 
 ## 5. Write what the dev took
 
-Write each addition and fix the dev said yes to, word for word as the draft showed it with the dev's corrections in, and each Open heading the dev answered, with that answer in place of the Open line. Create the labels they took. A tracker doc on local files that you add gets its `tracker/` folder, as [TRACKER.md](TRACKER.md) says. Leave every other line as it is. Then run `sh "${CLAUDE_PLUGIN_ROOT}/scripts/index.sh"` from the repo root.
+Write each addition and fix the dev said yes to, word for word as the draft showed it with the dev's corrections in, and each Open heading the dev answered, with that answer in place of the Open line. Create the labels they took, with `--repo` as [TRACKER.md](TRACKER.md) says. A tracker doc on local files that you add gets its `tracker/` folder, as [TRACKER.md](TRACKER.md) says. Leave every other line as it is. Then run `sh "${CLAUDE_PLUGIN_ROOT}/scripts/index.sh"` from the repo root.
 
 **Done when** each item the dev took and each answer the dev gave is in its file, and nothing else in the docs changed.
 
