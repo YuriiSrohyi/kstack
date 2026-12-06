@@ -6,7 +6,7 @@ The check adds what is missing, shows what no longer matches, lists the Open hea
 
 ## 1. Read what is written
 
-Read the index in each home: the Local home's `index.md`, and the `## kstack` section of `CLAUDE.md` or `AGENTS.md`. A doc in both homes is read from the Local home, which wins. Read each doc the index names. Then look in the Local home for each shaped doc's file, at the file name that [Where things go](SKILL.md#where-things-go) gives. A file there that no index line in either home names is a written doc whose line was lost, such as to two one-doc setups writing `index.md` at the same moment: read it too. The home of the written docs is the home for anything you add.
+Read the index in each home: the Local home's `index.md`, and the `## kstack` section of `CLAUDE.md` or `AGENTS.md`. A doc in both homes is read from the Local home, which wins. Read each doc the index names. Then look in the Local home for each shaped doc's file, at the file name that [Where things go](SKILL.md#where-things-go) gives. A file there whose doc no index line in either home names is a written doc whose line was lost, such as to two one-doc setups writing `index.md` at the same moment: read it too. The home of the written docs is the home for anything you add.
 
 **Done when** you hold every index line and every written shaped doc, with its path, a Local-home file that no line names included.
 
