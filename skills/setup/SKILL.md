@@ -59,7 +59,7 @@ Read every template in `${CLAUDE_PLUGIN_ROOT}/templates/`. Each guide line says 
 
 Fill the review-and-land doc's PR, The important flag and Merge lines from what the repo shows: the allowed merge methods, the branch rules and required checks, the PR template, CODEOWNERS and recent merged PRs' titles. Draft the **Risk list** from the code: a `migrations/` folder, an auth, tenancy or payments module, a contract or schema package, the paths CODEOWNERS guards. It is a guess the dev corrects.
 
-**Done when** every heading of the five shaped docs has its value in your notes, each Open one with where you looked, and every own doc has its path.
+**Done when** every heading of the five shaped docs, except the tracker headings that the tracker step fills, has its value in your notes, each Open one with where you looked, and every own doc has its path.
 
 ### 3. Ask the three questions
 
