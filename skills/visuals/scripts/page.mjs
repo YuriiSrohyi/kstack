@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 // Writes a self-contained HTML page from a Markdown file: each ```mermaid block becomes a diagram.
-//   node page.mjs <in.md> [out.html]
+//   node page.mjs <in.md> [out.html]    (no out.html: page.html in a fresh folder under the temp dir)
 // The page inlines the pinned Mermaid bundle in vendor/, so it makes no network request.
 // Prints the page's path. Exit 0: written. Exit 2: bad input, and nothing is written.
 // Plain node, no dependencies.
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
 const [input, output] = process.argv.slice(2);
 
@@ -66,5 +68,6 @@ mermaid.run();
 </body>
 </html>
 `;
-writeFileSync(output, page);
-console.log(output);
+const path = output ?? join(mkdtempSync(join(tmpdir(), "visuals-")), "page.html");
+writeFileSync(path, page);
+console.log(path);

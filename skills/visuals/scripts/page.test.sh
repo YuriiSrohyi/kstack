@@ -58,6 +58,13 @@ for v in p1 d1 p2 d2; do eval "[ -n \"\$$v\" ]" || fail "series: $v missing or u
 if grep -qF '<script>alert(1)' "$tmp/series.html"; then fail "series: a raw script tag from the input reached the page"; fi
 if grep -qF '<b>server' "$tmp/series.html"; then fail "series: raw HTML from a paragraph reached the page"; fi
 
+# With no out.html, the page goes to a new file in a fresh temp folder, outside the repo.
+out="$(cd "$tmp" && TMPDIR="$tmp" node "$here/page.mjs" one.md)" || fail "default out: exit $?"
+case "$out" in "$tmp"/*/*.html) ;; *) fail "default out: '$out' is not a file in a fresh folder under TMPDIR" ;; esac
+[ -s "$out" ] || fail "default out: no page at '$out'"
+out2="$(TMPDIR="$tmp" node "$here/page.mjs" "$tmp/one.md")"
+[ "$(dirname "$out2")" != "$(dirname "$out")" ] || fail "default out: two runs shared a folder"
+
 # Bad input exits 2 with a usage line on stderr, and writes nothing.
 bad() { # <case> <args...>
   name="$1"; shift
