@@ -88,7 +88,7 @@ Edit, commit and file nothing until every row has an answer.
 
 ## 5. Apply
 
-Before you edit any doc, rule file or skill, load `writing-for-agents`, and write with it.
+Before you edit any doc, rule file or skill, load `kstack:writing-for-agents`, and write with it.
 
 File each approved kstack issue first, so a Local notes line or a project doc line that names it can carry its URL.
 
@@ -128,7 +128,7 @@ When a kstack skill misled the session, or left out a step, the fix goes in that
 
 ## 6. Land
 
-Push each branch and open one PR per repo, as the review-and-land doc's PR says. A repo that didn't take kstack has no branch, so this step opens no PR there. Write each body with `technical-writing`:
+Push each branch and open one PR per repo, as the review-and-land doc's PR says. A repo that didn't take kstack has no branch, so this step opens no PR there. Write each body with `kstack:technical-writing`:
 
 - **Summary**: the session, with its id, and what the retro changes.
 - **Rows**: one line per approved row with its rung, its commit, and for a check its red and green commands with the key lines of their output, plus the Checks line's commit when there is one.

@@ -21,7 +21,7 @@ Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-
 
 ## 2. Grill
 
-Load `grilling` and `domain-modeling`, and run the grill on each capability. Use the glossary's terms, and write a term or decision into the glossary or an ADR the moment it settles, as `domain-modeling` says. It stays a draft until step 4 carries it into its Effort.
+Load `kstack:grilling` and `kstack:domain-modeling`, and run the grill on each capability. Use the glossary's terms, and write a term or decision into the glossary or an ADR the moment it settles, as `domain-modeling` says. It stays a draft until step 4 carries it into its Effort.
 
 **Prototype before asking.** Before each question goes to the dev, classify it. A fact you could observe by running something you settle yourself: what the app does today, a behaviour, a layout, a timing, an output.
 
@@ -30,7 +30,7 @@ Load `grilling` and `domain-modeling`, and run the grill on each capability. Use
 
 Then put the result in front of the dev, and let it decide the question or frame it. Questions are for product and preference calls no experiment settles.
 
-**Design** in the grill: load `codebase-design` when the idea adds or reshapes a module, a public interface, an API or a background job.
+**Design** in the grill: load `kstack:codebase-design` when the idea adds or reshapes a module, a public interface, an API or a background job.
 
 **Fog**: the idea is **foggy** when its decisions open more decisions than they close, or need work outside this session to settle (research, a person outside it, several prototypes in sequence). Stop grilling a foggy idea and go to step 4.
 
@@ -65,8 +65,8 @@ All six lines and the Route, every time; Out of scope is where silent disagreeme
 Each Effort takes one route:
 
 - **Foggy → a wayfinder map.** `wayfinder` is human-only, so hand it over: write the destination as you understand it and the open decisions you found, and tell the dev to run `/kstack:wayfinder` with them. In Effort mode, report the same back to `kstack:effort`, which stops there.
-- **Small → one agent-ready issue.** Small means a single **slice**: `to-tickets` would make exactly one ticket of it, for one actor, that one fresh session builds, tests and verifies with no design decision left. Work that slices into several tickets, such as a schema change plus the screens of two actors, is a feature and takes the spec route, however quickly one session could type it. Write the issue to `agent-ready`'s template and shape, and file it with `ready-for-agent`, unassigned. Then run `agent-ready`'s check on the filed issue and edit it until every gap is closed. Spec is skipped, and that issue is the Effort.
-- **Clear → a spec.** Invoke `to-spec` in this session for that Effort's restate block, as `to-spec --effort` in Effort mode; this conversation is its input.
+- **Small → one agent-ready issue.** Small means a single **slice**: `to-tickets` would make exactly one ticket of it, for one actor, that one fresh session builds, tests and verifies with no design decision left. Work that slices into several tickets, such as a schema change plus the screens of two actors, is a feature and takes the spec route, however quickly one session could type it. Write the issue to `agent-ready`'s template and shape, and file it with `ready-for-agent`, unassigned. Then run `kstack:agent-ready`'s check on the filed issue and edit it until every gap is closed. Spec is skipped, and that issue is the Effort.
+- **Clear → a spec.** Invoke `kstack:to-spec` in this session for that Effort's restate block, as `to-spec --effort` in Effort mode; this conversation is its input.
 
 Each glossary or ADR edit goes into its Effort's artifact as an acceptance criterion with the entry's text, so the session that builds it commits the entry beside the code.
 

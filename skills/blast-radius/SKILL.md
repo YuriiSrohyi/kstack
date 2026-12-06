@@ -58,6 +58,6 @@ Rung 4 is usually one small script that imports the same library the app ships a
 - **Before you merge.** The cheapest test or repro that catches the real bug, including the script you wrote.
 - **Not done.** Each step you skipped or did differently, with why.
 
-Write it with `technical-writing`, cite real code, and strip anything private before it goes anywhere public.
+Write it with `kstack:technical-writing`, cite real code, and strip anything private before it goes anywhere public.
 
 **Reply:** the writeup above, with the one safety fact either proven or marked unproven.

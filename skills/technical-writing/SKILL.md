@@ -5,7 +5,7 @@ description: The style for prose a person reads: PR bodies, issue comments, clos
 
 # Technical writing
 
-Write so a tired engineer understands on the first read. This covers prose people read: PR bodies, issue and PR comments, closing comments, and commit messages. Skills that explain work to a person in the session, such as a catch-up, load it for their replies too. Docs that agents read (skills, `CLAUDE.md`, `docs/agents/`) follow `writing-for-agents` instead.
+Write so a tired engineer understands on the first read. This covers prose people read: PR bodies, issue and PR comments, closing comments, and commit messages. Skills that explain work to a person in the session, such as a catch-up, load it for their replies too. Docs that agents read (skills, `CLAUDE.md`, `docs/agents/`) follow `kstack:writing-for-agents` instead.
 
 Three rules sit above the rest:
 

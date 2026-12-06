@@ -29,7 +29,7 @@ A call the spec needs that the design leaves open gets decided here, from the pr
 
 Sketch the **test seams**: the interfaces the tests will drive the feature through. Prefer existing seams to new ones, and the highest seam that reaches the behaviour; the fewer seams the better, and one is ideal. Each seam says what it catches and what it misses, so the tickets know what the tests prove and what is left to How we'll verify.
 
-Seams follow the rule in `agent-ready`. Load it now: it defines pre-agreed, existing and new seams, and the ticket template the tickets will copy these seams into.
+Seams follow the rule in `kstack:agent-ready`. Load it now: it defines pre-agreed, existing and new seams, and the ticket template the tickets will copy these seams into.
 
 - **Existing** seams need no approval.
 - **New** seams wait for the dev:
@@ -56,7 +56,7 @@ Two projects lack a part an App line names:
 
 ## 4. Migration safety
 
-Only when the design changes the database schema; otherwise go to step 5. Load `deprecation-and-migration` and plan the change expand/contract, so the deployed code keeps running against the new schema while the deploy migrates. The section holds:
+Only when the design changes the database schema; otherwise go to step 5. Load `kstack:deprecation-and-migration` and plan the change expand/contract, so the deployed code keeps running against the new schema while the deploy migrates. The section holds:
 
 - **Expand**: what this Effort adds, in additive phases.
 - **Deployed-code test**: why the code serving now runs on the new schema.

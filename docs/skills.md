@@ -89,8 +89,9 @@ For the driver. The cases and plants are in the fixture's `cases/README.md`.
 One `### kstack:<name>` section per skill.
 
 - **Naming:**
-  - An adopted copy, or a fork that takes over an Upstream skill's job, keeps the Upstream name, so Upstream skills that call it by bare name still reach it.
+  - An adopted copy, or a fork that takes over an Upstream skill's job, keeps the Upstream name, so Upstream skills that call it by bare name still reach it when no other installed plugin has that name.
   - Builds and hybrids get new names.
+  - **A kstack skill calls another by its full name**, `kstack:<name>`, never the bare name. A bare name fails when another installed plugin has a skill of that name: in [Catch-up with bq](https://github.com/YuriiSrohyi/kstack/issues/34)'s load check, `grilling` matched both `kstack:grilling` and `mattpocock-skills:grilling`, and the call was refused. An adopted copy stays verbatim, so a bare call inside one makes it a fork.
 - **Fields:**
   - **Verdict**: `adopt`, `fork` or `build`.
   - **Sources**: the Upstream paths it's copied or forked from, e.g. `mattpocock: skills/productivity/grilling/`. One or more; `none` for a build.
