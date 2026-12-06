@@ -85,5 +85,7 @@ bad "no arguments"
 bad "missing input" "$tmp/nope.md" "$tmp/bad.html"
 bad "unreadable input" "$tmp" "$tmp/bad.html"
 bad "no Mermaid block" "$tmp/prose.md" "$tmp/bad.html"
+bad "out.html in a missing folder" "$tmp/one.md" "$tmp/nodir/bad.html"
+[ ! -e "$tmp/nodir" ] || fail "out.html in a missing folder: created the folder"
 
 echo "ok: page.mjs writes a self-contained page"
