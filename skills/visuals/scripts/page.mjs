@@ -65,7 +65,7 @@ ${bundle}
 <body>
 ${body}
 <script>
-mermaid.initialize({ startOnLoad: false, securityLevel: "strict" });
+mermaid.initialize({ startOnLoad: false, securityLevel: "strict", deterministicIds: true });
 mermaid.run();
 </script>
 </body>
