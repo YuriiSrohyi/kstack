@@ -4,7 +4,7 @@ kstack has no package dependencies and installs nothing. Its scripts call tools 
 
 ## Pins
 
-- **Mermaid 12.4.1**: `skills/visuals/scripts/vendor/mermaid.min.js`, the `dist/mermaid.min.js` of the npm tarball `mermaid-12.4.1.tgz`, with its `LICENSE` and `THIRD_PARTY_NOTICES` beside it. Its sha256 is `9b5293fd4b93ee841010d1089147c585d2a29a7f9605070d2a0d8d3c32f90820`, and `skills/visuals/scripts/page.test.sh` checks it. There is no package manifest and no lockfile.
+- **Mermaid 12.4.1**: `skills/visuals/scripts/vendor/mermaid.min.js`, the `dist/mermaid.min.js` of the npm tarball `mermaid-12.4.1.tgz`, with its `LICENSE` and `THIRD_PARTY_NOTICES` beside it. Its sha256 is pinned in one place, `skills/visuals/scripts/page.test.sh`, which checks the committed file against it. There is no package manifest and no lockfile.
 
 ## Finding upgrades
 
@@ -12,7 +12,7 @@ kstack has no package dependencies and installs nothing. Its scripts call tools 
 
 1. Download that release's tarball (`npm view mermaid@<version> dist.tarball`) into an empty temp folder, and check its sha512 against `npm view mermaid@<version> dist.integrity`.
 2. Copy `package/dist/mermaid.min.js`, `package/LICENSE` and `package/THIRD_PARTY_NOTICES` over the files in `skills/visuals/scripts/vendor/`.
-3. Put the new version and sha256 here under Pins and in `page.test.sh`, read the changelog for changes to `initialize`, `run` or `securityLevel`, and run the full check. `page.mjs` refuses a bundle that holds `<script` or `</script`.
+3. Put the new version here under Pins and the new sha256 in `page.test.sh`, read the changelog for changes to `initialize`, `run` or `securityLevel`, and run the full check. `page.mjs` refuses a bundle that holds `<script` or `</script`.
 4. Before the PR, run the page script on a file with two diagrams and open the page with the network off: both draw.
 
 ## Reach
@@ -21,7 +21,9 @@ kstack has no package dependencies and installs nothing. Its scripts call tools 
 
 ## Guard
 
-None: nothing is installed, so there is no install script to run. A Mermaid upgrade is a manual copy, checked as Finding upgrades says.
+- **Install scripts**: none. Nothing is installed, so no install script runs.
+- **Release age**: no minimum is set. Mermaid 12.4.1 was pinned on 2026-12-06, five days after its release on 2026-12-01.
+- A Mermaid upgrade is a manual copy, checked against the registry's integrity hash as Finding upgrades says.
 
 ## Fix forward
 
