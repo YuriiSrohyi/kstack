@@ -9,9 +9,13 @@
 >
 > A heading with a guide line, in italics, needs the project's answer: replace the guide line with it. Keep a written line below it as the default where the repo shows no other rule. A line that has a default is never Open.
 >
+> `<owner>/<repo>`, in the opening paragraph and the check below it, is the repo that setup's tracker step picks: fill in each one, and leave no placeholder.
+>
 > Drop this note from the written doc.
 
-Specs, tickets and Efforts live as issues in this repo. Every operation runs through the `gh` CLI, which infers the repo from `git remote -v` inside a clone; `{owner}/{repo}` in a `gh api` path is filled in by `gh`. Write a multi-line body or comment to a file and pass it with `--body-file`. `gh` 2.99 or later is needed for `--attach`, and 2.94 or later for `--add-sub-issue`.
+Specs, tickets and Efforts live as issues in the GitHub repo `<owner>/<repo>`. Every operation runs through the `gh` CLI, which acts on the repo it resolves, and `{owner}/{repo}` in a `gh api` path is that repo too. It isn't always `origin`'s: in a clone with more than one GitHub remote, such as a fork with an `upstream` remote, `gh` can resolve to the other one, and `gh repo set-default` can point it at any repo. Write a multi-line body or comment to a file and pass it with `--body-file`. `gh` 2.99 or later is needed for `--attach`, and 2.94 or later for `--add-sub-issue`.
+
+**Check the repo before the session's first write.** Before the first command in a session that writes to the tracker, whether it creates, comments, claims, labels, edits or closes, run `gh repo view --json nameWithOwner`. It must print `<owner>/<repo>`. When it prints any other repo, stop: write nothing, and tell the dev both names. Never run `gh repo set-default` to fix it: pointing `gh` at the repo is the dev's call. Reads need no check, and a session runs it once, not before every command.
 
 ## Create
 
