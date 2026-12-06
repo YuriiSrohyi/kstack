@@ -63,7 +63,7 @@ Track the signup form's pending state with useActionState
 Sources:
 - react 19.1.0: https://react.dev/reference/react/useActionState#usage
 - React 19 release notes: https://react.dev/blog/2024/12/05/react-19#actions
-  "useTransition now supports async functions [...] to handle pending states automatically"
+  "In React 19, we're adding support for using async functions in transitions to handle pending states, errors, forms, and optimistic updates automatically."
 UNVERIFIED:
 - Whether the action runs again on a resubmit while pending: the types allow it, the docs don't say, and no run checked it.
 ```

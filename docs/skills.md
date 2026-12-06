@@ -16,15 +16,19 @@ The terms this file uses, such as Verdict, Take, Case and Result, are defined in
 
 | Upstream | Repo | Reviewed through | On |
 |---|---|---|---|
-| mattpocock | [mattpocock/skills](https://github.com/mattpocock/skills) | `5beb35b040e3de97e54fa9e386d7e42d15c295c2` | 2026-10-23 |
-| pstack | [backnotprop/pstack](https://github.com/backnotprop/pstack) | `e44668c2aad92eacf4e84df47984121fefb11b82` | 2026-10-23 |
-| addyosmani | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | `aeac41d4d005999432bb7312f7ff06383a91d59d` | 2026-10-23 |
+| mattpocock | [mattpocock/skills](https://github.com/mattpocock/skills) | `72188b29f453b07d5759c56e303e1542cb1cea92` | 2026-12-06 |
+| pstack | [backnotprop/pstack](https://github.com/backnotprop/pstack) | `dc94ac8e82547383d997359742240076e43cf474` | 2026-12-06 |
+| addyosmani | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | `57d90c8b288b6d87787e6451f24af6e095ef4488` | 2026-12-06 |
 
-- The pins are bq's, because kstack's copies are bq's copies.
+- The pins started as bq's, because kstack's copies were bq's copies. The first `/kstack:upstream` run moved them in [Upstream run 2026-12-06](UPSTREAM_PR).
 - `/kstack:upstream` diffs each Upstream from its Reviewed-through commit, then moves it to the HEAD it reviewed.
 - Copies and forks are taken from the Reviewed-through commit, never a newer HEAD, so the next diff starts where our copy does.
 - Each Upstream's MIT notice is kept in `LICENSES/`.
 - Adding an Upstream is a hand-made PR: a new row, pinned to the commit someone reviewed it at.
+- A Source that Upstream deleted is pinned to the last commit that had it: `<path> at <sha> (deleted upstream in <version>)`. Our copy keeps what we took, and the next run has no diff for it.
+- **Not taken for every entry**:
+  - pstack's `agents/openai.yaml` in each skill: Codex metadata the mirror generates, and kstack runs on Claude Code.
+  - addyosmani's `references/shared/` copies of the root checklists in each skill, and the links that point at them: our skills link one copy in `references/`, as Beside skills says.
 
 ## Building a skill
 
@@ -224,7 +228,7 @@ One `### kstack:<name>` section per skill.
 - **Verdict**: fork
 - **Sources**:
   - mattpocock: `skills/engineering/codebase-design/`
-  - pstack: `skills/architect/references/design-red-flags.md`
+  - pstack: `skills/architect/references/design-red-flags.md` at `e44668c` (deleted upstream in 0.15.43; its PR names the lost interface-depth wording as a tradeoff)
   - pstack: `skills/principle-make-operations-idempotent/`
   - addyosmani: `skills/api-and-interface-design/`
 - **Lean**: The deep-module vocabulary unchanged, plus three references in the skill's folder. Going deeper gets a "read when" line for each, and the description gets two triggers: a public or network API, and a job or mutation that must be safe to run twice.
@@ -280,7 +284,7 @@ One `### kstack:<name>` section per skill.
   - Publishes through the project's tracker doc, so Upstream's local-files branch and its setup pointer are gone.
   - Model-invocable, so `kstack:effort` can reach it. Upstream is human-only.
   - **Tracker operations** ([Port the planning skills](https://github.com/YuriiSrohyi/kstack/issues/30)): each tracker step names its tracker doc heading: Read, Create, Edit, Children, Blocking, Claim and Triage labels. It makes a ticket a child through Children, which on local files means a file in the Effort's folder. With Blocking as "None", it writes a `Blocked by:` line, one of the top lines where the tracker doc's file format has them and otherwise the body's first line, and its report names that fallback.
-- **Not taken**: none
+- **Not taken**: Upstream's optional Parent section with the parent's title: a ticket becomes a child through the tracker doc's Children, and its shape comes from `kstack:agent-ready` ([Upstream run 2026-12-06](UPSTREAM_PR)).
 - **Decided in**: bq: Scope, design and tickets; collision edges in bq: One-command Flow; modes in bq: Build bq:to-tickets
 - **Status**: live
 
@@ -313,6 +317,7 @@ One `### kstack:<name>` section per skill.
   - pstack: `skills/poteto-mode/playbooks/refactoring.md`
   - addyosmani: `skills/incremental-implementation/` (scope discipline only)
   - addyosmani: `.claude/commands/build.md` (clean baseline and stop-list only)
+  - pstack: `skills/poteto-mode/worker.md` (the base-problem rule only: hold only for a failing run at this head or a bug a user would hit, and report a problem the base already has in one line). Not built yet: [#73](https://github.com/YuriiSrohyi/kstack/issues/73).
 - **Lean**: Runs one whole Checkpoint from a ticket reference. With a "stop after commit" option it runs the Implement Stage alone, for a spike.
   - **Preflight**, in order:
     1. Claim the ticket, as the tracker doc's Claim says. Stop if someone else holds it.
@@ -508,7 +513,7 @@ One `### kstack:<name>` section per skill.
 - **Verdict**: fork
 - **Sources**:
   - mattpocock: `skills/engineering/code-review/`
-  - pstack: `skills/interrogate/` (the buckets, the lead-judgment filters, and the rubric's correctness and root-cause lenses only)
+  - pstack: `skills/interrogate/` at `e44668c` (the buckets, the lead-judgment filters, and the rubric's correctness and root-cause lenses only). Its `references/`, which held them, were deleted upstream in 0.15.35 and 0.15.43, when it became an `arena` panel.
   - addyosmani: `skills/constraint-driven-development/` (the guard only)
   - addyosmani: `skills/code-review-and-quality/` (dependency upgrades and structural remedies only)
   - addyosmani: `skills/code-simplification/` (the rules for fixing only)
@@ -536,6 +541,7 @@ One `### kstack:<name>` section per skill.
   - interrogate's multi-model fan-out: under Claude Code both reviewers run on Claude.
   - interrogate's "never auto-apply": Review owns refactoring, since `tdd` keeps it out of the loop.
   - code-review-and-quality's mutation probe: `tdd`'s red-first rule already proves each test can fail.
+  - mattpocock's review of uncommitted work (`git diff --merge-base` plus untracked files): Review covers the commits since the fixed point, `kstack:implement` leaves a clean tree before it, and its own fix commits would mix with uncommitted work ([Upstream run 2026-12-06](UPSTREAM_PR)).
   - doubt-driven-development's cross-model call through Codex or Gemini CLI: out of scope until a dev runs a second model family's CLI; the merge yes is a human look anyway (bq: Unattended Flow).
 - **Decided in**: bq: Review, PR and land; built in bq: Build bq:code-review; `deprecation-and-migration` on the Risk axis in bq: After merge: deploy health and rollback; the upgrade reference in bq: Dependency upgrades
 - **Status**: live
@@ -566,8 +572,9 @@ One `### kstack:<name>` section per skill.
   - Project specifics, such as the tenancy rule, come from the Project docs. Where they differ from the skill, they win: a project can choose a looser design on purpose, such as bearer tokens over cookie sessions.
   - The threat model ends with a Done when: boundaries, assets, STRIDE and abuse cases written before code, and the abuse cases are the first tests, red before their fix.
   - The severities keep the auditor's criteria and drop its sprint-based actions. A finding with no proof of concept is at most Medium.
-  - Its SKILL.md links the checklist as `${CLAUDE_PLUGIN_ROOT}/references/security-checklist.md`, per Beside skills. `hardening-patterns.md` is unchanged: its `../../../references/` links resolve in our layout too, and a file read with Read gets no variable replaced. SKILL.md's pointer to the rejected `debugging-and-error-recovery` now means `diagnosing-bugs`. Its Verification checklist ends with a Not done line.
-- **Not taken**: none
+  - Its SKILL.md links the checklist as `${CLAUDE_PLUGIN_ROOT}/references/security-checklist.md`, per Beside skills. `hardening-patterns.md` is Upstream's, with one word changed: "For the 2021 ordering" reads "For the 2025 numbering", since the checklist follows OWASP Top 10:2025 and Upstream left the line behind. Its `../../../references/` links resolve in our layout too, and a file read with Read gets no variable replaced. SKILL.md's pointer to the rejected `debugging-and-error-recovery` now means `diagnosing-bugs`. Its Verification checklist ends with a Not done line.
+  - SKILL.md's SSRF line says how to close the rebinding gap (a transport that connects only to the validated addresses, with the original hostname kept for `Host`, SNI and certificates), in place of Upstream's pointer to the pattern alone ([Upstream run 2026-12-06](UPSTREAM_PR)).
+- **Not taken**: Upstream's "session cookies" in the description: the trigger is narrowed on purpose, and session handling already falls under auth.
 - **Decided in**: bq: Review, PR and land
 - **Status**: live
 
@@ -666,7 +673,7 @@ One `### kstack:<name>` section per skill.
 - **Sources**:
   - mattpocock: `skills/engineering/implement-spec/`
   - pstack: `skills/poteto-mode/SKILL.md` (routing, Autonomy, and owning each subagent's work only)
-  - pstack: `skills/poteto-mode/playbooks/orchestrate.md` (the coordinator's rules only)
+  - pstack: `skills/poteto-mode/playbooks/orchestrate.md` at `e44668c` (the coordinator's rules only; deleted upstream in 0.15.43, when program-scale work moved to `figure-it-out`)
   - addyosmani: `.claude/commands/build.md` (auto mode's single go-ahead, clean baseline and resume-by-rerun only)
   - pstack: `skills/poteto-mode/playbooks/autopilot-stack.md` ("deliver, then keep your hands off" and its never-merge list only)
   - pstack: `skills/show-me-your-work/` (the trail's rules only)
@@ -715,6 +722,7 @@ One `### kstack:<name>` section per skill.
   - pstack `feature.md`'s `how` and `architect` steps, which `kstack:scope` and `kstack:codebase-design` cover. Its throughput checkpoint is a Source of `kstack:to-tickets`.
   - `orchestrate.md`'s state store, sub-coordinators, cloud workers and retro watcher: one run is one Effort, its state is on the tracker, and `kstack:ship` watches its deploy.
   - `/build auto`'s plan file and plan approval: tickets live on the tracker, and the go-ahead is on the spec.
+  - `implement-spec`'s rewrite of the PR body before it marks the PR ready: `kstack:ship` writes the final body with `kstack:pr` before `gh pr ready` ([Upstream run 2026-12-06](UPSTREAM_PR)).
 - **Decided in**: bq: One-command Flow; unattended mode in bq: Unattended Flow; ported in [Port kstack:effort](https://github.com/YuriiSrohyi/kstack/issues/29)
 - **Status**: live
 
@@ -781,7 +789,7 @@ One `### kstack:<name>` section per skill.
 ### kstack:how
 
 - **Verdict**: fork
-- **Sources**: pstack: `skills/how/`
+- **Sources**: pstack: `skills/how/` at `e44668c`. Upstream collapsed it to one read-only subagent in 0.15.42 and deleted both prompts; whether ours keeps its split is [#70](https://github.com/YuriiSrohyi/kstack/issues/70).
 - **Lean**: Answers "how does X work" and "where should this live". It keeps the explorer and explainer split, its two prompts, and the output contract: Overview, Key Concepts, How It Works, Where Things Live, Gotchas. Our changes:
   - Every subagent runs on the session model. We drop the Grok and Opus slugs.
   - Inside a subagent, such as `kstack:implement`'s brief subagent or `kstack:teach`, it explores inline, since subagents can't start subagents. It goes by being dispatched, not by its tool list, since a subagent can still list an `Agent` tool.
@@ -796,7 +804,7 @@ One `### kstack:<name>` section per skill.
 ### kstack:why
 
 - **Verdict**: fork
-- **Sources**: pstack: `skills/why/`
+- **Sources**: pstack: `skills/why/` at `e44668c`. Upstream cut it to one paragraph in 0.15.42 and deleted every reference; whether ours keeps its pipeline is [#70](https://github.com/YuriiSrohyi/kstack/issues/70).
 - **Lean**: Answers "why is the code like this". It keeps the code anchor (`git blame`, `git log`, `gh pr view`), one investigator per evidence category, the synthesizer, and the confidence language from its epistemics reference. Our changes:
   - Every subagent runs on the session model.
   - The source playbooks stay. Each runs only when its MCP is connected, so the tracker and git are enough for any project. Git and `gh` always run, and so does the tracker the tracker doc names, through its CLI or its MCP.
@@ -927,6 +935,18 @@ One `### kstack:<name>` section per skill.
 - **Decided in**: bq: Helpers and self-improvement; the fork by `kstack:retro` on bq: Scenario run: Unattended Flow, run 1
 - **Status**: live
 
+### kstack:no-prose
+
+- **Verdict**: fork
+- **Sources**:
+  - pstack: `skills/no-prose/`
+  - pstack: `skills/poteto-mode/playbooks/eval.md` (the blinding and grading rules only)
+- **Lean**: Audits a project's agent-facing text: delete prose that restates code, turn enforceable rules into types, lints or tests, prune what's left by a blinded three-arm ablation with a rule written before any run, and turn recurring failures into checks. It's the method behind [Skill evals for kstack](https://github.com/YuriiSrohyi/kstack/issues/71). Pstack cut most of its skill text without a published eval, and the author's stated way to prove such a cut is this one.
+  - **For kstack**: the arms run as `claude -p` children with `--plugin-dir`, as `scripts/drive.sh` starts them; a fresh Claude subagent judges in place of another vendor's model, as the Not taken lines on multi-model fan-out trade; the `principle-encode-lessons-in-structure` step folds in, since `principle-*` is in Not used; and its description must not compete with `kstack:retro` or `kstack:writing-for-agents`.
+- **Not taken**: none
+- **Decided in**: [Upstream run 2026-12-06](UPSTREAM_PR); build in [#72](https://github.com/YuriiSrohyi/kstack/issues/72)
+- **Status**: planned
+
 ## Not used
 
 Upstream skills we considered and rejected. Only explicit rejections get a row.
@@ -945,7 +965,7 @@ The reason must hold in any project, since kstack runs in any project. When a sk
 | addyosmani `test-driven-development` | Refactors inside the loop and writes failing tests in batches, which conflicts with tracer bullets. Its description competes with `tdd`. | bq: Implement and test |
 | addyosmani `context-engineering` | Teaches how to set up rules files, which `CLAUDE.md` and `writing-for-agents` cover. Its commit rule contradicts `implement`. | bq: Implement and test |
 | addyosmani `browser-testing-with-devtools` | Tied to the Chrome DevTools MCP. A project drives its browser through one tool, named in its verify skill. Its security rules are a Source of `kstack:verify`. | bq: Verify |
-| pstack `interrogate` | Its value is model diversity, which collapses to one family under Claude Code. Its buckets and filters are a Source of `kstack:code-review`. | bq: Review, PR and land |
+| pstack `interrogate` | Its value is model diversity, which collapses to one family under Claude Code. Its buckets and filters, from its references at `e44668c` (deleted upstream), are a Source of `kstack:code-review`. | bq: Review, PR and land |
 | pstack `no-comments` | A whole agent loop for a judgement call that belongs in a project's coding standards, and it leans on pstack `how`, `why` and `architect`. Its keep-list seeded `CODING_STANDARDS.md`. | bq: Review, PR and land |
 | pstack `unslop` | Five of its rules are in `kstack:technical-writing`. A second prose skill would compete with it. | bq: Review, PR and land |
 | pstack `principle-*` | Human-only one-liners. A principle a reviewer checks against is a project's coding standard. `model-the-domain`, `boundary-discipline`, `type-system-discipline`, `minimize-reader-load`, `fix-root-causes` and `subtract-before-you-add` seeded `CODING_STANDARDS.md`. The rest are already in `codebase-design`, `tdd`, `implement` or `verify`, or are thinking habits for the Helpers ticket. | bq: Review, PR and land |
@@ -963,7 +983,7 @@ The reason must hold in any project, since kstack runs in any project. When a sk
 | pstack `recall` | Rebuilds context from one person's transcripts. Shared work resumes from the tracker and git, where `kstack:handoff` leaves its note. | bq: Helpers and self-improvement |
 | pstack `correct`, `reflect` | `correct`'s ladder and proof rule and `reflect`'s approval gate are in `kstack:retro`. A second lessons skill would compete with it. | bq: Helpers and self-improvement |
 | pstack `sharpen`, `in-your-own-words` | One-paragraph prompts that leave nothing behind. Their useful lines live in `kstack:scope`'s restate and `to-spec`'s How we'll verify. | bq: Helpers and self-improvement |
-| pstack `architect` | Its red flags are in `kstack:codebase-design`, which owns sketching a design first. Its multi-model runners collapse to one family under Claude Code. `arena` goes to bq: One-command Flow. | bq: Helpers and self-improvement |
+| pstack `architect` | Since 0.15.43 a short brief: trace, sketch two shapes, pick. `kstack:codebase-design`'s Design It Twice and red flags cover it, and it owns sketching a design first. `arena` goes to bq: One-command Flow. | bq: Helpers and self-improvement; reworded in [Upstream run 2026-12-06](UPSTREAM_PR) |
 | addyosmani `shipping-and-launch` | A second end-of-work checklist would compete with `kstack:ship`, which runs the tail, and with `pr`'s rollback plan. Its first-hour checks and rollback triggers are a Source of `kstack:ship`. | bq: After merge: deploy health and rollback |
 | pstack `multi-phase-plan` playbook | A plan file competes with the tracker as the source of truth. Its "You see / Verify live" is the Verify: line, and its skip-the-plan rule is `kstack:scope`'s route for small work. | bq: Playbooks and other artifacts beside skills |
 | pstack `hillclimb` playbook | One change, one measurement, keep or revert is already a reference in `kstack:benchmark-checklist`. | bq: Playbooks and other artifacts beside skills |
@@ -976,3 +996,7 @@ The reason must hold in any project, since kstack runs in any project. When a sk
 | pstack `autopilot-stack` playbook | Stacked PRs with a single stacker, where one Effort is one PR. Its "deliver, then keep your hands off" and never-merge list are a Source of `kstack:effort`. | bq: Unattended Flow |
 | pstack `figure-it-out` | Designs a playbook for work that fits none, where every kind of work already has a Flow and unattended runs take only approved work with a spec. Its done-predicate is `to-spec`'s How we'll verify, and "inconclusive is not a pass" is `BLOCKED`. | bq: Unattended Flow |
 | pstack `show-me-your-work` | A TSV diary is a second store beside the tracker, and its review needs a second model family. Its trail rules are a Source of `kstack:effort`. | bq: Unattended Flow |
+| pstack `reframe` | A one-shot prompt that leaves nothing behind, like `sharpen`. `kstack:scope`'s grill and restate pin down the words, and the glossary keeps them. | [Upstream run 2026-12-06](UPSTREAM_PR) |
+| pstack `statechart` | Checks TLA+ or Lean 4 models and installs Java and Lean. kstack has no formal-verification Flow, and a proof only matches its spec. | [Upstream run 2026-12-06](UPSTREAM_PR) |
+| pstack `ketchup-video` | Rendering video costs far more tokens than a kstack session can spend. `kstack:visuals` and `kstack:ketchup` explain with pictures. | [Upstream run 2026-12-06](UPSTREAM_PR) |
+| addyosmani `accessibility-engineering`, its `accessibility-auditor` and `/a11y` | Tied to axe-core and pa11y on a web UI. A project that needs a11y gates names its tool in its verify doc and its bar in its coding standards, as with `browser-testing-with-devtools`. The auditor persona duplicates Review's axes, as `/ship`'s personas did. | [Upstream run 2026-12-06](UPSTREAM_PR) |
