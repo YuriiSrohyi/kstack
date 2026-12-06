@@ -53,7 +53,7 @@ Who answers depends on how you were started. Your prompt says when `kstack:effor
 4. **Next slice.** Back to step 2 with one more slice. **Done when** every behavior the ticket asks for that the seams can catch has a test that went red, then green.
 5. **Report**: the seams and their kinds, with any decided unattended; each test with the failure its red run printed; and a **Not done** list: each behavior left untested and each step skipped or done differently, with why. **Done when** each test's red reason is quoted from its run.
 
-**Refactoring is not part of the loop.** It belongs to the review stage (see the `code-review` skill), not the red → green implementation cycle.
+**Refactoring is not part of the loop.** It belongs to the review stage (see the `kstack:code-review` skill), not the red → green implementation cycle.
 
 ## Fail, never skip
 
