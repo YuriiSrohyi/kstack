@@ -19,7 +19,7 @@ Setup writes a project's Project docs: the five **shaped docs**, whose headings 
 - **Every heading holds one of four values**: the answer, a link to where the project already says it, **None** with a reason, or **Open** with where you looked: `Open: looked in the CI workflows and the README, found no rollback steps.` **Absence is Open.** A thing you didn't find, such as no test folder, no deploy workflow or no app yet, means that nobody has written it yet, never that the project has none: write Open, with where you looked. In a brand-new repo most headings are Open, and they fill up as the project grows. None is the project's own claim: write it only where the project's docs or the dev say so, such as a README line "This library has no UI", and cite it. A None line the template already holds, such as the local-files tracker's "None: files have no native edges.", is kstack's fact about the tracker: keep it. A line that has a default is never Open: keep the default where the repo shows no other rule.
 - **A shaped doc points.** Where the project already says it, in `CONTRIBUTING.md`, the README or its own docs, link there, such as "See `docs/agents/testing.md`, Checks." Copy only what is short.
 - **Only the dev marks a doc "not used".** Every doc gets a path in the index.
-- **Setup's writes stay in the repo's Project docs and in `~/.kstack/`.** Setup adds no permission rule and names none in its report, writes nothing in `~/.claude/`, builds no tooling (no test runner, CI, hooks or verify skill), and creates a label only on the dev's yes.
+- **Setup's writes stay in the repo's Project docs and in `~/.kstack/`.** Setup adds no permission rule and names none in its report, writes nothing in `~/.claude/`, builds no tooling (no test runner, CI, hooks or verify skill), and creates a label only on the dev's yes. It changes no `gh` or git setting, and never runs `gh repo set-default`.
 
 ## Where things go
 
@@ -55,11 +55,11 @@ Read every template in `${CLAUDE_PLUGIN_ROOT}/templates/`. Each guide line says 
 - end-to-end tooling, seed scripts and the test folders;
 - the manifests, lockfiles and runtime version files;
 - `CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`, the README and the docs they name;
-- read-only `gh`: `gh repo view --json nameWithOwner,defaultBranchRef,hasIssuesEnabled,visibility,squashMergeAllowed,mergeCommitAllowed,rebaseMergeAllowed`, `gh label list --limit 200`, and the default branch's rules, `gh api repos/{owner}/{repo}/rules/branches/<default>`. A call that fails is a fact for the Open line, not a stop.
+- read-only `gh`: `gh repo view --json nameWithOwner,defaultBranchRef,squashMergeAllowed,mergeCommitAllowed,rebaseMergeAllowed`, and the default branch's rules, `gh api repos/{owner}/{repo}/rules/branches/<default>`. A call that fails is a fact for the Open line, not a stop. The tracker's own reads, its labels, its visibility and whether Issues are on, wait for [the tracker step](TRACKER.md), which makes them once it has picked the repo.
 
 Fill the review-and-land doc's PR, The important flag and Merge lines from what the repo shows: the allowed merge methods, the branch rules and required checks, the PR template, CODEOWNERS and recent merged PRs' titles. Draft the **Risk list** from the code: a `migrations/` folder, an auth, tenancy or payments module, a contract or schema package, the paths CODEOWNERS guards. It is a guess the dev corrects.
 
-**Done when** every heading of the five shaped docs has its value in your notes, each Open one with where you looked, and every own doc has its path.
+**Done when** every heading of the five shaped docs, except the tracker headings that the tracker step fills, has its value in your notes, each Open one with where you looked, and every own doc has its path.
 
 ### 3. Ask the three questions
 
@@ -71,7 +71,7 @@ Ask in one message, as the turn's last reply, then wait for the answers:
 
 Then run [The tracker step](TRACKER.md) for the answer.
 
-**Done when** the dev has answered all three, and the tracker step's check has passed or the dev has picked local files.
+**Done when** the dev has answered all three, and the tracker step has picked the repo and found Issues on, or the dev has picked local files.
 
 ### 4. Show one draft
 
@@ -91,7 +91,7 @@ Ask for a yes, or for corrections. The dev can answer an Open heading now, or le
 
 Write each file as the draft showed it, word for word with the dev's corrections in, and with the template's text under each heading the draft only named: the dev said yes to that text. Then run `sh "${CLAUDE_PLUGIN_ROOT}/scripts/index.sh"` from the repo root and read that its output names the Local home and links `.scratch`. Create the labels the draft listed. For local files, create the `tracker/` folder as [TRACKER.md](TRACKER.md) says.
 
-**Done when** every file in the draft exists with its content, `.scratch` links to the Local home, and each label in the draft shows in `gh label list`.
+**Done when** every file in the draft exists with its content, `.scratch` links to the Local home, and each label in the draft shows in `gh label list`, with `--repo` as [TRACKER.md](TRACKER.md) says.
 
 ### 6. Report
 
@@ -102,7 +102,7 @@ End with three parts, then the Not done list:
 - **What it created outside the docs**: the labels, the Local home folder, the `.scratch` link and the `tracker/` folder, each that it made.
 - **Not done**: each step you skipped or did differently, with why, or "none".
 
-In the Shared home, add that the files are uncommitted, for the dev to land the way the project lands any change.
+In the Shared home, add that the files are uncommitted, for the dev to land the way the project lands any change. On GitHub Issues, when `gh` resolves to another repo than the one the tickets go into, say so, as [TRACKER.md](TRACKER.md)'s step 6 says.
 
 **Done when** the report, its Not done list included, is the turn's last reply.
 
@@ -111,7 +111,7 @@ In the Shared home, add that the files are uncommitted, for the dev to land the 
 `kstack:setup <doc>` writes one shaped doc. The caller is a skill that found the doc in neither home, or the dev.
 
 1. **Find the doc.** Run `sh "${CLAUDE_PLUGIN_ROOT}/scripts/index.sh" --home`, and look for the doc in both homes: the Local home's file, and the path that the index in either home gives. When the Local home has the doc's file but no index line in either home names the doc, its line was lost, such as to a second setup writing `index.md` at the same moment: add the line and run `scripts/index.sh`, both as step 4 does. Leave the doc's file as it is, and ask nothing. When the doc is there, say where, name any index line you put back, and return: the full form checks a written doc. **Done when** you know the doc is missing, or have returned with an index line that names it and, after a repair, `.scratch` linking to the Local home.
-2. **For the tracker doc, ask the one tracker question**: this repo's GitHub Issues, or local files. Name both, say that the Local home suggests local files, and wait for the dev's answer: never pick one by yourself. Then run [The tracker step](TRACKER.md). **Done when** the dev has picked a tracker, and the tracker step's check has passed and the dev has answered the labels to create, or the dev has picked local files.
+2. **For the tracker doc, ask the one tracker question**: this repo's GitHub Issues, or local files. Name both, say that the Local home suggests local files, and wait for the dev's answer: never pick one by yourself. Then run [The tracker step](TRACKER.md). **Done when** the dev has picked a tracker, and the tracker step has picked the repo and found Issues on, and the dev has answered the labels to create, or the dev has picked local files.
 3. **Read** only what that doc's template sends you to, as step 2 of the full form says, plus `CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md` and the README. **Done when** each of its headings has its value.
-4. **Write** the doc into the Local home, at the file name that [Where things go](#where-things-go) gives. Add the doc's line to the Local home's `index.md`, with its `.scratch/` path. When `index.md` doesn't exist, start it with the `## kstack` heading and the opening line from `templates/index.md`, and give it this doc's line only. For a tracker doc on local files, create the `tracker/` folder as [TRACKER.md](TRACKER.md) says. On GitHub Issues, create the labels the dev said yes to. Then run `sh "${CLAUDE_PLUGIN_ROOT}/scripts/index.sh"` from the repo root, which makes the `.scratch` link. **Done when** the doc and its index line exist, `.scratch` links to the Local home, each label the dev took shows in `gh label list`, and no other doc was written.
-5. **Show the dev what you wrote**: the doc's path and its text, the index line, the Open headings with what each holds back, what you created outside the doc, and the Not done list: each step you skipped or did differently, with why, or "none". Then return to the caller, or end when the dev called you. **Done when** the dev has seen it.
+4. **Write** the doc into the Local home, at the file name that [Where things go](#where-things-go) gives. Add the doc's line to the Local home's `index.md`, with its `.scratch/` path. When `index.md` doesn't exist, start it with the `## kstack` heading and the opening line from `templates/index.md`, and give it this doc's line only. For a tracker doc on local files, create the `tracker/` folder as [TRACKER.md](TRACKER.md) says. On GitHub Issues, create the labels the dev said yes to. Then run `sh "${CLAUDE_PLUGIN_ROOT}/scripts/index.sh"` from the repo root, which makes the `.scratch` link. **Done when** the doc and its index line exist, `.scratch` links to the Local home, each label the dev took shows in `gh label list`, with `--repo` as [TRACKER.md](TRACKER.md) says, and no other doc was written.
+5. **Show the dev what you wrote**: the doc's path and its text, the index line, the Open headings with what each holds back, what you created outside the doc, that `gh` resolves to another repo when [TRACKER.md](TRACKER.md)'s step 6 says so, and the Not done list: each step you skipped or did differently, with why, or "none". Then return to the caller, or end when the dev called you. **Done when** the dev has seen it.
