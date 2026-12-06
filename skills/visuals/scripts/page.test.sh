@@ -27,9 +27,6 @@ sum="$(node -e 'process.stdout.write(require("crypto").createHash("sha256").upda
 grep -qF '"use strict";var __esbuild_esm_mermaid_nm;' "$tmp/one.html" || fail "bundle: its start is missing from the page"
 grep -qF 'globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;' "$tmp/one.html" || fail "bundle: its end is missing from the page"
 
-# Self-contained: no src or href holds a URL.
-if grep -Eiq '(src|href)[[:space:]]*=[[:space:]]*["'"'"']?(https?:|//)' "$tmp/one.html"; then fail "self-contained: a src or href holds a URL"; fi
-
 # A build-up series: paragraphs and diagrams keep their order, and every byte of text is escaped.
 cat > "$tmp/series.md" <<'EOF'
 First the user saves.
@@ -87,5 +84,12 @@ bad "unreadable input" "$tmp" "$tmp/bad.html"
 bad "no Mermaid block" "$tmp/prose.md" "$tmp/bad.html"
 bad "out.html in a missing folder" "$tmp/one.md" "$tmp/nodir/bad.html"
 [ ! -e "$tmp/nodir" ] || fail "out.html in a missing folder: created the folder"
+
+# Self-contained: on every page written above, no src or href holds a URL.
+pages="$(find "$tmp" -name '*.html' | wc -l)"
+[ "$pages" -ge 5 ] || fail "self-contained: found only $pages pages to check"
+find "$tmp" -name '*.html' | while read -r page; do
+  if grep -Eiq '(src|href)[[:space:]]*=[[:space:]]*["'"'"']?(https?:|//)' "$page"; then fail "self-contained: a src or href holds a URL in $page"; fi
+done
 
 echo "ok: page.mjs writes a self-contained page"
