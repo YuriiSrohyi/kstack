@@ -25,7 +25,7 @@ The terms this file uses, such as Verdict, Take, Case and Result, are defined in
 - Copies and forks are taken from the Reviewed-through commit, never a newer HEAD, so the next diff starts where our copy does.
 - Each Upstream's MIT notice is kept in `LICENSES/`.
 - Adding an Upstream is a hand-made PR: a new row, pinned to the commit someone reviewed it at.
-- A Source that Upstream deleted, or cut down while a re-verdict on it is open, is pinned to the last commit that had what we took: `<path>` at `<sha>` (deleted upstream in `<version>`; the part we took). Our copy keeps it, and the next run has no diff for it.
+- A Source that Upstream deleted, or cut down while a re-verdict on it is open, is pinned to the last commit that had what we took: `<path>` at `<sha>` (deleted or cut upstream in `<version>`; the part we took). Our copy keeps it, and the next run has no diff for it.
 - **Not taken for every entry**:
   - pstack's `agents/openai.yaml` in each skill: Codex metadata the mirror generates, and kstack runs on Claude Code.
   - addyosmani's `references/shared/` copies of the root checklists in each skill, and the links that point at them: our skills link one copy in `references/`, as Beside skills says.
@@ -789,7 +789,7 @@ One `### kstack:<name>` section per skill.
 ### kstack:how
 
 - **Verdict**: fork
-- **Sources**: pstack: `skills/how/` at `e44668c`. Upstream collapsed it to one read-only subagent in 0.15.42 and deleted both prompts; whether ours keeps its split is [#70](https://github.com/YuriiSrohyi/kstack/issues/70).
+- **Sources**: pstack: `skills/how/` at `e44668c` (cut upstream in 0.15.42 to one read-only subagent, both prompts deleted; the whole skill). Whether ours keeps its split is [#70](https://github.com/YuriiSrohyi/kstack/issues/70).
 - **Lean**: Answers "how does X work" and "where should this live". It keeps the explorer and explainer split, its two prompts, and the output contract: Overview, Key Concepts, How It Works, Where Things Live, Gotchas. Our changes:
   - Every subagent runs on the session model. We drop the Grok and Opus slugs.
   - Inside a subagent, such as `kstack:implement`'s brief subagent or `kstack:teach`, it explores inline, since subagents can't start subagents. It goes by being dispatched, not by its tool list, since a subagent can still list an `Agent` tool.
@@ -804,7 +804,7 @@ One `### kstack:<name>` section per skill.
 ### kstack:why
 
 - **Verdict**: fork
-- **Sources**: pstack: `skills/why/` at `e44668c`. Upstream cut it to one paragraph in 0.15.42 and deleted every reference; whether ours keeps its pipeline is [#70](https://github.com/YuriiSrohyi/kstack/issues/70).
+- **Sources**: pstack: `skills/why/` at `e44668c` (cut upstream in 0.15.42 to one paragraph, every reference deleted; the whole skill). Whether ours keeps its pipeline is [#70](https://github.com/YuriiSrohyi/kstack/issues/70).
 - **Lean**: Answers "why is the code like this". It keeps the code anchor (`git blame`, `git log`, `gh pr view`), one investigator per evidence category, the synthesizer, and the confidence language from its epistemics reference. Our changes:
   - Every subagent runs on the session model.
   - The source playbooks stay. Each runs only when its MCP is connected, so the tracker and git are enough for any project. Git and `gh` always run, and so does the tracker the tracker doc names, through its CLI or its MCP.
