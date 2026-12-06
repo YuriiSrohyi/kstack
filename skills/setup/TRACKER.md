@@ -6,9 +6,17 @@ The tracker is one of two: this repo's GitHub Issues, written from `templates/tr
 
 ## GitHub Issues
 
-1. **Check first.** `gh repo view --json nameWithOwner,hasIssuesEnabled` must succeed and show `hasIssuesEnabled: true`. When it fails, say what is missing, such as "`gh` can't reach the repo: no origin on GitHub" or "Issues are off in the repo's settings", and offer local files. Wait for the dev's pick.
-2. **Map the labels.** The Triage labels heading maps five roles, `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human` and `wontfix`, plus the `parked` mark. Read `gh label list --limit 200`. Where the repo has a label for a role's job under another name, such as `triage` for `needs-triage`, map the role to it in the table and create no duplicate. A label counts by its job, read from its name and description, not by its spelling. Every other role keeps its default name.
-3. **The labels to create** are the roles and the mark with no label in the repo. They go in the draft, and you create them only on the dev's yes, with `gh label create <name> --description "<the template's meaning>"`. In the one-doc form, show the list and ask for that yes before you write the doc.
+1. **Pick the repo.** Read two repos: the one `gh` resolves to, with `gh repo view --json nameWithOwner`, and `origin`'s, from `git remote get-url origin`, its last two path parts with no `.git`. Then read whether `origin`'s repo is a GitHub fork: `gh repo view <origin's repo> --json isFork,parent`.
+   - **The same repo, and no GitHub fork**: that is the repo. Ask nothing.
+   - **Two different repos, or a GitHub fork**: ask the dev which repo the tickets go into. Name each repo you read, the fork's parent included, and make `origin`'s repo the default. Wait for the answer.
+   - **No `origin` on GitHub**, because the clone has no `origin` or it is on another host: the repo `gh` resolves to is the only one you read, and there is no fork to read. Ask the dev whether the tickets go into it, and wait for the answer.
+
+   Make no other tracker `gh` call, for Issues, labels or visibility, until the repo is picked, neither before these reads nor in the same command: those come after the pick, as steps 3 and 4 and Shareable link say. Setup only reads here: it never runs `gh repo set-default`, and changes no `gh` or git setting. When `gh` resolves to no repo, say so, offer local files, and wait for the dev's pick.
+2. **Name the repo in every later `gh` call.** When the picked repo isn't the one `gh` resolves to, every `gh` call setup makes after the pick names it, in one of three ways: as the argument of `gh repo view <repo>` (it rejects `--repo`); as `--repo <repo>` on `gh label list` and `gh label create`; and written out in place of `{owner}/{repo}` in a `gh api` path. That covers the labels setup creates and the `gh label list` that their Done when reads. In the check, the picked repo is the one the tracker doc names, or the one step 1 picks when the doc names none.
+3. **Check that Issues are on.** `gh repo view --json hasIssuesEnabled`, with the repo named as step 2 says, must show `hasIssuesEnabled: true`. When it doesn't, say "Issues are off in the repo's settings" and offer local files. Wait for the dev's pick.
+4. **Map the labels.** The Triage labels heading maps five roles, `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human` and `wontfix`, plus the `parked` mark. Read `gh label list --limit 200`, with `--repo` as step 2 says. Where the repo has a label for a role's job under another name, such as `triage` for `needs-triage`, map the role to it in the table and create no duplicate. A label counts by its job, read from its name and description, not by its spelling. Every other role keeps its default name.
+5. **The labels to create** are the roles and the mark with no label in the repo. They go in the draft, and you create them only on the dev's yes, with `gh label create <name> --description "<the template's meaning>"`, with `--repo` as step 2 says. In the one-doc form, show the list and ask for that yes before you write the doc.
+6. **Say in the report when `gh` resolves elsewhere.** When the picked repo isn't the one `gh` resolves to, the report names both, and says that the tracker doc's check will stop every tracker write in this clone until the dev points `gh` at the picked repo, such as with `gh repo set-default <repo>`, which the dev runs, not setup.
 
 ## Local files
 
@@ -17,7 +25,8 @@ Create the tracker's folder when you write the tracker doc, never before: in the
 ## What the dev's answers fill
 
 - **Source item** and **Follow-ups**: from the question about the team's own tracker, which the full form asks, and the check asks when it adds a tracker doc. When the team keeps its work elsewhere, name it, and say how to read an item, through the team tracker's CLI or MCP server where the repo has one. When it doesn't, keep the template's line, "This tracker". The one-doc form asks no such question: keep the line where the template has one, and fill the rest from what the repo shows or as Open.
-- **Shareable link**, on GitHub Issues: from `gh repo view --json visibility`.
+- **The repo**, on GitHub Issues: the repo that step 1 picked, as `<owner>/<repo>`, in place of each `<owner>/<repo>` in the template's opening paragraph and the check below it.
+- **Shareable link**, on GitHub Issues: from `gh repo view --json visibility`, with the repo named as step 2 says.
 - **PRs as a request surface**, on GitHub Issues: from `CONTRIBUTING.md` and whether people outside the team open PRs, or Open.
 
 ## The core headings
