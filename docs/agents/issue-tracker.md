@@ -35,7 +35,7 @@ A ticket assigned to someone else is theirs: leave it.
 
 ## Close
 
-- **Done**: `gh issue close <n>`, or `gh issue close <n> --comment "<text>"`.
+- **Done**: `gh issue close <n>`. Post a closing comment first, as Comment says, then close: on an issue that is already closed, `gh` drops a comment passed to `close` and still exits 0.
 - **Dropped**: `gh issue close <n> --reason "not planned"`.
 - **Reopen**: `gh issue reopen <n>`.
 - **Which kind**: `gh issue view <n> --json state,stateReason`. `COMPLETED` is done. `NOT_PLANNED` and `DUPLICATE` are dropped.
