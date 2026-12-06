@@ -50,7 +50,7 @@ Ask for a yes, which can take some items and leave others, or for corrections. T
 
 ## 5. Write what the dev took
 
-Write each addition and fix the dev said yes to, word for word as the draft showed it with the dev's corrections in, and each Open heading the dev answered, with that answer in place of the Open line. Create the labels they took, with `--repo` as [TRACKER.md](TRACKER.md) says. A tracker doc on local files that you add gets its `tracker/` folder, as [TRACKER.md](TRACKER.md) says. Leave every other line as it is. Then run `sh "${CLAUDE_PLUGIN_ROOT}/scripts/index.sh"` from the repo root.
+Write each addition and fix the dev said yes to, word for word as the draft showed it with the dev's corrections in, and each Open heading the dev answered, with that answer in place of the Open line. Create the labels they took, with `--repo` as [TRACKER.md](TRACKER.md) says. A tracker doc on local files that you add gets its `tracker/` folder, as [TRACKER.md](TRACKER.md) says. Leave every other line as it is. Then run kstack's `scripts/index.sh` from the repo root. The script is in the plugin folder two above the one that holds this file: `sh "<the folder above skills/>/scripts/index.sh"`, with the path written out, since Claude Code fills in the plugin's path only in a `SKILL.md`, never in a file read with a tool.
 
 **Done when** each item the dev took and each answer the dev gave is in its file, and nothing else in the docs changed.
 
