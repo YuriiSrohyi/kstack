@@ -70,7 +70,11 @@ Show counts and a one-line summary per item. Let the dev pick.
 A report often carries several **threads**: separate problems in one issue, such as a bug, a question and a feature request in the same message. Each thread gets its own outcome, and each issue ends carrying one problem and one state.
 
 1. **Gather context.** Read the full issue as Read says, or the PR: body, comments, labels, author, dates; for a PR, the diff too. Parse any prior triage notes so you don't re-ask resolved questions. Name each thread. Explore the codebase using the product doc's actors and the glossary's terms, respecting ADRs in the area. Run three checks per thread:
-   - **Redundancy**: search the codebase for an existing implementation of the requested behaviour by domain concept, not just the request's wording. If found, it's an already-implemented `wontfix`.
+   - **Redundancy**: search the codebase for an existing implementation of the requested behaviour by domain concept, not just the request's wording. When you find one, read the tests for one that **pins** it: a test that drives the behaviour through a seam and goes red without it. Name it by file and line, or say that no test pins it and where you looked.
+     - **Pinned**: the thread is an already-implemented `wontfix`.
+     - **Unpinned**: recommend that the thread stays on this issue as `ready-for-agent`, with a regression-test brief, and offer the already-implemented `wontfix` as the alternative. The brief asks for a test that pins the found behaviour, through a seam the codebase already tests through or a new one the dev approves in step 4, and an acceptance criterion says the test fails when the code that provides the behaviour is removed. The issue keeps the category the report's own words give it: `bug` for something reported broken, `enhancement` for a request. When the dev turns down the only seam that could pin it, the thread is an already-implemented `wontfix`.
+
+     Either way, the outcome comment tells the reporter the behaviour is built, and where it lives.
    - **Duplicate**: search the tracker's open and closed items for the same problem by domain concept, as List and search says.
    - **Prior rejection**: read `.out-of-scope/*.md` and surface any that resembles it ([OUT-OF-SCOPE.md](OUT-OF-SCOPE.md)).
 
@@ -80,7 +84,7 @@ A report often carries several **threads**: separate problems in one issue, such
    - **stays** on this issue: one thread at most;
    - **its own issue**: filed as `needs-triage`, linking back here. A thread that still needs the reporter's answer is better kept here, where the reporter is subscribed;
    - **a duplicate**: folded into the existing issue, with a link;
-   - **answered**: works as designed, or already implemented, explained in this issue's outcome comment.
+   - **answered**: works as designed, or already implemented as Redundancy says, explained in this issue's outcome comment.
 
    Wait for direction. **Done when** the dev has said where each thread goes.
 
@@ -91,11 +95,11 @@ A report often carries several **threads**: separate problems in one issue, such
 5. **Apply the outcome** to each thread, then to this issue:
    - **Its own issue**: file it as Create says, with the thread in the reporter's words, a link back, an @mention of the reporter, and the `needs-triage` role. On local files it is a new file in `inbox/`.
    - **A duplicate**: comment on the existing issue with what this report adds, as Comment says.
-   - `ready-for-agent`: post the **brief comment**: the disclaimer, an `## Agent brief` heading, then the body of `kstack:agent-ready`'s ticket template (the brief, `Seams:` and `Verify:`). Give the issue its shape there: the role, nobody holding its claim, its parent when it has one (Children), and an edge for each dependency as Blocking says. When Blocking says None, the edges are a `Blocked by:` line where `kstack:agent-ready`'s Edges puts it: one of the top lines where the file format has them, rewritten in place as the file format describes it, since Edit leaves the top lines as they are; otherwise the body's first line, written as Edit says. The report names that fallback. Then run `kstack:agent-ready`'s check on the issue. While it finds a gap, post a fixed brief comment that starts with which comment it replaces, and check again. The latest `## Agent brief` is the contract, so the issue keeps one. A gap the brief can't close (too big for one session, seed data only a blocker can add, a new seam the dev turned down) goes to the dev: split the issue, move it to `ready-for-human`, or `needs-info`.
+   - `ready-for-agent`: post the **brief comment**: the disclaimer, an `## Agent brief` heading, then the body of `kstack:agent-ready`'s ticket template (the brief, `Seams:` and `Verify:`). Give the issue its shape there: the role, nobody holding its claim, its parent when it has one (Children), and an edge for each dependency as Blocking says. When Blocking says None, the edges are a `Blocked by:` line where `kstack:agent-ready`'s Edges puts it: one of the top lines where the file format has them, rewritten in place as the file format describes it, since Edit leaves the top lines as they are; otherwise the body's first line, written as Edit says. The report names that fallback. Then run `kstack:agent-ready`'s check on the issue. While it finds a gap, post a fixed brief comment that starts with which comment it replaces, and check again. The latest `## Agent brief` is the contract, so the issue keeps one. A gap the brief can't close (too big for one session, seed data only a blocker can add, a new seam the dev turned down) goes to the dev: split the issue, move it to `ready-for-human`, or `needs-info`. A regression-test brief whose seam the dev turned down is an already-implemented `wontfix` instead, as Redundancy says.
    - `ready-for-human`: the same brief comment under `## Human brief`, with a **Why a human** line: the judgment calls, external access, design decisions or manual testing an agent can't do.
    - `needs-info`: post triage notes ([template below](#needs-info-template)).
    - `wontfix`: close the issue as dropped, as Close says, with the comment depending on *why*:
-     - **Already implemented**: point to where it lives; leave `.out-of-scope/` alone, since that knowledge base is for *rejected* requests, not built ones.
+     - **Already implemented**: point to where it lives, and to the test that pins it, or say that no test pins it; leave `.out-of-scope/` alone, since that knowledge base is for *rejected* requests, not built ones.
      - **Rejected (bug)**: give a polite explanation, then close.
      - **Rejected (enhancement)**: write to `.out-of-scope/` on a branch of its own and open a PR for it, link to the file from a comment, then close ([OUT-OF-SCOPE.md](OUT-OF-SCOPE.md)).
    - `needs-triage`: apply the role. Comment only if there's partial progress.
