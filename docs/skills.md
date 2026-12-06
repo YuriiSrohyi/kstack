@@ -25,7 +25,7 @@ The terms this file uses, such as Verdict, Take, Case and Result, are defined in
 - Copies and forks are taken from the Reviewed-through commit, never a newer HEAD, so the next diff starts where our copy does.
 - Each Upstream's MIT notice is kept in `LICENSES/`.
 - Adding an Upstream is a hand-made PR: a new row, pinned to the commit someone reviewed it at.
-- A Source that Upstream deleted is pinned to the last commit that had it: `<path> at <sha> (deleted upstream in <version>)`. Our copy keeps what we took, and the next run has no diff for it.
+- A Source that Upstream deleted, or cut down while a re-verdict on it is open, is pinned to the last commit that had what we took: `<path>` at `<sha>` (deleted upstream in `<version>`; the part we took). Our copy keeps it, and the next run has no diff for it.
 - **Not taken for every entry**:
   - pstack's `agents/openai.yaml` in each skill: Codex metadata the mirror generates, and kstack runs on Claude Code.
   - addyosmani's `references/shared/` copies of the root checklists in each skill, and the links that point at them: our skills link one copy in `references/`, as Beside skills says.
@@ -228,7 +228,7 @@ One `### kstack:<name>` section per skill.
 - **Verdict**: fork
 - **Sources**:
   - mattpocock: `skills/engineering/codebase-design/`
-  - pstack: `skills/architect/references/design-red-flags.md` at `e44668c` (deleted upstream in 0.15.43; its PR names the lost interface-depth wording as a tradeoff)
+  - pstack: `skills/architect/references/design-red-flags.md` at `e44668c` (deleted upstream in 0.15.43, whose PR names the lost interface-depth wording as a tradeoff; the whole file)
   - pstack: `skills/principle-make-operations-idempotent/`
   - addyosmani: `skills/api-and-interface-design/`
 - **Lean**: The deep-module vocabulary unchanged, plus three references in the skill's folder. Going deeper gets a "read when" line for each, and the description gets two triggers: a public or network API, and a job or mutation that must be safe to run twice.
@@ -513,7 +513,7 @@ One `### kstack:<name>` section per skill.
 - **Verdict**: fork
 - **Sources**:
   - mattpocock: `skills/engineering/code-review/`
-  - pstack: `skills/interrogate/` at `e44668c` (the buckets, the lead-judgment filters, and the rubric's correctness and root-cause lenses only). Its `references/`, which held them, were deleted upstream in 0.15.35 and 0.15.43, when it became an `arena` panel.
+  - pstack: `skills/interrogate/` at `e44668c` (its `references/` deleted upstream in 0.15.35 and 0.15.43, when it became an `arena` panel; the buckets, the lead-judgment filters, and the rubric's correctness and root-cause lenses only)
   - addyosmani: `skills/constraint-driven-development/` (the guard only)
   - addyosmani: `skills/code-review-and-quality/` (dependency upgrades and structural remedies only)
   - addyosmani: `skills/code-simplification/` (the rules for fixing only)
@@ -572,9 +572,9 @@ One `### kstack:<name>` section per skill.
   - Project specifics, such as the tenancy rule, come from the Project docs. Where they differ from the skill, they win: a project can choose a looser design on purpose, such as bearer tokens over cookie sessions.
   - The threat model ends with a Done when: boundaries, assets, STRIDE and abuse cases written before code, and the abuse cases are the first tests, red before their fix.
   - The severities keep the auditor's criteria and drop its sprint-based actions. A finding with no proof of concept is at most Medium.
-  - Its SKILL.md links the checklist as `${CLAUDE_PLUGIN_ROOT}/references/security-checklist.md`, per Beside skills. `hardening-patterns.md` is Upstream's, with one word changed: "For the 2021 ordering" reads "For the 2025 numbering", since the checklist follows OWASP Top 10:2025 and Upstream left the line behind. Its `../../../references/` links resolve in our layout too, and a file read with Read gets no variable replaced. SKILL.md's pointer to the rejected `debugging-and-error-recovery` now means `diagnosing-bugs`. Its Verification checklist ends with a Not done line.
+  - Its SKILL.md links the checklist as `${CLAUDE_PLUGIN_ROOT}/references/security-checklist.md`, per Beside skills. `hardening-patterns.md` is Upstream's apart from its links (see the shared-copies line under Upstreams) and one phrase: "For the 2021 ordering" reads "For the 2025 numbering", since the checklist follows OWASP Top 10:2025 and Upstream left the line behind. Its `../../../references/` links resolve in our layout, and a file read with Read gets no variable replaced. SKILL.md's pointer to the rejected `debugging-and-error-recovery` now means `diagnosing-bugs`. Its Verification checklist ends with a Not done line.
   - SKILL.md's SSRF line says how to close the rebinding gap (a transport that connects only to the validated addresses, with the original hostname kept for `Host`, SNI and certificates), in place of Upstream's pointer to the pattern alone ([Upstream run 2026-12-06](UPSTREAM_PR)).
-- **Not taken**: Upstream's "session cookies" in the description: the trigger is narrowed on purpose, and session handling already falls under auth.
+- **Not taken**: Upstream's "session cookies" in the description: the trigger is narrowed on purpose, and session handling already falls under auth ([Upstream run 2026-12-06](UPSTREAM_PR)).
 - **Decided in**: bq: Review, PR and land
 - **Status**: live
 
@@ -673,7 +673,7 @@ One `### kstack:<name>` section per skill.
 - **Sources**:
   - mattpocock: `skills/engineering/implement-spec/`
   - pstack: `skills/poteto-mode/SKILL.md` (routing, Autonomy, and owning each subagent's work only)
-  - pstack: `skills/poteto-mode/playbooks/orchestrate.md` at `e44668c` (the coordinator's rules only; deleted upstream in 0.15.43, when program-scale work moved to `figure-it-out`)
+  - pstack: `skills/poteto-mode/playbooks/orchestrate.md` at `e44668c` (deleted upstream in 0.15.43, when program-scale work moved to `figure-it-out`; the coordinator's rules only)
   - addyosmani: `.claude/commands/build.md` (auto mode's single go-ahead, clean baseline and resume-by-rerun only)
   - pstack: `skills/poteto-mode/playbooks/autopilot-stack.md` ("deliver, then keep your hands off" and its never-merge list only)
   - pstack: `skills/show-me-your-work/` (the trail's rules only)
@@ -941,8 +941,11 @@ One `### kstack:<name>` section per skill.
 - **Sources**:
   - pstack: `skills/no-prose/`
   - pstack: `skills/poteto-mode/playbooks/eval.md` (the blinding and grading rules only)
-- **Lean**: Audits a project's agent-facing text: delete prose that restates code, turn enforceable rules into types, lints or tests, prune what's left by a blinded three-arm ablation with a rule written before any run, and turn recurring failures into checks. It's the method behind [Skill evals for kstack](https://github.com/YuriiSrohyi/kstack/issues/71). Pstack cut most of its skill text without a published eval, and the author's stated way to prove such a cut is this one.
-  - **For kstack**: the arms run as `claude -p` children with `--plugin-dir`, as `scripts/drive.sh` starts them; a fresh Claude subagent judges in place of another vendor's model, as the Not taken lines on multi-model fan-out trade; the `principle-encode-lessons-in-structure` step folds in, since `principle-*` is in Not used; and its description must not compete with `kstack:retro` or `kstack:writing-for-agents`.
+- **Lean**: Audits a project's agent-facing text: delete prose that restates code, turn enforceable rules into types, lints or tests, prune what's left by a blinded three-arm ablation with a rule written before any run, and turn recurring failures into checks. It's the method behind [Skill evals for kstack](https://github.com/YuriiSrohyi/kstack/issues/71). pstack cut most of its skill text without a published eval; this is the method its author gives for proving such a cut.
+  - The arms run as `claude -p` children with `--plugin-dir`, as `scripts/drive.sh` starts them.
+  - A fresh Claude subagent judges in place of another vendor's model, as the Not taken lines on multi-model fan-out already accept.
+  - The `principle-encode-lessons-in-structure` step folds in, since `principle-*` is in Not used.
+  - Its description must not compete with `kstack:retro` or `kstack:writing-for-agents`.
 - **Not taken**: none
 - **Decided in**: [Upstream run 2026-12-06](UPSTREAM_PR); build in [#72](https://github.com/YuriiSrohyi/kstack/issues/72)
 - **Status**: planned
