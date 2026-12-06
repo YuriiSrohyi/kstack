@@ -58,4 +58,19 @@ for v in p1 d1 p2 d2; do eval "[ -n \"\$$v\" ]" || fail "series: $v missing or u
 if grep -qF '<script>alert(1)' "$tmp/series.html"; then fail "series: a raw script tag from the input reached the page"; fi
 if grep -qF '<b>server' "$tmp/series.html"; then fail "series: raw HTML from a paragraph reached the page"; fi
 
+# Bad input exits 2 with a usage line on stderr, and writes nothing.
+bad() { # <case> <args...>
+  name="$1"; shift
+  code=0; node "$here/page.mjs" "$@" > "$tmp/bad.out" 2> "$tmp/bad.err" || code=$?
+  [ "$code" = 2 ] || fail "$name: exit $code, not 2"
+  [ ! -s "$tmp/bad.out" ] || fail "$name: printed a path"
+  grep -q 'usage: page.mjs' "$tmp/bad.err" || fail "$name: no usage line on stderr"
+  [ ! -e "$tmp/bad.html" ] || fail "$name: wrote a page"
+}
+printf 'Just prose.\n\n```sh\necho hi\n```\n' > "$tmp/prose.md"
+bad "no arguments"
+bad "missing input" "$tmp/nope.md" "$tmp/bad.html"
+bad "unreadable input" "$tmp" "$tmp/bad.html"
+bad "no Mermaid block" "$tmp/prose.md" "$tmp/bad.html"
+
 echo "ok: page.mjs writes a self-contained page"

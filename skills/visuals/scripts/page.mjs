@@ -18,7 +18,18 @@ if (/<\/?script/i.test(bundle)) {
   process.exit(1);
 }
 
-const markdown = readFileSync(input, "utf8");
+const usage = (why) => {
+  console.error(`page.mjs: ${why}\nusage: page.mjs <in.md> [out.html]`);
+  process.exit(2);
+};
+if (!input) usage("no input file");
+let markdown;
+try {
+  markdown = readFileSync(input, "utf8");
+} catch (e) {
+  usage(`can't read ${input}: ${e.code ?? e.message}`);
+}
+if (!/^```mermaid[ \t]*\n[\s\S]*?^```[ \t]*$/m.test(markdown)) usage(`${input} has no \`\`\`mermaid block`);
 
 // Text outside the Mermaid blocks becomes plain paragraphs, split on blank lines; no other Markdown is rendered.
 const paragraphs = (text) =>
