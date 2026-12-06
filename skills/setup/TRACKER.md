@@ -6,9 +6,9 @@ The tracker is one of two: this repo's GitHub Issues, written from `templates/tr
 
 ## GitHub Issues
 
-1. **Pick the repo.** Read two repos: the one `gh` resolves to, with `gh repo view --json nameWithOwner`, and `origin`'s, from `git remote get-url origin`, its last two path parts with no `.git`. Then read whether `origin`'s repo is a fork: `gh repo view <origin's repo> --json isFork,parent`.
-   - **The same repo, and no fork**: that is the repo. Ask nothing.
-   - **Two different repos, or a fork**: ask the dev which repo the tickets go into. Name each repo you read, the fork's parent included, and make `origin`'s repo the default. Wait for the answer.
+1. **Pick the repo.** Read two repos: the one `gh` resolves to, with `gh repo view --json nameWithOwner`, and `origin`'s, from `git remote get-url origin`, its last two path parts with no `.git`. Then read whether `origin`'s repo is a GitHub fork: `gh repo view <origin's repo> --json isFork,parent`.
+   - **The same repo, and no GitHub fork**: that is the repo. Ask nothing.
+   - **Two different repos, or a GitHub fork**: ask the dev which repo the tickets go into. Name each repo you read, the fork's parent included, and make `origin`'s repo the default. Wait for the answer.
 
    Setup only reads here: it never runs `gh repo set-default`, and changes no `gh` or git setting. When `gh` can't reach a repo, such as with no `origin` on GitHub, say so and offer local files. Wait for the dev's pick.
 2. **Name the repo in every later `gh` call.** When the picked repo isn't the one `gh` resolves to, every `gh` call setup makes after the pick names it: `--repo <repo>` on `gh repo view`, `gh label list` and `gh label create`, and the repo written out in place of `{owner}/{repo}` in a `gh api` path. That covers the labels and their Done when: the full form's step 5, the one-doc form's step 4 and the check's step 5. In the check, the picked repo is the one the tracker doc names, or the one step 1 picks when the doc names none.

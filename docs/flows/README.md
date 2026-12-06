@@ -10,7 +10,7 @@ A **Flow** is a way through the dev lifecycle with kstack. These docs are for pe
    claude plugin install kstack --marketplace YuriiSrohyi/kstack
    ```
 
-2. In your project's repo, run `/kstack:setup`. It reads the repo, asks three questions (where the docs live, where the agent's tickets go, and whether your team keeps its work in another tracker such as Jira), and shows you one draft of the project's docs. When the tickets go to GitHub Issues and your repo is a fork, or `gh` resolves to another repo than `origin`'s, such as through an `upstream` remote, it also asks which repo the tickets go into. It writes them on your yes. By default they go to your Local home, `~/.kstack/projects/<owner>/<repo>/`, and nothing is committed.
+2. In your project's repo, run `/kstack:setup`. It reads the repo, asks three questions (where the docs live, where the agent's tickets go, and whether your team keeps its work in another tracker such as Jira), and shows you one draft of the project's docs. When the tickets go to GitHub Issues and your repo is a GitHub fork, or `gh` resolves to another repo than `origin`'s, such as through an `upstream` remote, it also asks which repo the tickets go into. It writes them on your yes. By default they go to your Local home, `~/.kstack/projects/<owner>/<repo>/`, and nothing is committed.
 3. Start the Flow that fits the work:
 
    | You have | Run | Flow |
