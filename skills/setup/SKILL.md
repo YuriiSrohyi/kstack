@@ -55,7 +55,7 @@ Read every template in `${CLAUDE_PLUGIN_ROOT}/templates/`. Each guide line says 
 - end-to-end tooling, seed scripts and the test folders;
 - the manifests, lockfiles and runtime version files;
 - `CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`, the README and the docs they name;
-- read-only `gh`: `gh repo view --json nameWithOwner,defaultBranchRef,hasIssuesEnabled,visibility,squashMergeAllowed,mergeCommitAllowed,rebaseMergeAllowed`, `gh label list --limit 200`, and the default branch's rules, `gh api repos/{owner}/{repo}/rules/branches/<default>`. A call that fails is a fact for the Open line, not a stop.
+- read-only `gh`: `gh repo view --json nameWithOwner,defaultBranchRef,squashMergeAllowed,mergeCommitAllowed,rebaseMergeAllowed`, and the default branch's rules, `gh api repos/{owner}/{repo}/rules/branches/<default>`. A call that fails is a fact for the Open line, not a stop. The tracker's own reads, its labels, its visibility and whether Issues are on, wait for [the tracker step](TRACKER.md), which makes them once it has picked the repo.
 
 Fill the review-and-land doc's PR, The important flag and Merge lines from what the repo shows: the allowed merge methods, the branch rules and required checks, the PR template, CODEOWNERS and recent merged PRs' titles. Draft the **Risk list** from the code: a `migrations/` folder, an auth, tenancy or payments module, a contract or schema package, the paths CODEOWNERS guards. It is a guess the dev corrects.
 
