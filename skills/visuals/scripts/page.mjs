@@ -31,6 +31,7 @@ try {
 } catch (e) {
   usage(`can't read ${input}: ${e.code ?? e.message}`);
 }
+markdown = markdown.replace(/^﻿/, "").replace(/\r\n?/g, "\n");
 if (!/^```mermaid[ \t]*\n[\s\S]*?^```[ \t]*$/m.test(markdown)) usage(`${input} has no \`\`\`mermaid block`);
 
 // Text outside the Mermaid blocks becomes plain paragraphs, split on blank lines; no other Markdown is rendered.

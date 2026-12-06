@@ -58,6 +58,12 @@ for v in p1 d1 p2 d2; do eval "[ -n \"\$$v\" ]" || fail "series: $v missing or u
 if grep -qF '<script>alert(1)' "$tmp/series.html"; then fail "series: a raw script tag from the input reached the page"; fi
 if grep -qF '<b>server' "$tmp/series.html"; then fail "series: raw HTML from a paragraph reached the page"; fi
 
+# Windows line endings and a byte-order mark still find the block.
+printf '\357\273\277Intro.\r\n\r\n```mermaid\r\nflowchart LR\r\n  A --> B\r\n```\r\n' > "$tmp/crlf.md"
+node "$here/page.mjs" "$tmp/crlf.md" "$tmp/crlf.html" > /dev/null || fail "crlf: exit $?"
+grep -qF 'A --&gt; B' "$tmp/crlf.html" || fail "crlf: diagram source missing"
+grep -qF '<p>Intro.</p>' "$tmp/crlf.html" || fail "crlf: paragraph missing or holds the BOM"
+
 # With no out.html, the page goes to a new file in a fresh temp folder, outside the repo.
 out="$(cd "$tmp" && TMPDIR="$tmp" node "$here/page.mjs" one.md)" || fail "default out: exit $?"
 case "$out" in "$tmp"/*/*.html) ;; *) fail "default out: '$out' is not a file in a fresh folder under TMPDIR" ;; esac
