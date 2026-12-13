@@ -4,18 +4,33 @@
 # such as k14 run notes.md. Run it in a worktree whose .scratch links to the Local home. Prints the comment's
 # reference, such as k14 c3.
 set -eu
-id="${1:?usage: comment-local.sh <id, such as k14> <run|dev> <text file>}"
-by="${2:?usage: comment-local.sh <id> <run|dev> <text file>}"
-text="${3:?usage: comment-local.sh <id> <run|dev> <text file>}"
+usage='usage: comment-local.sh <id, such as k14> <run|dev> <text file>'
+[ $# -eq 3 ] || { echo "$usage" >&2; exit 2; }
+id="$1" by="$2" text="$3"
+case "$id" in k | k*[!0-9]* | [!k]*) echo "not an id such as k14: $id" >&2; exit 2 ;; esac
+case "$by" in run | dev) ;; *) echo "the author is run or dev, not $by" >&2; exit 2 ;; esac
+[ -f "$text" ] || { echo "no text file at $text" >&2; exit 2; }
+grep -q '[^[:space:]]' "$text" || { echo "the text file $text holds no text" >&2; exit 2; }
 tracker="$(git rev-parse --show-toplevel)/.scratch/tracker"
+[ -d "$tracker" ] || { echo "no local tracker at $tracker" >&2; exit 1; }
 
-file=''
-for f in $(find -H "$tracker" -name "$id-*"); do
-  [ -d "$f" ] && f="$f/spec.md"
-  file="$f"
-done
+# The item, as Read finds it: a file named <id>-*.md, or an Effort's folder, whose item is its spec.md.
+found="$(find -H "$tracker" -name "$id-*" \( -name '*.md' -type f -o -type d \))"
+[ -n "$found" ] || { echo "no item $id in $tracker" >&2; exit 1; }
+[ "$(printf '%s\n' "$found" | wc -l)" -eq 1 ] || { printf 'more than one item %s:\n%s\n' "$id" "$found" >&2; exit 1; }
+file="$found"
+[ -d "$file" ] && file="$file/spec.md"
+[ -f "$file" ] || { echo "no $file" >&2; exit 1; }
+grep -qx '## Comments' "$file" || { echo "$file has no ## Comments line" >&2; exit 1; }
 
-n="$(awk '/^## Comments$/ { on = 1; next } on && /^### c[0-9]+ / { k = substr($2, 2) + 0; if (k > max) max = k } END { print max + 1 }' "$file")"
-printf '\n### c%s · %s · %s\n' "$n" "$(date '+%Y-%m-%d %H:%M')" "$by" >> "$file"
-cat "$text" >> "$file"
+# The next number is the highest c<n> under ## Comments, plus one.
+n="$(awk '/^## Comments$/ { on = 1; next } on && /^### c[0-9]+ / { k = substr($2, 2) + 0; if (k > max) max = k }
+  END { print max + 1 }' "$file")"
+# A blank line, the header, then the text, each on lines of their own. Nothing above them changes.
+{
+  [ -z "$(tail -c 1 "$file")" ] || echo
+  printf '\n### c%s · %s · %s\n' "$n" "$(date '+%Y-%m-%d %H:%M')" "$by"
+  cat "$text"
+  [ -z "$(tail -c 1 "$text")" ] || echo
+} >> "$file"
 echo "$id c$n"

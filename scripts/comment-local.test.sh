@@ -69,4 +69,22 @@ for x in 'k3 inbox/k3-follow-up.md' 'k4 maps/m/k4-map-ticket.md' 'k5 done/k5-old
 done
 grep -q '^### c' "$tracker/inbox/k30-other.md" && fail 'the comment on k3 went to k30 too'
 
+# Each wrong call exits non-zero and writes nothing.
+item "$tracker/inbox/k7-twin.md" k7
+item "$tracker/k8-effort/k7-twin.md" k7
+printf '# k9: t\n\nState: open\n\n## What to build\n\nNo comments section.\n' > "$tracker/inbox/k9-no-comments.md"
+: > "$tmp/empty"
+printf '  \n\n' > "$tmp/blank"
+snapshot() { find "$tracker" -type f -exec cksum {} + | sort; }
+snapshot > "$tmp/snap.before"
+for x in 'k99 run text:no item has the id' 'k7 run text:two items have the id' 'k9 run text:the item has no ## Comments' \
+  'k3 bot text:the author is neither run nor dev' 'k3 run missing:the text file is missing' \
+  'k3 run empty:the text file is empty' 'k3 run blank:the text file holds only blank lines' '3 run text:the id has no k' \
+  'k3x run text:the id is not k and a number'; do
+  call="${x%%:*}" why="${x#*:}"
+  set -- $call
+  if comment "$1" "$2" "$tmp/$3" < /dev/null > /dev/null 2>&1; then fail "comment-local.sh $call passed, but $why"; fi
+  snapshot | cmp -s - "$tmp/snap.before" || fail "comment-local.sh $call wrote, but $why"
+done
+
 echo 'ok: comment-local.sh'
