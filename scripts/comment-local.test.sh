@@ -89,8 +89,8 @@ for x in 'k99 run text:no item has the id' 'k7 run text:two items have the id' '
 done
 
 # A header the dev wrote by hand counts as state-local.sh reads it: no space before the dot, or a CRLF ending.
-item "$tracker/inbox/k10-hand.md" k10
-printf '\n### c2· 2026-01-01 10:00 · dev\nBy hand.\n\n### c5 · 2026-01-01 11:00 · dev\r\nCRLF.\r\n' >> "$tracker/inbox/k10-hand.md"
+printf '# k10: t\r\n\r\nState: open\r\n\r\n## Comments\r\n\r\n### c2 · 2026-01-01 10:00 · dev\r\nBy hand.\r\n\r\n### c5· 2026-01-01 11:00 · dev\r\nNo space.\r\n' \
+  > "$tracker/inbox/k10-hand.md"
 out="$(comment k10 run "$tmp/text")"
 [ "$out" = 'k10 c6' ] || fail "after hand-written c2 and c5 the script printed '$out', not 'k10 c6'"
 

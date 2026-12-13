@@ -23,7 +23,7 @@ found="$(find -H "$tracker" -name "$id-*" \( -name '*.md' -type f -o -type d \))
 file="$found"
 [ -d "$file" ] && file="$file/spec.md"
 [ -f "$file" ] || { echo "no $file" >&2; exit 1; }
-grep -qx '## Comments' "$file" || { echo "$file has no ## Comments line" >&2; exit 1; }
+awk '{ sub(/\r$/, "") } $0 == "## Comments" { found = 1 } END { exit !found }' "$file" || { echo "$file has no ## Comments line" >&2; exit 1; }
 
 # The next number is the highest c<n> under ## Comments, plus one.
 # A header counts as state-local.sh reads it, a hand-written one with no space before the dot or a CRLF included.
