@@ -87,4 +87,18 @@ for x in 'k99 run text:no item has the id' 'k7 run text:two items have the id' '
   snapshot | cmp -s - "$tmp/snap.before" || fail "comment-local.sh $call wrote, but $why"
 done
 
+# kstack:effort reads a header the script wrote, through state-local.sh, at the time it shows. gh stands in
+# for the Effort branch's merged PRs: there are none. A text with no last newline still ends its line.
+printf 'No newline.' > "$tmp/bare"
+comment k1 run "$tmp/bare" > /dev/null
+tail -n 1 "$tracker/k1-effort/spec.md" | grep -qx 'No newline.' && [ -z "$(tail -c 1 "$tracker/k1-effort/spec.md")" ] ||
+  fail 'a text with no last newline left its line open'
+mkdir "$tmp/bin"
+printf '#!/bin/sh\necho "[]"\n' > "$tmp/bin/gh"
+chmod +x "$tmp/bin/gh"
+times="$(sed -n 's/^### c[0-9]* · \(.*\) · run$/\1/p' "$tracker/k1-effort/spec.md" | sed 's/ /T/; s/$/:00/')"
+read="$(PATH="$tmp/bin:$PATH" sh "$here/../skills/effort/scripts/state-local.sh" k1 |
+  jq -r '.data.repository.issue.comments.nodes[] | .createdAt')" || fail 'state-local.sh failed on the comments'
+[ "$read" = "$times" ] || fail "state-local.sh read the times '$read', not '$times'"
+
 echo 'ok: comment-local.sh'
