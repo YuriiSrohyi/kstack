@@ -54,4 +54,19 @@ tail -n +"$((lines + 1))" "$t" > "$tmp/k2.added"
   printf '\n### c4 · %s · dev\nLooked at it.\n' "$after" | cmp -s - "$tmp/k2.added"; } ||
   fail "the appended comment isn't a blank line, the c4 header and the text: $(cat "$tmp/k2.added")"
 
+# The item is found wherever Read finds it: a follow-up in inbox/, a map's ticket, and a closed Effort's
+# ticket and spec in done/. An id is matched whole, so k3 isn't k30.
+item "$tracker/inbox/k3-follow-up.md" k3
+item "$tracker/inbox/k30-other.md" k30
+item "$tracker/maps/m/k4-map-ticket.md" k4
+item "$tracker/done/k5-old/spec.md" k5
+item "$tracker/done/k5-old/k6-old-ticket.md" k6
+for x in 'k3 inbox/k3-follow-up.md' 'k4 maps/m/k4-map-ticket.md' 'k5 done/k5-old/spec.md' 'k6 done/k5-old/k6-old-ticket.md'; do
+  set -- $x
+  out="$(comment "$1" run "$tmp/text")" || fail "no comment on $1, in $2"
+  [ "$out" = "$1 c1" ] || fail "$1 printed '$out', not '$1 c1'"
+  grep -q '^### c1 · ' "$tracker/$2" || fail "$1's comment isn't in $2"
+done
+grep -q '^### c' "$tracker/inbox/k30-other.md" && fail 'the comment on k3 went to k30 too'
+
 echo 'ok: comment-local.sh'
