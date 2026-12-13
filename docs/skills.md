@@ -70,7 +70,9 @@ How a `planned` entry becomes `live`, and how a change to kstack is proven. Ever
   - **A new skill**: a `planned` entry and a build issue of its own.
   - **Every PR says what was not run.** The maintainer decides at the merge whether the proof is enough, and asks for a wider run when the "not run" line calls for one.
 - **Scenario runs** prove a whole Flow once its skills are live. One run, with its checks written in its issue first. A failed check gets a fix PR on the skill, then the whole scenario runs again. After a run that needed corrections, run `/kstack:retro`.
-  - **Before launch**, number every clause in the issue's checks, then map each number to the item, plant or answer that will reach it and how that item is expected to end. Post the map on the scenario issue. While a clause has nothing to reach it, change the run's items, plants or answers, or have the dev, in person, cut the clause. bq's first Unattended scenario run launched with no Effort that could end ready, so half of two checks had nothing to judge.
+  - **Before launch**:
+    - **Check that the case is unspent.** Have a fresh subagent check the case against the fixture's current `main`, as `cases/README.md` asks before you file one: a raw idea that is already built leaves nothing to reach. In [#35's first run](https://github.com/YuriiSrohyi/kstack/issues/35#issuecomment-7459509551), `idea-close-early` was on `main` already.
+    - **Map the clauses.** Number every clause in the issue's checks, then map each number to the item, plant or answer that will reach it and how that item is expected to end. Post the map on the scenario issue. While a clause has nothing to reach it, change the run's items, plants or answers, or have the dev, in person, cut the clause. bq's first Unattended scenario run launched with no Effort that could end ready, so half of two checks had nothing to judge.
   - To run one, follow [Driving a scenario run](#driving-a-scenario-run).
 - A standing eval suite is a later effort, tracked as bq: Skill evals for bq.
 
