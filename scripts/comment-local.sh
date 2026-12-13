@@ -11,6 +11,8 @@ case "$id" in k | k*[!0-9]* | [!k]*) echo "not an id such as k14: $id" >&2; exit
 case "$by" in run | dev) ;; *) echo "the author is run or dev, not $by" >&2; exit 2 ;; esac
 [ -f "$text" ] || { echo "no text file at $text" >&2; exit 2; }
 grep -q '[^[:space:]]' "$text" || { echo "the text file $text holds no text" >&2; exit 2; }
+# A line that starts like a header would read as a comment of its own, or stop state-local.sh.
+! grep -q '^### c[0-9]' "$text" || { echo "a line of $text starts like a comment header: ### c<n>" >&2; exit 2; }
 tracker="$(git rev-parse --show-toplevel)/.scratch/tracker"
 [ -d "$tracker" ] || { echo "no local tracker at $tracker" >&2; exit 1; }
 
@@ -24,8 +26,9 @@ file="$found"
 grep -qx '## Comments' "$file" || { echo "$file has no ## Comments line" >&2; exit 1; }
 
 # The next number is the highest c<n> under ## Comments, plus one.
-n="$(awk '/^## Comments$/ { on = 1; next } on && /^### c[0-9]+ / { k = substr($2, 2) + 0; if (k > max) max = k }
-  END { print max + 1 }' "$file")"
+# A header counts as state-local.sh reads it, a hand-written one with no space before the dot or a CRLF included.
+n="$(awk '{ sub(/\r$/, "") } /^## Comments$/ { on = 1; next }
+  on && match($0, /^### c[0-9]+ *·/) { k = substr($0, 6) + 0; if (k > max) max = k } END { print max + 1 }' "$file")"
 # A blank line, the header, then the text, each on lines of their own. Nothing above them changes.
 {
   [ -z "$(tail -c 1 "$file")" ] || echo

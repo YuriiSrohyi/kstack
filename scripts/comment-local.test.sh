@@ -74,18 +74,25 @@ item "$tracker/inbox/k7-twin.md" k7
 item "$tracker/k8-effort/k7-twin.md" k7
 printf '# k9: t\n\nState: open\n\n## What to build\n\nNo comments section.\n' > "$tracker/inbox/k9-no-comments.md"
 : > "$tmp/empty"
+printf 'Quoting the brief:\n### c1 notes from the brief\n' > "$tmp/header"
 printf '  \n\n' > "$tmp/blank"
 snapshot() { find "$tracker" -type f -exec cksum {} + | sort; }
 snapshot > "$tmp/snap.before"
 for x in 'k99 run text:no item has the id' 'k7 run text:two items have the id' 'k9 run text:the item has no ## Comments' \
   'k3 bot text:the author is neither run nor dev' 'k3 run missing:the text file is missing' \
   'k3 run empty:the text file is empty' 'k3 run blank:the text file holds only blank lines' '3 run text:the id has no k' \
-  'k3x run text:the id is not k and a number'; do
+  'k3x run text:the id is not k and a number' 'k3 run header:a text line reads as a comment header'; do
   call="${x%%:*}" why="${x#*:}"
   set -- $call
   if comment "$1" "$2" "$tmp/$3" < /dev/null > /dev/null 2>&1; then fail "comment-local.sh $call passed, but $why"; fi
   snapshot | cmp -s - "$tmp/snap.before" || fail "comment-local.sh $call wrote, but $why"
 done
+
+# A header the dev wrote by hand counts as state-local.sh reads it: no space before the dot, or a CRLF ending.
+item "$tracker/inbox/k10-hand.md" k10
+printf '\n### c2· 2026-01-01 10:00 · dev\nBy hand.\n\n### c5 · 2026-01-01 11:00 · dev\r\nCRLF.\r\n' >> "$tracker/inbox/k10-hand.md"
+out="$(comment k10 run "$tmp/text")"
+[ "$out" = 'k10 c6' ] || fail "after hand-written c2 and c5 the script printed '$out', not 'k10 c6'"
 
 # kstack:effort reads a header the script wrote, through state-local.sh, at the time it shows. gh stands in
 # for the Effort branch's merged PRs: there are none. A text with no last newline still ends its line.
