@@ -37,4 +37,21 @@ case "$header" in
   *) fail "the header is '$header', not c1 at $before or $after" ;;
 esac
 
+# On a ticket whose comments are c1 and c3, the next is c4, appended in the template's layout, and every
+# line above it stays as it was.
+t="$tracker/k1-effort/k2-ticket.md"
+item "$t" k2
+printf '\n### c1 · 2026-01-01 10:00 · run\nFirst.\n\n### c3 · 2026-01-01 11:00 · dev\nSecond.\n' >> "$t"
+cp "$t" "$tmp/k2.before"
+before="$(date '+%Y-%m-%d %H:%M')"
+out="$(comment k2 dev "$tmp/text")"
+after="$(date '+%Y-%m-%d %H:%M')"
+[ "$out" = 'k2 c4' ] || fail "the next comment after c1 and c3 printed '$out', not 'k2 c4'"
+lines="$(wc -l < "$tmp/k2.before")"
+head -n "$lines" "$t" | cmp -s - "$tmp/k2.before" || fail 'a line above the new comment changed'
+tail -n +"$((lines + 1))" "$t" > "$tmp/k2.added"
+{ printf '\n### c4 · %s · dev\nLooked at it.\n' "$before" | cmp -s - "$tmp/k2.added" ||
+  printf '\n### c4 · %s · dev\nLooked at it.\n' "$after" | cmp -s - "$tmp/k2.added"; } ||
+  fail "the appended comment isn't a blank line, the c4 header and the text: $(cat "$tmp/k2.added")"
+
 echo 'ok: comment-local.sh'
