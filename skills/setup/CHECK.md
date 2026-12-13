@@ -6,16 +6,16 @@ The check adds what is missing, shows what no longer matches, lists the Open hea
 
 ## 1. Read what is written
 
-Read the index in each home: the Local home's `index.md`, and the `## kstack` section of `CLAUDE.md` or `AGENTS.md`. A doc in both homes is read from the Local home, which wins. Read each doc the index names. The home of the written docs is the home for anything you add.
+Read the index in each home: the Local home's `index.md`, and the `## kstack` section of `CLAUDE.md` or `AGENTS.md`. A doc in both homes is read from the Local home, which wins. Read each doc the index names. Then look in the Local home for each shaped doc's file, at the file name that [Where things go](SKILL.md#where-things-go) gives. A file there whose doc no index line in either home names is a written doc whose line was lost, such as to two one-doc setups writing `index.md` at the same moment: read it too. The home of the written docs is the home for anything you add, apart from a lost Local line, which step 2 sends to the Local home.
 
-**Done when** you hold every index line and every written shaped doc, with its path.
+**Done when** you hold every index line and every written shaped doc, with its path, a Local-home file that no line names included.
 
 ## 2. Find what is missing
 
-- **A doc**: a shaped doc that no index names, or whose file is gone. Fill it as the full form's step 2 says. A missing tracker doc needs the tracker question first, as the one-doc form asks it, and the full form's question 3, about the team's own tracker, in the same message.
+- **A doc**: a shaped doc that no index names and that has no file in the Local home, or whose file is gone. Fill it as the full form's step 2 says. A missing tracker doc needs the tracker question first, as the one-doc form asks it, and the full form's question 3, about the team's own tracker, in the same message.
 - **A heading**: a heading in a template that the written doc lacks, such as one that a newer kstack added. Fill it the same way, and place it where the template puts it. A tracker doc that came from no template is the dev's own: it gets only the core-heading check in step 3.
 - **The repo and its check**, in a tracker doc that came from the GitHub Issues template: its opening text names no `<owner>/<repo>`, or doesn't tell the agent to check the repo before the session's first write. Offer the template's text for what it lacks as an addition, with the repo filled in, as [TRACKER.md](TRACKER.md), What the dev's answers fill, says. When the doc names a repo, that is the repo. When it names none, pick it as TRACKER.md's step 1 says, and put any question that asks in the draft.
-- **An index line**: a Project doc with no line, such as an own doc the repo has gained.
+- **An index line**: a Project doc with no line, such as an own doc the repo has gained, or a shaped doc that step 1 found in the Local home with no line. That line goes in the Local home's `index.md`, with its `.scratch/` path, in the template's order and with its "Read before" text word for word. Offer only the line: the doc is already written, so it gets steps 2 and 3 like any other written doc, and is never filled again.
 
 **Done when** every template heading, every index line, and a GitHub tracker doc's repo and its check, are each either in place or on your list of additions.
 
@@ -50,12 +50,12 @@ Ask for a yes, which can take some items and leave others, or for corrections. T
 
 ## 5. Write what the dev took
 
-Write each addition and fix the dev said yes to, word for word as the draft showed it with the dev's corrections in, and each Open heading the dev answered, with that answer in place of the Open line. Create the labels they took, with `--repo` as [TRACKER.md](TRACKER.md) says. A tracker doc on local files that you add gets its `tracker/` folder, as [TRACKER.md](TRACKER.md) says. Leave every other line as it is. Then run kstack's `scripts/index.sh` from the repo root. The script is in the plugin folder two above the one that holds this file: `sh "<the folder above skills/>/scripts/index.sh"`, with the path written out, since Claude Code fills in the plugin's path only in a `SKILL.md`, never in a file read with a tool.
+Write each addition and fix the dev said yes to, word for word as the draft showed it with the dev's corrections in, and each Open heading the dev answered, with that answer in place of the Open line. Create the labels they took, with `--repo` as [TRACKER.md](TRACKER.md) says. A tracker doc on local files that you add gets its `tracker/` folder, as [TRACKER.md](TRACKER.md) says. When an index line the dev took goes in the Local home and its `index.md` doesn't exist, start it as the one-doc form's step 4 does: the `## kstack` heading, the opening line from `templates/index.md`, and the lines you add. Leave every other line as it is. Then run kstack's `scripts/index.sh` from the repo root. The script is in the plugin folder two above the one that holds this file: `sh "<the folder above skills/>/scripts/index.sh"`, with the path written out, since Claude Code fills in the plugin's path only in a `SKILL.md`, never in a file read with a tool.
 
 **Done when** each item the dev took and each answer the dev gave is in its file, and nothing else in the docs changed.
 
 ## 6. Report
 
-The full form's report: what it wrote, what is still Open, and what it created outside the docs, then the Not done list. Add the fixes the dev turned down, as still stale, and a tracker doc that is still refused, with each core heading it is refused for, as step 4 says. When step 4 came straight here, with no draft shown, the report also asks for an answer to any Open heading, which the dev can give or leave. Write an answer that comes back as step 5 says, then give the full form's report again, every part of it and the Not done list, with the answers you just wrote under what it wrote, and ask nothing more.
+The full form's report: what it wrote, what is still Open, and what it created outside the docs, then the Not done list. Add the fixes the dev turned down, as still stale, a lost index line the dev turned down, as still missing, and a tracker doc that is still refused, with each core heading it is refused for, as step 4 says. When step 4 came straight here, with no draft shown, the report also asks for an answer to any Open heading, which the dev can give or leave. Write an answer that comes back as step 5 says, then give the full form's report again, every part of it and the Not done list, with the answers you just wrote under what it wrote, and ask nothing more.
 
 **Done when** the report, its Not done list included, is the turn's last reply, and the answers the dev gave to its ask are in their files and in one more report, the last reply of the turn the dev answered in.
