@@ -94,6 +94,7 @@ Spawn one synthesizer. It gets:
 3. The user's original question
 4. The epistemics framework: the full text of `references/epistemics.md`
 5. The synthesizer prompt template from [`references/synthesizer-prompt.md`](references/synthesizer-prompt.md)
+6. The tracker doc's path and the tracker-call line, since the anchor and the findings name ticket ids, which its spot-checks read as the tracker doc's Read says (`${CLAUDE_PLUGIN_ROOT}/references/project-docs.md`, Briefing a subagent)
 
 **Done when**: the synthesizer has returned the answer in the output format, with a line in Sources Consulted for every category.
 

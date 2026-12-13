@@ -32,7 +32,7 @@ A subagent, or a child session a skill starts, knows only its brief. Handed a ba
 - **its text**, pasted in full, such as a Verify: line or a review's contract;
 - **the tracker doc's path, and the item's path or id as that doc reads it**, with "Read it as the tracker doc's Read says."
 
-An item reached from a located one as the tracker doc says, such as its parent spec or a blocker, is located too. The brief also carries this line, word for word: "Make no tracker call to find an item this brief doesn't locate."
+An item reached from a located one as the tracker doc says, such as its parent spec or a blocker, is located too. The brief also carries the **tracker-call line**, word for word: "Make no tracker call to find an item this brief doesn't locate."
 
 Three briefs differ:
 
