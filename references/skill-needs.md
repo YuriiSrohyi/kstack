@@ -52,7 +52,7 @@ How to read a row:
 | `triage` | Product doc | the whole doc | always | the actors and what the product promises |
 | `triage` | Glossary | the whole doc | always | the brief's terms |
 | `triage` | ADRs | the whole doc | always | the decisions in the area |
-| `triage` | Verify doc | Verify skill, Driving the app | a bug report, or a brief that names seed records | reproducing the bug on the worktree's own stack, and the seed lookup |
+| `triage` | Verify doc | Verify skill, Driving the app, Evidence | a bug report, or a brief that names seed records | reproducing the bug on the worktree's own stack, the seed lookup, and where the verify skill saves the files to copy into the Evidence folder |
 | `triage` | Testing doc | Local stack | a bug report | starting the worktree's stack |
 | `triage` | Testing doc | Checks | a PR | running the relevant tests or commands |
 | `triage` | Review-and-land doc | PR, Merge | a rejected enhancement | opening the PR that records it as out of scope |
