@@ -108,7 +108,7 @@ In the Shared home, add that the files are uncommitted, for the dev to land the 
 
 ## One doc
 
-`kstack:setup <doc>` writes one shaped doc. The caller is a skill that found the doc in neither home, or the dev.
+`kstack:setup <doc>` writes one shaped doc. The caller is a skill that found the doc in neither home, or the dev. It takes one doc per call: for two missing docs, run it twice.
 
 1. **Find the doc.** Run `sh "${CLAUDE_PLUGIN_ROOT}/scripts/index.sh" --home`, and look for the doc in both homes: the Local home's file, and the path that the index in either home gives. When the Local home has the doc's file but no index line in either home names the doc, its line was lost, such as to a second setup writing `index.md` at the same moment: add the line and run `scripts/index.sh`, both as step 4 does. Leave the doc's file as it is, and ask nothing. When the doc is there, say where, name any index line you put back, and return: the full form checks a written doc. **Done when** you know the doc is missing, or have returned with an index line that names it and, after a repair, `.scratch` linking to the Local home.
 2. **For the tracker doc, ask the one tracker question**: this repo's GitHub Issues, or local files. Name both, say that the Local home suggests local files, and wait for the dev's answer: never pick one by yourself. Then run [The tracker step](TRACKER.md). **Done when** the dev has picked a tracker, and the tracker step has picked the repo and found Issues on, and the dev has answered the labels to create, or the dev has picked local files.
