@@ -97,7 +97,10 @@ Replace the body: everything between the top lines and `## Comments`. Leave the 
 
 ## Comment
 
-Append under `## Comments` a header `### c<n> · <YYYY-MM-DD HH:MM> · run` or `· dev`, with the next comment number in that file and the local time, then the text. `run` marks a comment a session posts, and `dev` one the dev writes. Refer to a comment by the item's id and its number, such as `k14 c2`.
+A comment is a header `### c<n> · <YYYY-MM-DD HH:MM> · run` or `· dev` under the item's `## Comments`, with the comment's number in that file and the local time, then the text. `run` marks a comment a session posts, and `dev` one the dev writes. Refer to a comment by the item's id and its number, such as `k14 c2`.
+
+- **Post**: write the text to a file, then run kstack's `scripts/comment-local.sh <id> <run|dev> <text file>` from the worktree, such as `sh "<plugin folder>/scripts/comment-local.sh" k14 run notes.md`. The plugin folder is two above the base directory of the kstack skill you were loaded from, the one that holds `.claude-plugin/`: write its path out, since Claude Code fills it in only in a `SKILL.md`. The script finds the item as Read does, takes the next number, stamps the header with the clock's local time, appends the comment and prints its reference, such as `k14 c3`. A session posts only through the script, and never types a header. The dev may write a `· dev` comment by hand.
+- **A posted comment is never changed.** A correction is a new comment that names the one it replaces, such as `Replaces k14 c2.`, before anything else it says. Only a disclaimer or heading that the posting skill requires at the top comes before it.
 
 ## Claim
 
