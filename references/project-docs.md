@@ -36,6 +36,6 @@ An item reached from a located one as the tracker doc says, such as its parent s
 
 Three briefs differ:
 
-- **A prompt that starts a kstack skill which reads the item as the tracker doc says**, such as `/kstack:implement <ticket>`, needs neither: that skill finds the tracker doc itself. A prompt that starts a skill which reads no tracker doc, such as `kstack:research`, still locates the item.
+- **A prompt that starts a kstack skill which reads the item as the tracker doc says**, such as `/kstack:implement <ticket>`, needs neither the location nor the tracker-call line: that skill finds the tracker doc itself. A prompt that starts a skill which reads no tracker doc, such as `kstack:research`, still locates the item.
 - **A subagent whose job is to search the tracker**, such as `kstack:why`'s tracker investigator, gets the tracker doc's path and no tracker-call line.
 - **An id given only as a term to search another source for**, such as the ids `kstack:why` gives its chat or docs investigator, needs only the tracker-call line: that subagent reads no item.
