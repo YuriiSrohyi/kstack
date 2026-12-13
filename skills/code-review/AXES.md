@@ -6,6 +6,8 @@ Every brief opens with its axis's **leaf line**:
 
 > You are the <axis> reviewer. Do this review yourself and return your report: don't invoke the `kstack:code-review` skill or spawn further agents.
 
+Every brief locates each ticket or spec it names, as [project-docs.md](../../references/project-docs.md)'s Briefing a subagent says, and carries that section's tracker-call line. Spec and Risk get the contract's text in full. Standards gets no contract, so its prompt names no ticket or spec beyond the ids the commit list already holds.
+
 Every finding in every report carries: its location (`file:line` or the symbol), what's wrong, the evidence (the call chain or hunk that shows it), and the fix. Say "no findings" when there are none: an empty review is a valid outcome.
 
 ## Standards
