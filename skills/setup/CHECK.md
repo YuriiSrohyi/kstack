@@ -15,9 +15,10 @@ Read the index in each home: the Local home's `index.md`, and the `## kstack` se
 - **A doc**: a shaped doc that no index names and that has no file in the Local home, or whose file is gone. Fill it as the full form's step 2 says. A missing tracker doc needs the tracker question first, as the one-doc form asks it, and the full form's question 3, about the team's own tracker, in the same message.
 - **A heading**: a heading in a template that the written doc lacks, such as one that a newer kstack added. Fill it the same way, and place it where the template puts it. A tracker doc that came from no template is the dev's own: it gets only the core-heading check in step 3.
 - **The repo and its check**, in a tracker doc that came from the GitHub Issues template: its opening text names no `<owner>/<repo>`, or doesn't tell the agent to check the repo before the session's first write. Offer the template's text for what it lacks as an addition, with the repo filled in, as [TRACKER.md](TRACKER.md), What the dev's answers fill, says. When the doc names a repo, that is the repo. When it names none, pick it as TRACKER.md's step 1 says, and put any question that asks in the draft.
+- **The comment script**, in a tracker doc that came from the local files template: its Comment heading names no `comment-local.sh`, as one an older kstack wrote doesn't, so sessions type the comment's number and time by hand. Offer the template's Comment text as an addition that takes the place of the heading's text.
 - **An index line**: a Project doc with no line, such as an own doc the repo has gained, or a shaped doc that step 1 found in the Local home with no line. That line goes in the Local home's `index.md`, with its `.scratch/` path, in the template's order and with its "Read before" text word for word. Offer only the line: the doc is already written, so it gets steps 2 and 3 like any other written doc, and is never filled again.
 
-**Done when** every template heading, every index line, and a GitHub tracker doc's repo and its check, are each either in place or on your list of additions.
+**Done when** every template heading, every index line, a GitHub tracker doc's repo and its check, and a local tracker doc's comment script, are each either in place or on your list of additions.
 
 ## 3. Find what no longer matches
 
@@ -38,7 +39,7 @@ For each, write the proposed fix: the new line, with what you found that backs i
 
 With nothing to add, nothing to fix, no refused tracker doc and no label to create, show no draft and go to step 6, which lists the Open headings. Otherwise show one message, as the turn's last reply:
 
-- **The additions**: each doc, heading or index line, with its text.
+- **The additions**: each doc, heading or index line, with its text. For the comment script, the Comment heading's text as it is now, then the template's Comment text in full, which takes its place.
 - **The fixes**: each stale answer, what it says now, the fix and why.
 - **A refused tracker doc**: each core heading it is refused for, as [TRACKER.md](TRACKER.md), The core headings, says: one it lacks, or one that says None. Add the template's text for it when there is one.
 - **The Open headings**, every one, with what each holds back, as the full form's step 4 says.
