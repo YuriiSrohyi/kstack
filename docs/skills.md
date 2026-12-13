@@ -818,6 +818,7 @@ One `### kstack:<name>` section per skill.
   - The source playbooks stay. Each runs only when its MCP is connected, so the tracker and git are enough for any project. Git and `gh` always run, and so does the tracker the tracker doc names, through its CLI or its MCP.
   - It searches only the project's own sources. Two skip reasons join Upstream's two: a connected MCP that isn't the project's, such as a personal chat account, and a caller that narrowed the ask, as `kstack:teach` does.
   - Inside a subagent it investigates inline.
+  - The investigator prompt names ticket ids, so it locates them, as Briefing a subagent says (see Entries; [#35, check 4](https://github.com/YuriiSrohyi/kstack/issues/35#issuecomment-7461595369)): the tracker investigator gets the tracker doc's path, and every other investigator the tracker-call line. The tracker investigator keeps its searches, which are its job.
   - The answer keeps the synthesizer's headings and tier tags. In bq's test run, a presenter that rewrote them into its own sections dropped every tag.
   - Each step ends with a Done when, and the answer ends with a Not done list (see Steps).
   - We drop `disable-model-invocation`, so `kstack:teach` and `kstack:diagnosing-bugs` can call it.

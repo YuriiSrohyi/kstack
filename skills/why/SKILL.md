@@ -59,6 +59,7 @@ Each investigator's prompt is [`references/investigator-prompt.md`](references/i
 - the category playbook from `references/sources/`, adapted for the selected tool or MCP from the examples in [`references/source-playbook.md`](references/source-playbook.md)
 - `references/sources/incident-postmortem.md` **if the target code looks defensive** (null checks, retry logic, timeout handling, rate limiting, feature flags, egress guards, OOM handlers)
 - the code anchor and the user's original question
+- since the prompt names ticket ids: the tracker doc's path for the tracker investigator, and for every other investigator the tracker-call line, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md`'s Briefing a subagent says
 
 ### Investigator roster, one per available evidence category
 
