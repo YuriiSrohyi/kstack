@@ -6,6 +6,8 @@ Every brief opens with its axis's **leaf line**:
 
 > You are the <axis> reviewer. Do this review yourself and return your report: don't invoke the `kstack:code-review` skill or spawn further agents.
 
+Every brief locates each ticket or spec it names, as [project-docs.md](../../references/project-docs.md)'s Briefing a subagent says, and carries that section's tracker-call line. Each axis gets the contract's text in full, when step 2 found one: Standards judges its Correctness lens and Stale docs against it.
+
 Every finding in every report carries: its location (`file:line` or the symbol), what's wrong, the evidence (the call chain or hunk that shows it), and the fix. Say "no findings" when there are none: an empty review is a valid outcome.
 
 ## Standards
@@ -14,6 +16,7 @@ The prompt carries:
 
 - the leaf line;
 - the diff command and the commit list;
+- the contract from step 2, fetched in full, when step 2 found one;
 - the standards sources from step 3, and **The bar**, **Stale docs**, **The smell baseline**, **Structural fixes** and **Lenses** below, pasted in full;
 - when the diff has `.ts` or `.tsx` files: "Load the `kstack:typescript-best-practices` skill and review against it too.";
 - when the dependency branch applies: **Dependency upgrades** below, with the reference paths from step 3;

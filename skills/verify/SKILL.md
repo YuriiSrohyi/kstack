@@ -10,6 +10,8 @@ Proof that a change works for the user, on the running app. This skill holds the
 
 **The verify skill by path.** The verify doc's "Verify skill" heading gives the skill's folder, in the repo or in the Local home under `.scratch/tooling/`. Read `<folder>/SKILL.md`, and the files it points at, from that folder. Run its helpers by their path in that folder, from the worktree root, such as `sh <folder>/scripts/doctor.sh`. Where the skill's text names its own folder by another path, or by `${CLAUDE_SKILL_DIR}`, use the doc's folder. A subagent and a child worktree read and run it the same way. Whether Claude Code has the skill registered plays no part. While the project has no verify skill, such as under "None", or a path with no `SKILL.md`, every line that needs the app is `BLOCKED`, naming the heading, and the report suggests `/create-verification-skill`.
 
+**A brief for a driver.** A subagent or child that drives the app or proves lines, in any run, gets the lines themselves in its brief, verbatim and numbered, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md`'s Briefing a subagent says, with that section's tracker-call line.
+
 Run every project command, such as the stack's start, as `${CLAUDE_PLUGIN_ROOT}/references/project-commands.md` says.
 
 ## Results
@@ -127,7 +129,7 @@ Full Verify proves the spec, not what the author meant to build, so the lines go
 
    - the lines, verbatim and numbered;
    - the worktree path, the Evidence folder and the base;
-   - "Prove each line on the running app. Read `${CLAUDE_SKILL_DIR}/SKILL.md` and follow its verify skill by path, Evidence folder, Results, Proof, Browser safety and steps 2, 3, 4 and 6, as full Verify. The lines are the whole spec: read neither the diff, nor the commits, nor the tickets, nor the PR. The one exception is visual parity's check of the changed file names. Change no feature file; record each mismatch. Hand back each line's Result and the path of its proof note."
+   - "Prove each line on the running app. Read `${CLAUDE_SKILL_DIR}/SKILL.md` and follow its verify skill by path, Evidence folder, Results, Proof, Browser safety and steps 2, 3, 4 and 6, as full Verify. The lines are the whole spec: read neither the diff, nor the commits, nor the tickets, nor the PR. The one exception is visual parity's check of the changed file names. Change no feature file; record each mismatch. Make no tracker call to find an item this brief doesn't locate. Hand back each line's Result and the path of its proof note."
 
    **Done when** the subagent has returned.
 

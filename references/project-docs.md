@@ -24,3 +24,18 @@ A missing file means that nobody has written it yet. It never means that the pro
 ## The code rules
 
 The project's code rules are in three places: the coding standards, Local notes, and the prose in the project's `CLAUDE.md` or `AGENTS.md`. A skill that reads "the code rules" reads all three that exist.
+
+## Briefing a subagent
+
+A subagent, or a child session a skill starts, knows only its brief. Handed a bare id, such as "ticket k2", it guesses where the item lives from whatever else names a tracker, such as the project's `CLAUDE.md`, and looks in the wrong one. So a brief that names a ticket or a spec locates each item it names, in one of two ways:
+
+- **its text**, pasted in full, such as a Verify: line or a review's contract;
+- **the tracker doc's path, and the item's path or id as that doc reads it**, with "Read it as the tracker doc's Read says."
+
+An item reached from a located one as the tracker doc says, such as its parent spec or a blocker, is located too. The brief also carries the **tracker-call line**, word for word: "Make no tracker call to find an item this brief doesn't locate."
+
+Three briefs differ:
+
+- **A prompt that starts a kstack skill which reads the item as the tracker doc says**, such as `/kstack:implement <ticket>`, needs neither the location nor the tracker-call line: that skill finds the tracker doc itself. A prompt that starts a skill which reads no tracker doc, such as `kstack:research`, still locates the item.
+- **A subagent whose job is to search the tracker**, such as `kstack:why`'s tracker investigator, gets the tracker doc's path and no tracker-call line.
+- **An id given only as a term to search another source for**, such as the ids `kstack:why` gives its chat or docs investigator, needs only the tracker-call line: that subagent reads no item.

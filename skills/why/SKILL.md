@@ -59,6 +59,7 @@ Each investigator's prompt is [`references/investigator-prompt.md`](references/i
 - the category playbook from `references/sources/`, adapted for the selected tool or MCP from the examples in [`references/source-playbook.md`](references/source-playbook.md)
 - `references/sources/incident-postmortem.md` **if the target code looks defensive** (null checks, retry logic, timeout handling, rate limiting, feature flags, egress guards, OOM handlers)
 - the code anchor and the user's original question
+- since the prompt names ticket ids: the tracker doc's path for the tracker investigator, and for every other investigator the tracker-call line, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md`'s Briefing a subagent says
 
 ### Investigator roster, one per available evidence category
 
@@ -93,6 +94,7 @@ Spawn one synthesizer. It gets:
 3. The user's original question
 4. The epistemics framework: the full text of `references/epistemics.md`
 5. The synthesizer prompt template from [`references/synthesizer-prompt.md`](references/synthesizer-prompt.md)
+6. The tracker doc's path and the tracker-call line, since the anchor and the findings name ticket ids, which its spot-checks read as the tracker doc's Read says (`${CLAUDE_PLUGIN_ROOT}/references/project-docs.md`, Briefing a subagent)
 
 **Done when**: the synthesizer has returned the answer in the output format, with a line in Sources Consulted for every category.
 
