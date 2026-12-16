@@ -15,7 +15,7 @@ The spec is a **synthesis**: the design is already agreed, in this conversation 
 
 ## 1. Gather
 
-Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says. Read the product doc, the glossary and any ADR in the area, and the testing doc's Layers: the project's test layers, the seam each one tests at, and what it mocks. Then read the code the design touches. Read the tracker doc's Create, Read and Claim headings, which publish the spec, and Comment and Source item when the idea came from an issue or a team item. Each tracker step below names the heading it follows.
+Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says. Read the product doc, the glossary and any ADR in the area, and the testing doc's Layers: the project's test layers, the seam each one tests at, and what the project mocks. Then read the code the design touches. Read the tracker doc's Create, Read and Claim headings, which publish the spec, and Comment and Source item when the idea came from an issue or a team item. Each tracker step below names the heading it follows.
 
 Collect the design from the conversation, or from the issue the argument names, read as Read says: the restate, every decision with its reason, each glossary or ADR edit with its text, each prototype with its branch and the question it settled, and the issue the idea came from.
 
@@ -27,9 +27,9 @@ A call the spec needs that the design leaves open gets decided here, from the pr
 
 ## 2. Seams
 
-Sketch the **test seams**: the interfaces the tests will drive the feature through, each at one of the testing doc's layers. A seam at a layer the testing doc lacks is a new seam. Prefer existing seams to new ones, and the highest seam that reaches the behaviour; the fewer seams the better, and one is ideal. Each seam says what it catches and what it misses, so the tickets know what the tests prove and what is left to How we'll verify. What its layer mocks is part of what it misses.
+Sketch the **test seams**: the interfaces the tests will drive the feature through, each naming the testing doc's layer it sits at. Prefer existing seams to new ones, and the highest seam that reaches the behaviour; the fewer seams the better, and one is ideal. Each seam says what it catches and what it misses, so the tickets know what the tests prove and what is left to How we'll verify. What the project mocks at its layer is part of what it misses.
 
-**No layers**: when the testing doc is not used, or its Layers says None, a seam names no layer. Say so in Not done.
+**No layers**: when the testing doc is not used, or its Layers says None, a seam names no layer: leave out the template's `, at the <layer> layer`. Say so in Not done.
 
 Seams follow the rule in `kstack:agent-ready`. Load it now: it defines pre-agreed, existing and new seams, and the ticket template the tickets will copy these seams into.
 
@@ -47,7 +47,7 @@ Write the spec's **done-predicate**: the lines that pass or fail on the finished
 - **Test** lines name the seam and the behaviour the test asserts through it: "Test: through the Orders module interface, a second refund of the same Order is refused."
 - **App** lines are a check on the running app, written like a ticket's Verify: line: the viewport, the actor and seeded account, what they do, what they see. Use the viewports and the seed the project's verify doc and product doc name.
 
-Each line passes or fails on its own; "the form works" is a line nobody can fail. Name every seed record an App line needs, and look each one up in the seed. Work out each count or state a line expects from the seed's code, as `agent-ready`'s Verify: line says. To read one from a freshly seeded stack instead, start it as the testing doc's Local stack says. When Local stack says None, keep to the seed's code and say so in Not done. Data the seed lacks is part of the feature: write it into a user story or an implementation decision, so a ticket creates it.
+Each line passes or fails on its own; "the form works" is a line nobody can fail. Name every seed record an App line needs, and look each one up in the seed. Work out each count or state a line expects from the seed's code, as `agent-ready`'s Verify: line says. To read one from a freshly seeded stack instead, start it as the testing doc's Local stack says. When the testing doc is not used, or its Local stack says None, keep to the seed's code and say so in Not done. Data the seed lacks is part of the feature: write it into a user story or an implementation decision, so a ticket creates it.
 
 Two projects lack a part an App line names:
 
@@ -130,7 +130,7 @@ A LONG, numbered list, extremely extensive, that covers every aspect of the feat
 ## Testing Decisions
 
 Seams:
-- <seam>, at the <layer; only when the testing doc has layers> layer (existing | new, approved by @<dev> in the chat | new, approved by the go-ahead on this spec): catches <what>; misses <what>.
+- <seam>, at the <layer> layer (existing | new, approved by @<dev> in the chat | new, approved by the go-ahead on this spec): catches <what>; misses <what>.
 
 - What makes a good test here: external behaviour through the seams, not implementation details
 - The modules tested
