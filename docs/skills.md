@@ -66,6 +66,7 @@ How a `planned` entry becomes `live`, and how a change to kstack is proven. Ever
 - **Proof after v1** is sized to the change:
   - **Words only**, such as clearer wording, a typo, a doc or a ledger note: a fresh review, and no run.
   - **A change in what a skill does**: a fresh review, plus one judged run of that skill on the fixture project, with the checks written first. A script also gets its script tests.
+  - **A fix for a failed scenario check**: before the merge, a judged run on the fixture that reaches that check's clause and loads the branch. The scenario's rerun comes after the merge, so it can't stand in. [#94](https://github.com/YuriiSrohyi/kstack/pull/94) merged with its rerun as the proof, and #35's third run failed the same check ([check 2](https://github.com/YuriiSrohyi/kstack/issues/35#issuecomment-7715079926)).
   - **A PR that changes several skills**, such as an `upstream` PR after a big Upstream release: the One-command scenario on the fixture project, in place of one run per skill.
   - **An adopted skill**: the load check.
   - **A new skill**: a `planned` entry and a build issue of its own.
