@@ -108,17 +108,19 @@ Both work, because `kstack:ship` reads the PR's state before it acts:
 1. **Healthy.** It waits until every deployment the merge triggers reaches its success state, and CI on the base branch is green for the merge.
 2. **Production smoke.** `kstack:verify smoke` proves the Production smoke lines of the project's verify skill on production, as the doc's Production smoke heading says. It only reads.
 3. **Watch.** One background command reads the doc's signals at the doc's check times, and compares them with the window before the deploy.
-4. **Healthy result.** It writes Land's record, as the doc's Land's record says, or one comment on the merged PR when the heading holds no value. It files a follow-up for each pending contract step the PR body's Rollback section names, such as a column to drop. Then it stops the stack, and closes the Effort if the merge didn't. The Checkpoints already filed the other follow-ups.
+4. **Healthy result**: every deployment in its success state, every smoke line `PASS` and a clean watch, or no deploy at all. It goes on to Finish Land.
 5. **Not healthy**: it proposes a rollback with its Evidence and waits for your yes. It restores the previous deployment as the doc's Rollback says, then opens a revert PR. The revert rolls back code, never the schema: the migration files stay, and a bad migration gets fixed forward with a new one.
+6. **Finish Land**, healthy or rolled back, in this order. It writes Land's record, as the doc's Land's record says, or one comment on the merged PR when the heading holds no value, and reads it back. On a healthy deploy, it files a follow-up for each pending contract step the PR body's Rollback section names, such as a column to drop. The Checkpoints already filed the other follow-ups. Then it stops the stack. Last, it closes the Effort if the merge didn't, or leaves it open after a rollback.
 
 ### Land when a merge deploys nothing
 
-When the doc's Healthy, Production smoke and Watch all say "None", Land ends at the merge. After the merge, `kstack:ship` does four things, and stops the local stack before it closes the Effort:
+When the doc's Healthy, Production smoke and Watch all say "None", Land ends at the merge. After the merge, `kstack:ship` does five things, in this order:
 
 1. It reads the merge back.
-2. It writes Land's record, with the doc's reason for "None".
+2. It writes Land's record, with the doc's reason for "None", and reads it back.
 3. It files a follow-up for each pending contract step.
-4. It closes the Effort, where the merge didn't close it. On local files a merge never closes it.
+4. It stops the local stack.
+5. It closes the Effort, where the merge didn't close it. On local files a merge never closes it. The close waits for the record and the stop, so the record leaves the Effort's state out, and `kstack:ship`'s report says what closed it.
 
 A project whose merge deploys to staging describes staging under those headings.
 
