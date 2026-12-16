@@ -129,6 +129,7 @@ A park takes a ticket or the Effort off the run until the dev answers. A ticket'
    - **Dropped**: each Effort with its draft PR's link, if there is one. Closing it is the dev's call.
    - **Refused**: each item with its line from step 3.
    - **Not started**: the Efforts a usage limit or a dirty tree left, each with its `/kstack:effort --unattended <effort>` line.
+   - **Docs setup wrote**: each Project doc that `kstack:setup` wrote for this run, by an Effort session or a skill or session under it, as their reports name it: its full text, read from its file, pasted into this report with its path and its index line, as `project-docs.md`'s "A shaped doc in neither home" says.
    - **Not done**: every step skipped or done differently, with why, or "none".
 
    Then one push notification: "Unattended run done: <n> ready, <n> parked, <n> dropped", followed by the first thing to act on.

@@ -80,6 +80,7 @@ End with:
 - the glossary and ADR edits, and the artifact that carries each;
 - every prototype, with its branch and the question it settled;
 - in Effort mode, the decisions taken without asking;
+- each Project doc that `kstack:setup` wrote for this run, by this session or by a skill or session it started, such as `to-spec`: its full text, read from its file, pasted into this report with its path and its index line, as `project-docs.md`'s "A shaped doc in neither home" says;
 - **Not done**: every step you skipped or did differently, with why.
 
 **Done when** the report is in the chat with every item, its Not done list included.

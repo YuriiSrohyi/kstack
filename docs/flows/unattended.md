@@ -111,7 +111,8 @@ The run report has one section per outcome, in this order:
 1. **Ready**, each with its PR, the head CI is green on and full Verify's Results.
 2. **Parked**, each with its gate, its question and its comment.
 3. **Dropped**, **Refused** and **Not started**.
-4. A **Not done** list.
+4. **Docs setup wrote**, each in full, such as a review-and-land doc a Checkpoint met missing, so you see its defaults before you act on the run.
+5. A **Not done** list.
 
 One push notification announces it. Then run `/kstack:effort <effort>` for each, attended, or `--unattended` again. `/kstack:ketchup` catches you up later.
 

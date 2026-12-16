@@ -76,7 +76,7 @@ Skills that any Stage of any Flow can call. Each one's entry in the [Skill Ledge
 | `/kstack:ketchup` | You're back after the agent worked a while, and want what changed and what waits on you. |
 | `/kstack:handoff` | You're passing the session to a new session, or to a colleague as a comment on the issue. |
 | `kstack:wizard` | A step needs a human: secrets, a dashboard, a cutover. |
-| `/kstack:setup` | You want to check the project's docs, or a doc is missing. A skill that needs a missing doc calls it for you, and setup shows you the doc it wrote in full before the skill carries on. |
+| `/kstack:setup` | You want to check the project's docs, or a doc is missing. A skill that needs a missing doc calls it for you, and setup shows you the doc it wrote in full before the skill carries on. The skill's final report shows it in full again. |
 | `/kstack:retro` | A session needed corrections. Run it after the Effort, so the lessons become checks and docs. |
 
 Pictures in chat follow `kstack:visuals`. Name your own visual tool in `~/.claude/CLAUDE.md`.
