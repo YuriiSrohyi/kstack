@@ -29,6 +29,8 @@ A call the spec needs that the design leaves open gets decided here, from the pr
 
 Sketch the **test seams**: the interfaces the tests will drive the feature through, each at one of the testing doc's layers. Prefer existing seams to new ones, and the highest seam that reaches the behaviour; the fewer seams the better, and one is ideal. Each seam says what it catches and what it misses, so the tickets know what the tests prove and what is left to How we'll verify.
 
+**No layers**: when the testing doc is not used, or its Layers says None, a seam names no layer. Say so in Not done.
+
 Seams follow the rule in `kstack:agent-ready`. Load it now: it defines pre-agreed, existing and new seams, and the ticket template the tickets will copy these seams into.
 
 - **Existing** seams need no approval.
@@ -36,7 +38,7 @@ Seams follow the rule in `kstack:agent-ready`. Load it now: it defines pre-agree
   - **Hands-on**: put the new seams to the dev, each with what it catches and misses and the existing seam you'd use instead, and wait for an explicit yes. A correction gets folded in and the seams shown again.
   - **Effort**: mark each one `new, approved by the go-ahead on this spec`.
 
-**Done when** every seam has its layer, its kind and its catches and misses, and every new seam has the dev's explicit yes in the chat (Hands-on) or its mark (Effort).
+**Done when** every seam has its layer, when the testing doc has layers, its kind and its catches and misses, and every new seam has the dev's explicit yes in the chat (Hands-on) or its mark (Effort).
 
 ## 3. How we'll verify
 
@@ -128,7 +130,7 @@ A LONG, numbered list, extremely extensive, that covers every aspect of the feat
 ## Testing Decisions
 
 Seams:
-- <seam>, at the <layer> layer (existing | new, approved by @<dev> in the chat | new, approved by the go-ahead on this spec): catches <what>; misses <what>.
+- <seam>[, at the <layer> layer] (existing | new, approved by @<dev> in the chat | new, approved by the go-ahead on this spec): catches <what>; misses <what>.
 
 - What makes a good test here: external behaviour through the seams, not implementation details
 - The modules tested
