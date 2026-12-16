@@ -202,5 +202,6 @@ Whenever the run ends, whether at the tail's end, at a stop for the dev such as 
 - `kstack:ship`'s report: the merge SHA, the deploy and the smoke Results. Or, for a dropped Effort, that it was dropped, with the draft PR's link if there is one: closing the PR and the branch is the dev's call.
 - Later Efforts `kstack:scope` listed, each with its `/kstack:effort` line.
 - Commits on the Effort branch the run didn't make, or "none".
+- Each Project doc that `kstack:setup` wrote for this run, by this session or by a skill or session it started, as their reports name it: its full text, read from its file, pasted into this report with its path and its index line, as `project-docs.md`'s "A shaped doc in neither home" says.
 - Each worktree kept for a `dropped` ticket, with its path.
 - **Not done**: every step skipped or done differently, with why, or "none".

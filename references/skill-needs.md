@@ -105,6 +105,7 @@ How to read a row:
 | `pr` | Glossary | the whole doc | always | the body's terms |
 | `pr` | Tracker doc | Read, Children, Close, PR link | always | the ticket list, each ticket's state, and the Effort line |
 | `pr` | Tracker doc | List and search | an Effort with no children | the items that say they are part of it |
+| `pr` | Tracker doc | Read, List and search | a review-and-land doc line that needs a tracker read or search, such as who is asked to look | running that read or search |
 | `pr` | Tracker doc | Shareable link | a final body with follow-ups | a link to each follow-up, or its title on "None" |
 | `ship` | Review-and-land doc | Risk list, The important flag, PR, Merge, Healthy, Production smoke, Watch, Rollback, Land's record | always | the Effort branch's name, the merge rules, who merges, and every After merge step or its "None" |
 | `ship` | Testing doc | Layers, Checks, Local stack | always | which files are tests, the full check, and stopping the stack |
@@ -168,6 +169,7 @@ How to read a row:
 | `domain-modeling` | Glossary | the whole doc | always | challenging a term, and writing it down |
 | `domain-modeling` | ADRs | the whole doc | recording a decision | numbering the new ADR |
 | `bro` | Glossary | the whole doc | always | the restatement's terms |
+| `setup` | Tracker doc | the title | the one-doc form writes a line that reads or searches tracker items | whether the tracker is local files, so the line goes through the tracker doc's Read or List and search |
 | `setup` | Tracker doc | every heading, and the opening text | a set-up repo | the check: what is missing, the repo and its check before the first write and a local tracker doc's comment script included, what no longer matches, the core headings, and the Open list |
 | `setup` | Testing doc | every heading | a set-up repo | the check |
 | `setup` | Verify doc | every heading | a set-up repo | the check |

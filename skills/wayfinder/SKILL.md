@@ -133,4 +133,4 @@ The user may run unblocked tickets in parallel, so expect other sessions to be e
 
 ### Report
 
-End every session with a report: the map, each ticket you created, claimed or resolved, with its name, what changed on the map, and a **Not done** list: every step you skipped or did differently, with why. A session that stopped because wayfinder doesn't run in this project reports that, and why.
+End every session with a report: the map, each ticket you created, claimed or resolved, with its name, what changed on the map, each Project doc that `kstack:setup` wrote for this run, by this session or by a skill or session it started: its full text, read from its file, pasted into the report with its path and its index line, as `project-docs.md`'s "A shaped doc in neither home" says, and a **Not done** list: every step you skipped or did differently, with why. A session that stopped because wayfinder doesn't run in this project reports that, and why.
