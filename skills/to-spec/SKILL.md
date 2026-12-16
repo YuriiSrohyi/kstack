@@ -27,11 +27,11 @@ A call the spec needs that the design leaves open gets decided here, from the pr
 
 ## 2. Seams
 
-Sketch the **test seams**: the interfaces the tests will drive the feature through, each naming the testing doc's layer it sits at. Prefer existing seams to new ones, and the highest seam that reaches the behaviour; the fewer seams the better, and one is ideal. Each seam says what it catches and what it misses, so the tickets know what the tests prove and what is left to How we'll verify. What the project mocks, as the testing doc gives it, is part of what a seam misses. A layer the testing doc names doesn't make a seam existing: `agent-ready` decides its kind.
+Sketch the **test seams**: the interfaces the tests will drive the feature through, each naming the layer it sits at, in the testing doc's words. Prefer existing seams to new ones, and the highest seam that reaches the behaviour; the fewer seams the better, and one is ideal. Each seam says what it catches and what it misses, so the tickets know what the tests prove and what is left to How we'll verify. What the project mocks, as the testing doc gives it, is part of what a seam misses. A seam's kind comes from `agent-ready`'s rule below, whatever layer it sits at.
 
 **No layers**: when the testing doc is not used, or its Layers says None, a seam names no layer: leave out the template's `, at the <layer> layer`. Say so in Not done.
 
-**An unlisted layer**: a seam at a layer the testing doc doesn't list names that layer in the code's words, and Not done names the gap in Layers.
+**An unlisted layer**: when Layers lists layers and a seam sits at none of them, name its layer in the code's words. Not done names the gap in Layers.
 
 Seams follow the rule in `kstack:agent-ready`. Load it now: it defines pre-agreed, existing and new seams, and the ticket template the tickets will copy these seams into.
 
