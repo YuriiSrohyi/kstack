@@ -15,7 +15,7 @@ The spec is a **synthesis**: the design is already agreed, in this conversation 
 
 ## 1. Gather
 
-Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says. Read the product doc, the glossary and any ADR in the area, then the code the design touches. Read the tracker doc's Create, Read and Claim headings, which publish the spec, and Comment and Source item when the idea came from an issue or a team item. Each tracker step below names the heading it follows.
+Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says. Read the product doc, the glossary and any ADR in the area, and the testing doc's Layers: the project's test layers, the seam each one tests at, and what it mocks. Then read the code the design touches. Read the tracker doc's Create, Read and Claim headings, which publish the spec, and Comment and Source item when the idea came from an issue or a team item. Each tracker step below names the heading it follows.
 
 Collect the design from the conversation, or from the issue the argument names, read as Read says: the restate, every decision with its reason, each glossary or ADR edit with its text, each prototype with its branch and the question it settled, and the issue the idea came from.
 
@@ -23,11 +23,11 @@ Collect the design from the conversation, or from the issue the argument names, 
 
 A call the spec needs that the design leaves open gets decided here, from the product doc, the glossary and the code, and goes into the spec marked "decided in the spec", with its reason, so the dev's read of the spec catches it.
 
-**Done when** the chat names the actors and principles the design touches, in the product doc's words; the glossary terms it uses; every decision and the calls decided here; each glossary or ADR edit; each prototype; and the item the idea came from, or none.
+**Done when** the chat names the actors and principles the design touches, in the product doc's words; the glossary terms it uses; the test layers, in the testing doc's words; every decision and the calls decided here; each glossary or ADR edit; each prototype; and the item the idea came from, or none.
 
 ## 2. Seams
 
-Sketch the **test seams**: the interfaces the tests will drive the feature through. Prefer existing seams to new ones, and the highest seam that reaches the behaviour; the fewer seams the better, and one is ideal. Each seam says what it catches and what it misses, so the tickets know what the tests prove and what is left to How we'll verify.
+Sketch the **test seams**: the interfaces the tests will drive the feature through, each at one of the testing doc's layers. Prefer existing seams to new ones, and the highest seam that reaches the behaviour; the fewer seams the better, and one is ideal. Each seam says what it catches and what it misses, so the tickets know what the tests prove and what is left to How we'll verify.
 
 Seams follow the rule in `kstack:agent-ready`. Load it now: it defines pre-agreed, existing and new seams, and the ticket template the tickets will copy these seams into.
 
@@ -36,7 +36,7 @@ Seams follow the rule in `kstack:agent-ready`. Load it now: it defines pre-agree
   - **Hands-on**: put the new seams to the dev, each with what it catches and misses and the existing seam you'd use instead, and wait for an explicit yes. A correction gets folded in and the seams shown again.
   - **Effort**: mark each one `new, approved by the go-ahead on this spec`.
 
-**Done when** every seam has its kind and its catches and misses, and every new seam has the dev's explicit yes in the chat (Hands-on) or its mark (Effort).
+**Done when** every seam has its layer, its kind and its catches and misses, and every new seam has the dev's explicit yes in the chat (Hands-on) or its mark (Effort).
 
 ## 3. How we'll verify
 
@@ -45,7 +45,7 @@ Write the spec's **done-predicate**: the lines that pass or fail on the finished
 - **Test** lines name the seam and the behaviour the test asserts through it: "Test: through the Orders module interface, a second refund of the same Order is refused."
 - **App** lines are a check on the running app, written like a ticket's Verify: line: the viewport, the actor and seeded account, what they do, what they see. Use the viewports and the seed the project's verify doc and product doc name.
 
-Each line passes or fails on its own; "the form works" is a line nobody can fail. Name every seed record an App line needs, and look each one up in the seed. Work out each count or state a line expects from the seed's code, as `agent-ready`'s Verify: line says. Data the seed lacks is part of the feature: write it into a user story or an implementation decision, so a ticket creates it.
+Each line passes or fails on its own; "the form works" is a line nobody can fail. Name every seed record an App line needs, and look each one up in the seed. Work out each count or state a line expects from the seed's code, as `agent-ready`'s Verify: line says. To read one from a freshly seeded stack, start the stack as the testing doc's Local stack says. Data the seed lacks is part of the feature: write it into a user story or an implementation decision, so a ticket creates it.
 
 Two projects lack a part an App line names:
 
@@ -128,7 +128,7 @@ A LONG, numbered list, extremely extensive, that covers every aspect of the feat
 ## Testing Decisions
 
 Seams:
-- <seam> (existing | new, approved by @<dev> in the chat | new, approved by the go-ahead on this spec): catches <what>; misses <what>.
+- <seam>, at the <layer> layer (existing | new, approved by @<dev> in the chat | new, approved by the go-ahead on this spec): catches <what>; misses <what>.
 
 - What makes a good test here: external behaviour through the seams, not implementation details
 - The modules tested
