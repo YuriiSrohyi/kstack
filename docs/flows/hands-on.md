@@ -41,7 +41,7 @@ Every change goes through a ticket, so the work can be claimed and the PR can na
 
 ## The Effort branch
 
-- **The Effort** is the spec, or the single issue when Spec was skipped. The branch is named after it, as the review-and-land doc's Branch name line says: by default `<id>-<short-name>`.
+- **The Effort** is the spec, or the single issue when Spec was skipped. The branch is named after it, as the review-and-land doc's Branch name line says: by default `<id>-<short-name>`. Where the tracker gives the Effort's name as its branch writes it, as a local-files Effort's folder does, `kstack:ship` finds the branch, or its PR, by that whole name. Otherwise, or when neither exists, it finds the branch by the id.
 - **The first Checkpoint opens a draft PR** whose body names the Effort and lists every ticket. On GitHub Issues the Effort line is `Closes #<effort>`. On local files it is `Effort: <id>`. CI runs on every push, and anyone with access to the repo can follow it.
 - **The base branch** is the review-and-land doc's Base branch line, by default the repo's default branch. When it has moved, each Checkpoint merges it in. kstack never rebases a pushed branch, because that needs a force-push.
 
@@ -68,7 +68,7 @@ Review stops for you after its third Risk cycle, and moves a fix to a Consider f
 
 Once the last ticket is closed, `/kstack:ship <effort>` runs the tail:
 
-1. **Verify, full.** A fresh subagent proves the spec's whole How we'll verify on the finished feature. It gets only that section, not the diff or the build history, so it proves the spec rather than what the author meant to build. A line with `ISSUES` gets a fix commit on the Effort branch and is proven again. Its Evidence goes on the PR.
+1. **Verify, full.** A fresh subagent proves the spec's whole How we'll verify on the finished feature. It gets only that section, not the diff or the build history, so it proves the spec rather than what the author meant to build. A line with `ISSUES` gets a fix commit on the Effort branch and is proven again, also when the defect is older than the Effort. `kstack:ship` doesn't offer to ship with a line failing. Its Evidence goes on the PR.
 2. **PR.** `kstack:pr` rewrites the draft PR's body, flags the PR when it's important, and asks whoever the important flag's line names to look. Then `kstack:ship` marks the PR ready.
 3. **Get it mergeable.** `kstack:ship` merges the base branch in when it has moved, handles the review threads, and waits for CI. A flaky check earns one rerun. A real failure gets a fix commit.
 4. **The gate.** When a commit since full Verify changed anything but tests and Markdown files, full Verify runs again on the new head.
@@ -108,17 +108,19 @@ Both work, because `kstack:ship` reads the PR's state before it acts:
 1. **Healthy.** It waits until every deployment the merge triggers reaches its success state, and CI on the base branch is green for the merge.
 2. **Production smoke.** `kstack:verify smoke` proves the Production smoke lines of the project's verify skill on production, as the doc's Production smoke heading says. It only reads.
 3. **Watch.** One background command reads the doc's signals at the doc's check times, and compares them with the window before the deploy.
-4. **Healthy result.** It writes Land's record, as the doc's Land's record says, or one comment on the merged PR when the heading holds no value. It files a follow-up for each pending contract step the PR body's Rollback section names, such as a column to drop. Then it stops the stack, and closes the Effort if the merge didn't. The Checkpoints already filed the other follow-ups.
+4. **Healthy result**: every deployment in its success state, every smoke line `PASS` and a clean watch, or no deploy at all. It goes on to Finish Land.
 5. **Not healthy**: it proposes a rollback with its Evidence and waits for your yes. It restores the previous deployment as the doc's Rollback says, then opens a revert PR. The revert rolls back code, never the schema: the migration files stay, and a bad migration gets fixed forward with a new one.
+6. **Finish Land**, healthy or rolled back, in this order. It writes Land's record, as the doc's Land's record says, or one comment on the merged PR when the heading holds no value, and reads it back. On a healthy deploy, it files a follow-up for each pending contract step the PR body's Rollback section names, such as a column to drop. The Checkpoints already filed the other follow-ups. Then it stops the stack. Last, it closes the Effort if the merge didn't, or leaves it open after a rollback.
 
 ### Land when a merge deploys nothing
 
-When the doc's Healthy, Production smoke and Watch all say "None", Land ends at the merge. After the merge, `kstack:ship` does four things, and stops the local stack before it closes the Effort:
+When the doc's Healthy, Production smoke and Watch all say "None", Land ends at the merge. After the merge, `kstack:ship` does five things, in this order:
 
 1. It reads the merge back.
-2. It writes Land's record, with the doc's reason for "None".
+2. It writes Land's record, with the doc's reason for "None", and reads it back.
 3. It files a follow-up for each pending contract step.
-4. It closes the Effort, where the merge didn't close it. On local files a merge never closes it.
+4. It stops the local stack.
+5. It closes the Effort, where the merge didn't close it. On local files a merge never closes it. The close waits for the record and the stop, so the record leaves the Effort's state out, and `kstack:ship`'s report says what closed it.
 
 A project whose merge deploys to staging describes staging under those headings.
 
