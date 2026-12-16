@@ -18,7 +18,7 @@ In that commit, a closing keyword (`Closes`, `Fixes`, `Resolves`) followed by `#
 
 Find each Project doc by its name, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says. Before you write, read:
 
-- **the review-and-land doc**: its PR lines (Title, Body), its Merge lines (Base branch, Method), the risk list, the important flag with its line "Who is asked to look", and Rollback. Each line with no project value keeps its default: a plain sentence as the title, kstack's body, the repo's default branch, squash, and nobody asked to look.
+- **the review-and-land doc**: its PR lines (Title, Body), its Merge lines (Base branch, Method), the risk list, the important flag with its line "Who is asked to look", and Rollback. Each line with no project value keeps its default: a plain sentence as the title, kstack's body, the repo's default branch, squash, and nobody asked to look. A line that needs a tracker read or search, such as a "Who is asked to look" rule that depends on the issue a PR works, gets it through the tracker doc: a read as its Read says, a search as its List and search says, in place of any command that the line, or a doc it links to, names.
 - **the tracker doc**: each step below names the tracker operation it runs, such as Read or Children. Run it as the doc's heading says. On "None" under an optional heading, use the fallback the step gives, and name it in the report.
 
 Write every line with `kstack:technical-writing` and the glossary's terms. The title never takes a Conventional Commits prefix, unless the doc's Title line asks for one.
