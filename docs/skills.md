@@ -648,7 +648,7 @@ One `### kstack:<name>` section per skill.
   - addyosmani: `skills/shipping-and-launch/` (the first-hour checks and the rollback triggers only)
 - **Lean**: Runs the whole tail from an Effort reference, the way `kstack:implement` runs a Checkpoint. Each step ends with a Done when, and the report ends with a Not done list (see Steps).
   1. **Preflight**: every ticket closed, a clean tree on the PR's head, and the base merged in if it has moved, so full Verify proves what will merge and a merge in step 4 is rare.
-  2. **Full Verify**: `kstack:verify` in a fresh subagent given only the spec's How we'll verify. A line with `ISSUES` gets a fix commit and is verified again. After 2 fix rounds still `ISSUES`, stop for the dev, as in `kstack:effort`'s fix-loop gate.
+  2. **Full Verify**: `kstack:verify` in a fresh subagent given only the spec's How we'll verify. A line with `ISSUES` gets a fix commit and is verified again. After 2 fix rounds still `ISSUES`, stop for the dev, as in `kstack:effort`'s fix-loop gate. A defect older than the Effort that fails a line gets the same fix rounds, and shipping with the line failing is not an option `ship` offers: the report says where the fix reached beyond the spec. In [#35's Hands-on scenario run](https://github.com/YuriiSrohyi/kstack/issues/35#issuecomment-7715095361), one line was `ISSUES` from a defect older than the Effort, and `ship` stopped at once and recommended shipping with the gap named. The dev chose the fix round.
   3. **PR**: `pr` writes the final body and applies the important flag the project's review-and-land doc defines. Then mark the PR ready.
   4. **Get it mergeable**, in babysit's order:
      1. Conflicts: merge the base in.

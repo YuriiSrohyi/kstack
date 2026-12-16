@@ -68,7 +68,7 @@ Review stops for you after its third Risk cycle, and moves a fix to a Consider f
 
 Once the last ticket is closed, `/kstack:ship <effort>` runs the tail:
 
-1. **Verify, full.** A fresh subagent proves the spec's whole How we'll verify on the finished feature. It gets only that section, not the diff or the build history, so it proves the spec rather than what the author meant to build. A line with `ISSUES` gets a fix commit on the Effort branch and is proven again. Its Evidence goes on the PR.
+1. **Verify, full.** A fresh subagent proves the spec's whole How we'll verify on the finished feature. It gets only that section, not the diff or the build history, so it proves the spec rather than what the author meant to build. A line with `ISSUES` gets a fix commit on the Effort branch and is proven again, also when the defect is older than the Effort. `kstack:ship` doesn't offer to ship with a line failing. Its Evidence goes on the PR.
 2. **PR.** `kstack:pr` rewrites the draft PR's body, flags the PR when it's important, and asks whoever the important flag's line names to look. Then `kstack:ship` marks the PR ready.
 3. **Get it mergeable.** `kstack:ship` merges the base branch in when it has moved, handles the review threads, and waits for CI. A flaky check earns one rerun. A real failure gets a fix commit.
 4. **The gate.** When a commit since full Verify changed anything but tests and Markdown files, full Verify runs again on the new head.
