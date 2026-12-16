@@ -39,7 +39,7 @@ Each default is one line in the project's review-and-land doc. To change it, wri
 | Merge | Who merges | The agent, on the dev's yes | A person |
 
 - **The Method is squash or a merge commit.** With any other Method, such as rebase and merge, the merge and any rollback are the dev's: `kstack:ship` stops where it would merge, as under "Who merges: a person", and says so.
-- **The branch name keeps the Effort's id**, because the skills find the Effort branch by the id.
+- **The branch name keeps the Effort's id**, because the skills find the Effort branch by the id. Where the tracker gives the Effort's name as its branch writes it, such as a local folder `k12-discount-line`, `kstack:ship` looks for the branch by that name first.
 - **With a PR template**, `kstack:pr` fills the template's sections in its order. Below the template it adds what the template has no place for: Evidence, Merge Danger, Rollback, the follow-ups when there are any, and the ticket list.
 - **The Risk list** and four of the **After merge** headings (Healthy, Production smoke, Watch and Rollback) have no default value. They hold the project's own steps, or "None" with the project's reason. **Land's record** has no default in the doc either, but where its heading holds no value, `kstack:ship` writes one comment on the merged PR.
 - **Commit message rules**, such as Conventional Commits, are not a setting. They are code rules, in the project's `CLAUDE.md` or in Local notes.
