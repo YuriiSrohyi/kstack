@@ -66,13 +66,14 @@ line="$(grep -F -- "- **$title**: " "$template" | sed "s#<path>#.scratch/$doc.md
 
 there() { echo "refused: the $doc doc is already at $1. The one-doc form never changes a written doc." >&2; exit 1; }
 if [ -e "$file" ] || [ -L "$file" ]; then there "$file"; fi
-# The doc's line in each home's index: the `## kstack` sections, as index.sh reads them.
-# A Local index with no heading is all index.
-listed="$(for f in "$home/index.md" CLAUDE.md AGENTS.md; do
-  [ -f "$f" ] || continue
-  awk -v whole="$([ "$f" != "$home/index.md" ] || grep -q '^## kstack[[:space:]]*$' "$f" || echo 1)" '
-    BEGIN { on = whole } /^## kstack[ \t\r]*$/ { on = 1; next } on && !whole && /^##? / { exit } on' "$f"
-done | tr -d '\r' | grep -F -- "- **$title**: " || true)"
+# The doc's line in each home's index, as index.sh finds it: the `## kstack` section of the Local index.md, or all of
+# it when it has no such heading, and the section of the first of CLAUDE.md and AGENTS.md that has one.
+has_section() { grep -q '^## kstack[[:space:]]*$' "$1" 2>/dev/null; }
+section() { tr -d '\r' < "$1" | awk '/^## kstack[ \t]*$/ { on = 1; next } on && /^##? / { exit } on'; }
+listed="$({
+  if has_section "$home/index.md"; then section "$home/index.md"; else cat "$home/index.md" 2>/dev/null || true; fi
+  for f in CLAUDE.md AGENTS.md; do if has_section "$f"; then section "$f"; break; fi; done
+} | tr -d '\r' | grep -F -- "- **$title**: " || true)"
 # Only the dev marks a doc "not used", so only the dev undoes it.
 case "$listed" in *"- **$title**: not used"*)
   echo "refused: the project's index marks the $doc doc \"not used\", and only the dev changes that. Nothing was written." >&2
@@ -90,7 +91,9 @@ recorded() { [ -n "$session" ] && [ -n "$(find "$calls" -name "$session.*" 2>/de
 refuse() {
   echo "refused: this session has no unused kstack:setup call for the $doc doc, and one call writes one doc. Nothing was written." >&2
   echo "Call the Skill tool with skill \`kstack:setup\` and args \`$doc\`, follow it from its first step, then run this again." >&2
-  recorded || echo "If you did just call it with exactly those args, hooks don't run on this machine: run this again with --hooks-off before the doc's name, and say so in your report." >&2
+  if recorded; then echo "If this refuses again right after that call, hooks have stopped in this session: tell the dev that a new session is needed." >&2
+  else echo "If you did just call it with exactly those args, hooks don't run on this machine: run this again with --hooks-off before the doc's name, and say so in your report." >&2
+  fi
   exit 1
 }
 if [ -n "$hooks_off" ]; then
@@ -110,9 +113,9 @@ trap 'rm -f "$new"' EXIT
   [ ! -f "$calls/$session.$doc" ] || { echo "could not use up the setup call: $calls is not writable. Nothing was written. Run this again with permission to write in ~/.kstack." >&2; exit 1; }
   refuse
 }
-# A link, and -C where the disk has no links, fails where a file exists, so a doc that another session wrote just now
-# stays as it is.
-ln "$new" "$file" 2>/dev/null || (set -C; cat "$new" > "$file") 2>/dev/null || {
+# A link fails where a file exists, so a doc that another session wrote just now stays as it is. So does mv -n, for a
+# disk with no links: it leaves $new where it was.
+ln "$new" "$file" 2>/dev/null || { mv -n "$new" "$file" 2>/dev/null && [ ! -e "$new" ]; } || {
   [ ! -e "$file" ] || there "$file"
   # Nothing was written, so the call is unused again.
   [ -n "$hooks_off" ] || mv -f "$calls/$session.$doc.used" "$calls/$session.$doc"

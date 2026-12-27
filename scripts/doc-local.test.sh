@@ -106,6 +106,10 @@ rm "$shome/index.md"
 # A line outside the ## kstack section is no index line.
 printf '\n## Other\n\n- **Dependencies doc**: not used. Read it.\n' >> CLAUDE.md
 write s1 dependencies "$draft" > /dev/null || fail 'a line outside the section kept the doc from being written'
+# AGENTS.md is no index where CLAUDE.md has the section, as in index.sh.
+printf '## kstack\n\n- **Review-and-land doc**: not used. Read it.\n' > AGENTS.md
+call s1 review-and-land
+write s1 review-and-land "$draft" > /dev/null || fail 'an AGENTS.md section that index.sh skips kept the doc from being written'
 # An index line whose file is gone is a missing doc, so the Local home gets it.
 call s1 testing
 write s1 testing "$draft" > /dev/null || fail 'a Shared line with no file kept the doc from being written'
