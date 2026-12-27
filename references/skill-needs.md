@@ -34,6 +34,7 @@ How to read a row:
 | `to-spec` | Tracker doc | Create, Read, Claim | always | creating the spec, taking its claim for the dev, and reading it back |
 | `to-spec` | Tracker doc | Comment, Source item | the idea came from an issue or a team item | linking the item the Effort came from |
 | `to-spec` | Verify doc | Driving the app, Viewports | always | the seeded accounts and the viewports of the App lines |
+| `to-spec` | Testing doc | Layers | always | the test layers, their seams and what the project mocks, for the spec's seams and Test lines |
 | `to-spec` | Testing doc | Local stack | a count read from a freshly seeded stack | starting the stack |
 | `to-tickets` | Product doc | the whole doc | always | the actors of each slice |
 | `to-tickets` | Glossary | the whole doc | always | the tickets' terms |
