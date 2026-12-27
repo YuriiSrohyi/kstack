@@ -18,7 +18,7 @@ hook() {
 }
 # call <session> <args>: a Skill tool call of kstack:setup. typed: the slash command, as the dev types it.
 call() { hook "$1" "$(jq -nc --arg a "$2" '{hook_event_name: "PostToolUse", tool_name: "Skill", tool_input: {skill: "kstack:setup", args: $a}, tool_response: {success: true, commandName: "kstack:setup"}}')"; }
-typed() { hook "$1" "$(jq -nc --arg a "$2" '{hook_event_name: "UserPromptExpansion", expansion_type: "slash_command", command_name: "kstack:setup", command_args: $a, command_source: "plugin", prompt: "/kstack:setup \($a)"}')"; }
+typed() { hook "$1" "$(jq -nc --arg a "$2" '{hook_event_name: "UserPromptSubmit", prompt: "/kstack:setup \($a)"}')"; }
 repo() {
   git init -q "$1"
   git -C "$1" remote add origin "https://github.com/acme/$2.git"
@@ -84,10 +84,29 @@ echo '# Verify' > "$tmp/shared/docs/agents/verify.md"
 cd "$tmp/shared"
 sh "$here/index.sh" > /dev/null
 refused 'a Shared doc that exists' 1 'already at docs/agents/verify.md' s1 verify "$draft"
+# A doc the dev marked "not used" stays so, from either home.
+sed 's/`docs.agents.testing.md`/not used/' CLAUDE.md > "$tmp/c" && cp "$tmp/c" CLAUDE.md
+call s1 testing
+refused 'a Shared doc marked not used' 1 'only the dev changes that' s1 testing "$draft"
+shome="$HOME/.kstack/projects/acme/shared"
+printf '## kstack\n\n- **Dependencies doc**: not used. Read it.\n- **Tracker doc**: `.scratch/sub/tracker.md`. Read it.\n' > "$shome/index.md"
+call s1 dependencies
+refused 'a Local doc marked not used' 1 'only the dev changes that' s1 dependencies "$draft"
+# A Local doc at another path is there too.
+mkdir -p "$shome/sub"; echo '# Tracker' > "$shome/sub/tracker.md"
+refused 'a Local doc at another path' 1 "already at $shome/sub/tracker.md" s1 tracker "$draft"
+rm "$shome/index.md"
+sed 's/doc\*\*: not used/doc**: `docs\/agents\/testing.md`/' CLAUDE.md > "$tmp/c" && cp "$tmp/c" CLAUDE.md
 # An index line whose file is gone is a missing doc, so the Local home gets it.
 call s1 testing
 write s1 testing "$draft" > /dev/null || fail 'a Shared line with no file kept the doc from being written'
 cd "$tmp/one"
+
+# A record the script can't rename is a write error, not a missing call.
+call s1 review-and-land
+chmod a-w "$calls"
+[ -w "$calls" ] || refused 'a read-only record' 1 'not writable' s1 review-and-land "$draft"
+chmod u+w "$calls"
 
 # A used call writes nothing more, also once its doc is gone. A new call does, and the index gets no second line.
 rm "$home/tracker.md" "$calls/s1.tracker"
@@ -100,13 +119,17 @@ write s1 tracker "$draft" > /dev/null || fail 'a new call after a used one was r
 n="$(ls "$calls" | wc -l)"
 for a in '' 'tracker testing' 'testing, verify' glossary 'check the docs' '"args":"testing"'; do call s9 "$a"; typed s9 "$a"; done
 hook s9 '{"tool_name":"Skill","tool_input":{"skill":"kstack:to-spec","args":"testing"}}'
-hook s9 '{"command_name":"kstack:scope","command_args":"testing","prompt":"/kstack:scope \"command_name\":\"kstack:setup\""}'
+for p in '/kstack:scope testing' 'run /kstack:setup testing' '/kstack:scope "skill":"kstack:setup","args":"testing"' '/kstack:scope "prompt":"/kstack:setup testing"'; do
+  hook s9 "$(jq -nc --arg p "$p" '{hook_event_name: "UserPromptSubmit", prompt: $p}')"
+done
 hook ../s9 '{"tool_input":{"skill":"kstack:setup","args":"testing"}}'
 hook '' '{"tool_input":{"skill":"kstack:setup","args":"testing"}}'
 [ "$(ls "$calls" | wc -l)" -eq "$n" ] || fail "the hook recorded a call that names no one doc: $(ls "$calls")"
 for d in tracker testing verify review-and-land dependencies; do typed s8 "$d"; [ -f "$calls/s8.$d" ] || fail "/kstack:setup $d was not recorded"; done
 hook s7 '{ "tool_input": { "args": " testing ", "skill": "setup" } }'
 [ -f "$calls/s7.testing" ] || fail 'the bare name was not recorded'
+hook s6 '{"prompt":"/setup verify \n"}'
+[ -f "$calls/s6.verify" ] || fail 'the typed bare name was not recorded'
 
 # An old record goes at the next call, and a new one stays.
 touch -t 202001010000 "$calls/s7.testing"
@@ -156,8 +179,8 @@ write c --hooks-off verify "$draft" > /dev/null || fail '--hooks-off was refused
 write '' --hooks-off dependencies "$draft" > /dev/null || fail '--hooks-off was refused with no session id'
 
 # Every hook that records a call is in hooks.json.
-for e in PostToolUse UserPromptExpansion; do
-  jq -e --arg e "$e" '.hooks[$e][].hooks[].command | endswith("/scripts/doc-local.sh\" --called")' "$here/../hooks/hooks.json" > /dev/null || fail "hooks.json has no $e hook"
+for e in PostToolUse UserPromptSubmit; do
+  jq -e --arg e "$e" '.hooks[$e][].hooks[].command | endswith("/scripts/doc-local.sh\" --called || true")' "$here/../hooks/hooks.json" > /dev/null || fail "hooks.json has no $e hook"
 done
 
 echo 'ok: doc-local.sh'

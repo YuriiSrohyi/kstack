@@ -19,14 +19,14 @@
       {
         "matcher": "Skill",
         "hooks": [
-          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/doc-local.sh\" --called" }
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/doc-local.sh\" --called || true" }
         ]
       }
     ],
-    "UserPromptExpansion": [
+    "UserPromptSubmit": [
       {
         "hooks": [
-          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/doc-local.sh\" --called" }
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/doc-local.sh\" --called || true" }
         ]
       }
     ]

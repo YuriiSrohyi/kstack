@@ -6,7 +6,9 @@
 #   scripts/doc-local.sh --hooks-off <doc> <draft file>  the same where no hook can record the call
 #   scripts/doc-local.sh --called                        the hook: records the call its JSON input shows
 # <doc> is tracker, testing, verify, review-and-land or dependencies. Run it inside the repo.
-# hooks/hooks.json runs --called after a Skill tool call, and when the dev types the slash command. A call is a file,
+# hooks/hooks.json runs --called after each Skill tool call and on each prompt the dev sends, for the typed slash
+# command. UserPromptExpansion fits that better, but an older Claude Code rejects the whole hooks.json over it, the
+# index hooks included. The hook ends in || true, since an exit of 2 would block the prompt. A call is a file,
 # ~/.kstack/setup-calls/<session id>.<doc>, which the write renames to <session id>.<doc>.used. The session
 # id is in the name, so sessions that share a Local home never use up each other's call.
 set -eu
@@ -22,8 +24,11 @@ is_doc() { case " $docs " in *" $1 "*) case "$1" in '' | *' '*) return 1 ;; esac
 if [ "${1:-}" = --called ]; then
   # A quote inside a JSON string is escaped, so these keys never match text the dev or the model typed.
   input="$(tr '\n' ' ')"
-  printf '%s' "$input" | grep -qE '"(skill|command_name)" *: *"/?(kstack:)?setup"' || exit 0
-  doc="$(printf '%s' "$input" | sed -nE 's/.*"(args|command_args)" *: *" *([a-z-]+) *".*/\2/p')"
+  if printf '%s' "$input" | grep -qE '"skill" *: *"/?(kstack:)?setup"'; then
+    doc="$(printf '%s' "$input" | sed -nE 's/.*"args" *: *" *([a-z-]+) *".*/\1/p')"
+  else
+    doc="$(printf '%s' "$input" | sed -nE 's#.*"prompt" *: *"/(kstack:)?setup +([a-z-]+)( |\\n)*".*#\2#p')"
+  fi
   is_doc "$doc" && [ -n "$session" ] || exit 0
   # A failed record stays quiet: the write then says how to go on.
   { mkdir -p "$calls" && : > "$calls/$session.$doc"; } 2>/dev/null || exit 0
@@ -53,8 +58,15 @@ line="$(grep -F -- "- **$title**: " "$template" | sed "s#<path>#.scratch/$doc.md
 
 there() { echo "refused: the $doc doc is already at $1. The one-doc form never changes a written doc." >&2; exit 1; }
 if [ -e "$file" ] || [ -L "$file" ]; then there "$file"; fi
-shared="$(sh "$here/index.sh" | grep -F -- "- **$title**: " | sed -n 's/^[^`]*`\([^`]*\)`.*/\1/p')"
-case "$shared" in '' | .scratch/*) ;; *) [ ! -e "$shared" ] || there "$shared" ;; esac
+# Then the path that the index gives, in either home. Only the dev marks a doc "not used", so only the dev undoes it.
+listed="$(sh "$here/index.sh" | grep -F -- "- **$title**: " || true)"
+case "$listed" in "- **$title**: not used"*)
+  echo "refused: the project's index marks the $doc doc \"not used\", and only the dev changes that. Nothing was written." >&2
+  exit 1 ;;
+esac
+path="$(printf '%s' "$listed" | sed -n 's/^[^`]*`\([^`]*\)`.*/\1/p')"
+case "$path" in .scratch/*) path="$home/${path#.scratch/}" ;; esac
+if [ -n "$path" ] && [ -e "$path" ]; then there "$path"; fi
 
 # Whether a hook recorded any setup call of this session, used or not: hooks then work here.
 recorded() { [ -n "$session" ] && [ -n "$(find "$calls" -name "$session.*" 2>/dev/null)" ]; }
@@ -72,7 +84,10 @@ fi
 
 mkdir -p "$home"
 # The rename uses the call up, so of two writes on one call, one goes on.
-[ -n "$hooks_off" ] || mv -f "$calls/$session.$doc" "$calls/$session.$doc.used" 2>/dev/null || refuse
+[ -n "$hooks_off" ] || mv -f "$calls/$session.$doc" "$calls/$session.$doc.used" 2>/dev/null || {
+  [ ! -f "$calls/$session.$doc" ] || { echo "could not use up the setup call: $calls is not writable. Nothing was written." >&2; exit 1; }
+  refuse
+}
 # With -C the write fails where a file exists, so a doc that another session wrote just now stays as it is.
 (set -C; cat "$draft" > "$file") 2>/dev/null || { [ ! -e "$file" ] || there "$file"; echo "could not write $file" >&2; exit 1; }
 [ -z "$(tail -c 1 "$file")" ] || echo >> "$file"
