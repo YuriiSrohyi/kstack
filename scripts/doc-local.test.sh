@@ -97,6 +97,11 @@ mkdir -p "$shome/sub"; echo '# Tracker' > "$shome/sub/tracker.md"
 refused 'a Local doc at another path' 1 "already at $shome/sub/tracker.md" s1 tracker "$draft"
 rm "$shome/index.md"
 sed 's/doc\*\*: not used/doc**: `docs\/agents\/testing.md`/' CLAUDE.md > "$tmp/c" && cp "$tmp/c" CLAUDE.md
+# So is a Shared doc that a Local line with no file hides.
+mkdir -p "$shome"
+printf '## kstack\n\n- **Verify doc**: `.scratch/verify.md`. Read it.\n' > "$shome/index.md"
+refused 'a Shared doc behind a stale Local line' 1 'already at docs/agents/verify.md' s1 verify "$draft"
+rm "$shome/index.md"
 # An index line whose file is gone is a missing doc, so the Local home gets it.
 call s1 testing
 write s1 testing "$draft" > /dev/null || fail 'a Shared line with no file kept the doc from being written'
@@ -108,6 +113,16 @@ chmod a-w "$calls"
 [ -w "$calls" ] || refused 'a read-only record' 1 'not writable' s1 review-and-land "$draft"
 chmod u+w "$calls"
 
+# A doc that can't be written leaves the call unused.
+call s1 dependencies
+chmod a-w "$home"
+if [ ! -w "$home" ]; then
+  refused 'a read-only Local home' 1 'could not write' s1 dependencies "$draft"
+  [ -f "$calls/s1.dependencies" ] || fail 'a failed write used the setup call up'
+fi
+chmod u+w "$home"
+rm "$calls/s1.dependencies"
+
 # A used call writes nothing more, also once its doc is gone. A new call does, and the index gets no second line.
 rm "$home/tracker.md" "$calls/s1.tracker"
 refused 'a used call' 1 'args `tracker`' s1 tracker "$draft"
@@ -115,16 +130,21 @@ call s1 tracker
 write s1 tracker "$draft" > /dev/null || fail 'a new call after a used one was refused'
 [ "$(grep -c 'Tracker doc' "$home/index.md")" -eq 1 ] || fail 'the index has two tracker lines'
 
-# The hook records one doc's call only: from the Skill tool or typed, by the full or the bare name.
+# The hook records a doc only for a call that names one doc: from the Skill tool or typed, by the full or the bare name.
 n="$(ls "$calls" | wc -l)"
 for a in '' 'tracker testing' 'testing, verify' glossary 'check the docs' '"args":"testing"'; do call s9 "$a"; typed s9 "$a"; done
+[ -z "$(find "$calls" -name 's9.*' ! -name s9.other)" ] || fail "the hook recorded a doc for a call that names no one doc: $(ls "$calls")"
+# Such a call still shows that hooks run, so --hooks-off is refused after it.
+refused '--hooks-off after a call for two docs' 1 'args `testing`' s9 --hooks-off testing "$draft"
+rm "$calls/s9.other"
+# Anything else records nothing.
 hook s9 '{"tool_name":"Skill","tool_input":{"skill":"kstack:to-spec","args":"testing"}}'
 for p in '/kstack:scope testing' 'run /kstack:setup testing' '/kstack:scope "skill":"kstack:setup","args":"testing"' '/kstack:scope "prompt":"/kstack:setup testing"'; do
   hook s9 "$(jq -nc --arg p "$p" '{hook_event_name: "UserPromptSubmit", prompt: $p}')"
 done
 hook ../s9 '{"tool_input":{"skill":"kstack:setup","args":"testing"}}'
 hook '' '{"tool_input":{"skill":"kstack:setup","args":"testing"}}'
-[ "$(ls "$calls" | wc -l)" -eq "$n" ] || fail "the hook recorded a call that names no one doc: $(ls "$calls")"
+[ "$(ls "$calls" | wc -l)" -eq "$n" ] || fail "the hook recorded something else than a setup call: $(ls "$calls")"
 for d in tracker testing verify review-and-land dependencies; do typed s8 "$d"; [ -f "$calls/s8.$d" ] || fail "/kstack:setup $d was not recorded"; done
 hook s7 '{ "tool_input": { "args": " testing ", "skill": "setup" } }'
 [ -f "$calls/s7.testing" ] || fail 'the bare name was not recorded'
@@ -159,6 +179,24 @@ while [ $i -lt 15 ]; do
   (cd "$tmp/two" && write b verify "$draft" > /dev/null) & two=$!
   wait $one && wait $two || fail "round $i: a session was refused"
   [ "$(grep -c '^## kstack$' "$home/index.md")" -eq 1 ] && [ "$(grep -c '^- ' "$home/index.md")" -eq 2 ] || fail "round $i: the index is '$(cat "$home/index.md")'"
+done
+
+# The same where the index already has a line for one of the docs, whose file is gone: at its own path, and at another.
+for p in .scratch/testing.md docs/gone.md; do
+  i=0
+  while [ $i -lt 8 ]; do
+    i=$((i + 1))
+    rm -rf "$home"; mkdir -p "$home"
+    printf '## kstack\n\n- **Testing doc**: `%s`. Read it.\n' "$p" > "$home/index.md"
+    call a testing; call b verify
+    write a testing "$draft" > /dev/null & one=$!
+    (cd "$tmp/two" && write b verify "$draft" > /dev/null) & two=$!
+    wait $one && wait $two || fail "a gone $p, round $i: a session was refused"
+    out="$(sh "$here/index.sh")"
+    for d in testing verify; do
+      printf '%s\n' "$out" | grep -qF "doc**: \`.scratch/$d.md\`" || fail "a gone $p, round $i: no $d line in: $out"
+    done
+  done
 done
 
 # Two sessions, one doc: one writes it, the other is told that it is there.

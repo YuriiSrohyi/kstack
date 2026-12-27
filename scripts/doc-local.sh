@@ -26,10 +26,14 @@ if [ "${1:-}" = --called ]; then
   input="$(tr '\n' ' ')"
   if printf '%s' "$input" | grep -qE '"skill" *: *"/?(kstack:)?setup"'; then
     doc="$(printf '%s' "$input" | sed -nE 's/.*"args" *: *" *([a-z-]+) *".*/\1/p')"
-  else
+  elif printf '%s' "$input" | grep -qE '"prompt" *: *"/(kstack:)?setup[ "\\]'; then
     doc="$(printf '%s' "$input" | sed -nE 's#.*"prompt" *: *"/(kstack:)?setup +([a-z-]+)( |\\n)*".*#\2#p')"
+  else
+    exit 0
   fi
-  is_doc "$doc" && [ -n "$session" ] || exit 0
+  [ -n "$session" ] || exit 0
+  # A call that names no one doc, such as the full form, still shows that hooks run in this session.
+  is_doc "$doc" || doc=other
   # A failed record stays quiet: the write then says how to go on.
   { mkdir -p "$calls" && : > "$calls/$session.$doc"; } 2>/dev/null || exit 0
   # A call that never wrote its doc, such as one whose doc was there already, leaves its file. Drop old ones.
@@ -58,15 +62,18 @@ line="$(grep -F -- "- **$title**: " "$template" | sed "s#<path>#.scratch/$doc.md
 
 there() { echo "refused: the $doc doc is already at $1. The one-doc form never changes a written doc." >&2; exit 1; }
 if [ -e "$file" ] || [ -L "$file" ]; then there "$file"; fi
-# Then the path that the index gives, in either home. Only the dev marks a doc "not used", so only the dev undoes it.
-listed="$(sh "$here/index.sh" | grep -F -- "- **$title**: " || true)"
-case "$listed" in "- **$title**: not used"*)
+# Then the doc's line in either home's index. Only the dev marks a doc "not used", so only the dev undoes it.
+listed="$(cat "$home/index.md" CLAUDE.md AGENTS.md 2>/dev/null | tr -d '\r' | grep -F -- "- **$title**: " || true)"
+case "$listed" in *"- **$title**: not used"*)
   echo "refused: the project's index marks the $doc doc \"not used\", and only the dev changes that. Nothing was written." >&2
   exit 1 ;;
 esac
-path="$(printf '%s' "$listed" | sed -n 's/^[^`]*`\([^`]*\)`.*/\1/p')"
-case "$path" in .scratch/*) path="$home/${path#.scratch/}" ;; esac
-if [ -n "$path" ] && [ -e "$path" ]; then there "$path"; fi
+while IFS= read -r path; do
+  case "$path" in .scratch/*) path="$home/${path#.scratch/}" ;; esac
+  if [ -n "$path" ] && [ -e "$path" ]; then there "$path"; fi
+done <<PATHS
+$(printf '%s\n' "$listed" | sed -n 's/^[^`]*`\([^`]*\)`.*/\1/p')
+PATHS
 
 # Whether a hook recorded any setup call of this session, used or not: hooks then work here.
 recorded() { [ -n "$session" ] && [ -n "$(find "$calls" -name "$session.*" 2>/dev/null)" ]; }
@@ -89,7 +96,13 @@ mkdir -p "$home"
   refuse
 }
 # With -C the write fails where a file exists, so a doc that another session wrote just now stays as it is.
-(set -C; cat "$draft" > "$file") 2>/dev/null || { [ ! -e "$file" ] || there "$file"; echo "could not write $file" >&2; exit 1; }
+(set -C; cat "$draft" > "$file") 2>/dev/null || {
+  [ ! -e "$file" ] || there "$file"
+  # Nothing was written, so the call is unused again.
+  [ -n "$hooks_off" ] || mv -f "$calls/$session.$doc.used" "$calls/$session.$doc"
+  echo "could not write $file" >&2
+  exit 1
+}
 [ -z "$(tail -c 1 "$file")" ] || echo >> "$file"
 
 # The index line. An append keeps a line that another session adds at the same moment.
@@ -99,11 +112,9 @@ trap 'rm -f "$new"' EXIT
 awk '/^## kstack$/ { on = 1 } on && /^- / { exit } on' "$template" > "$new"
 # A link puts the whole opening there at once, and fails where another session has just made the file.
 [ -e "$index" ] || ln "$new" "$index" 2>/dev/null || [ -e "$index" ] || cp "$new" "$index"
-if grep -qF -- "- **$title**:" "$index"; then
-  # A line whose file is gone: the new line takes its place.
-  awk -v start="- **$title**:" -v line="$line" 'index($0, start) == 1 { if (!done++) print line; next } { print }' "$index" > "$new"
-  cp "$new" "$index"
-else
+# A line whose file was gone may be there already. When it gives another path, the new line still wins: index.sh
+# takes a doc's last line.
+if ! tr -d '\r' < "$index" | grep -qxF -- "$line"; then
   [ -z "$(tail -c 1 "$index")" ] || echo >> "$index"
   printf '%s\n' "$line" >> "$index"
 fi
