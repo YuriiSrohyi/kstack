@@ -1,0 +1,102 @@
+#!/bin/sh
+# Writes one shaped doc into the Local home, for kstack:setup's one-doc form, and only when kstack:setup was
+# called for that doc in this session: one call writes one doc.
+#   scripts/doc-local.sh <doc> <draft file>              writes the doc and its index line, runs index.sh, and
+#                                                        prints the doc's path and its index line
+#   scripts/doc-local.sh --hooks-off <doc> <draft file>  the same where no hook can record the call
+#   scripts/doc-local.sh --called                        the hook: records the call its JSON input shows
+# <doc> is tracker, testing, verify, review-and-land or dependencies. Run it inside the repo.
+# hooks/hooks.json runs --called after a Skill tool call, and when the dev types the slash command. A call is a file,
+# ~/.kstack/setup-calls/<session id>.<doc>, which the write renames to <session id>.<doc>.used. The session
+# id is in the name, so sessions that share a Local home never use up each other's call.
+set -eu
+export LC_ALL=C
+here="$(cd "$(dirname "$0")" && pwd)"
+calls="$HOME/.kstack/setup-calls"
+docs='tracker testing verify review-and-land dependencies'
+# Claude Code sets it for hooks and for the Bash tool alike, in a subagent too, and a resume keeps it.
+session="${CLAUDE_CODE_SESSION_ID:-}"
+case "$session" in *[!A-Za-z0-9_-]*) session="" ;; esac
+is_doc() { case " $docs " in *" $1 "*) case "$1" in '' | *' '*) return 1 ;; esac ;; *) return 1 ;; esac; }
+
+if [ "${1:-}" = --called ]; then
+  # A quote inside a JSON string is escaped, so these keys never match text the dev or the model typed.
+  input="$(tr '\n' ' ')"
+  printf '%s' "$input" | grep -qE '"(skill|command_name)" *: *"/?(kstack:)?setup"' || exit 0
+  doc="$(printf '%s' "$input" | sed -nE 's/.*"(args|command_args)" *: *" *([a-z-]+) *".*/\2/p')"
+  is_doc "$doc" && [ -n "$session" ] || exit 0
+  # A failed record stays quiet: the write then says how to go on.
+  { mkdir -p "$calls" && : > "$calls/$session.$doc"; } 2>/dev/null || exit 0
+  # A call that never wrote its doc, such as one whose doc was there already, leaves its file. Drop old ones.
+  find "$calls" -type f -mtime +30 -exec rm -f {} + 2>/dev/null || true
+  exit 0
+fi
+
+usage="usage: doc-local.sh [--hooks-off] <doc> <draft file>, where <doc> is one of: $docs"
+hooks_off=""
+if [ "${1:-}" = --hooks-off ]; then hooks_off=1; shift; fi
+[ $# -eq 2 ] || { echo "$usage" >&2; exit 2; }
+doc="$1" draft="$2"
+is_doc "$doc" || { echo "not a shaped doc: $doc. $usage" >&2; exit 2; }
+[ -f "$draft" ] || { echo "no draft file at $draft" >&2; exit 2; }
+grep -q '[^[:space:]]' "$draft" || { echo "the draft file $draft holds no text" >&2; exit 2; }
+draft="$(cd "$(dirname "$draft")" && pwd)/$(basename "$draft")"
+home="$(sh "$here/index.sh" --home)"
+cd "$(git rev-parse --show-toplevel)"
+file="$home/$doc.md"
+
+# The doc's line in the template, with its Local path, and the doc's name in the index.
+title="$(printf '%s' "$doc" | cut -c1 | tr 'a-z' 'A-Z')$(printf '%s' "$doc" | cut -c2-) doc"
+template="$here/../templates/index.md"
+line="$(grep -F -- "- **$title**: " "$template" | sed "s#<path>#.scratch/$doc.md#")"
+[ -n "$line" ] || { echo "no line for the $title in $template" >&2; exit 1; }
+
+there() { echo "refused: the $doc doc is already at $1. The one-doc form never changes a written doc." >&2; exit 1; }
+if [ -e "$file" ] || [ -L "$file" ]; then there "$file"; fi
+shared="$(sh "$here/index.sh" | grep -F -- "- **$title**: " | sed -n 's/^[^`]*`\([^`]*\)`.*/\1/p')"
+case "$shared" in '' | .scratch/*) ;; *) [ ! -e "$shared" ] || there "$shared" ;; esac
+
+# Whether a hook recorded any setup call of this session, used or not: hooks then work here.
+recorded() { [ -n "$session" ] && [ -n "$(find "$calls" -name "$session.*" 2>/dev/null)" ]; }
+refuse() {
+  echo "refused: this session has no unused kstack:setup call for the $doc doc, and one call writes one doc. Nothing was written." >&2
+  echo "Call the Skill tool with skill \`kstack:setup\` and args \`$doc\`, follow it from its first step, then run this again." >&2
+  recorded || echo "If you did just call it with exactly those args, hooks don't run on this machine: run this again with --hooks-off before the doc's name, and say so in your report." >&2
+  exit 1
+}
+if [ -n "$hooks_off" ]; then
+  ! recorded || refuse
+else
+  [ -n "$session" ] && [ -f "$calls/$session.$doc" ] || refuse
+fi
+
+mkdir -p "$home"
+# The rename uses the call up, so of two writes on one call, one goes on.
+[ -n "$hooks_off" ] || mv -f "$calls/$session.$doc" "$calls/$session.$doc.used" 2>/dev/null || refuse
+# With -C the write fails where a file exists, so a doc that another session wrote just now stays as it is.
+(set -C; cat "$draft" > "$file") 2>/dev/null || { [ ! -e "$file" ] || there "$file"; echo "could not write $file" >&2; exit 1; }
+[ -z "$(tail -c 1 "$file")" ] || echo >> "$file"
+
+# The index line. An append keeps a line that another session adds at the same moment.
+index="$home/index.md"
+new="$home/.index.$$"
+trap 'rm -f "$new"' EXIT
+awk '/^## kstack$/ { on = 1 } on && /^- / { exit } on' "$template" > "$new"
+# A link puts the whole opening there at once, and fails where another session has just made the file.
+[ -e "$index" ] || ln "$new" "$index" 2>/dev/null || [ -e "$index" ] || cp "$new" "$index"
+if grep -qF -- "- **$title**:" "$index"; then
+  # A line whose file is gone: the new line takes its place.
+  awk -v start="- **$title**:" -v line="$line" 'index($0, start) == 1 { if (!done++) print line; next } { print }' "$index" > "$new"
+  cp "$new" "$index"
+else
+  [ -z "$(tail -c 1 "$index")" ] || echo >> "$index"
+  printf '%s\n' "$line" >> "$index"
+fi
+
+out="$(sh "$here/index.sh")"
+printf '%s\n%s\n' "$file" "$line"
+printf '%s\n' "$out" | grep -qF 'in this worktree links to it.' || printf '%s\n' "$out" | grep -F "Local home is" || true
+printf '%s\n' "$out" | grep -qxF -- "$line" || {
+  echo "$file is written, but scripts/index.sh doesn't print its index line. Put the line under ## kstack in $index." >&2
+  exit 1
+}

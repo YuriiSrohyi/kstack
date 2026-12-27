@@ -1,0 +1,163 @@
+#!/bin/sh
+# Proves doc-local.sh on throwaway repos, with HOME in a temp folder. Needs jq and git. Usage: sh doc-local.test.sh
+set -eu
+here="$(cd "$(dirname "$0")" && pwd)"
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+tmp="$(cd "$tmp" && pwd -P)"
+export HOME="$tmp/home" GIT_CONFIG_GLOBAL=/dev/null GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t
+mkdir -p "$HOME"
+calls="$HOME/.kstack/setup-calls"
+fail() { echo "FAIL: $1" >&2; exit 1; }
+# write <session> <args>: the script as that session's Bash tool runs it.
+write() { s="$1"; shift; CLAUDE_CODE_SESSION_ID="$s" sh "$here/doc-local.sh" "$@"; }
+# hook <session> <event JSON>: the hook, which must print nothing and exit 0.
+hook() {
+  out="$(printf '%s' "$2" | CLAUDE_CODE_SESSION_ID="$1" sh "$here/doc-local.sh" --called 2>&1)" || fail "the hook failed on $2"
+  [ -z "$out" ] || fail "the hook printed '$out'"
+}
+# call <session> <args>: a Skill tool call of kstack:setup. typed: the slash command, as the dev types it.
+call() { hook "$1" "$(jq -nc --arg a "$2" '{hook_event_name: "PostToolUse", tool_name: "Skill", tool_input: {skill: "kstack:setup", args: $a}, tool_response: {success: true, commandName: "kstack:setup"}}')"; }
+typed() { hook "$1" "$(jq -nc --arg a "$2" '{hook_event_name: "UserPromptExpansion", expansion_type: "slash_command", command_name: "kstack:setup", command_args: $a, command_source: "plugin", prompt: "/kstack:setup \($a)"}')"; }
+repo() {
+  git init -q "$1"
+  git -C "$1" remote add origin "https://github.com/acme/$2.git"
+  git -C "$1" commit -q --allow-empty -m base
+}
+snapshot() { find "$HOME" "$tmp/one" "$tmp/shared" -path '*/.git' -prune -o -type f -exec cksum {} + 2>/dev/null | sort; }
+# refused <why> <exit> <text in the message> <session> <args>: it fails so, and writes nothing.
+refused() {
+  why="$1" code="$2" text="$3"; shift 3
+  before="$(snapshot)" got=0
+  msg="$(write "$@" 2>&1 < /dev/null)" || got=$?
+  [ "$got" -eq "$code" ] || fail "$why: exit $got, not $code: $msg"
+  case "$msg" in *"$text"*) ;; *) fail "$why: the message is '$msg'" ;; esac
+  [ "$(snapshot)" = "$before" ] || fail "$why: it wrote"
+}
+repo "$tmp/one" one
+repo "$tmp/shared" shared
+cd "$tmp/one"
+home="$HOME/.kstack/projects/acme/one"
+draft="$tmp/draft.md"
+printf '# Draft\n\n## Layers\n\nNone.' > "$draft"
+: > "$tmp/empty"
+
+# With no call recorded at all, the refusal names the call to make, and --hooks-off for a machine with no hooks.
+refused 'no call' 1 'skill `kstack:setup` and args `testing`' s1 testing "$draft"
+refused 'no call' 1 '--hooks-off' s1 testing "$draft"
+
+# One call writes its one doc: the path, the index line, the opening of the index and the .scratch link.
+call s1 tracker
+out="$(write s1 tracker "$draft")" || fail 'a called doc was not written'
+line='- **Tracker doc**: `.scratch/tracker.md`. Read before you create, read, edit, claim, comment on, label, link or close an issue or a ticket. Its Triage labels section is the triage-labels doc.'
+[ "$out" = "$home/tracker.md
+$line" ] || fail "the write printed '$out'"
+{ cat "$draft"; echo; } | cmp -s - "$home/tracker.md" || fail 'the doc is not the draft with its last line ended'
+[ "$(cat "$home/index.md")" = "## kstack
+
+The Project docs. Each line gives the doc's name, its path, and when to read it.
+
+$line" ] || fail "the index is '$(cat "$home/index.md")'"
+[ .scratch -ef "$home" ] || fail 'no .scratch link to the Local home'
+
+# The old failure: a second doc on the first doc's call. --hooks-off is no way round it, since hooks ran here.
+refused "another doc's call" 1 'args `testing`' s1 testing "$draft"
+case "$msg" in *--hooks-off*) fail 'it offered --hooks-off where hooks run' ;; esac
+refused '--hooks-off where hooks run' 1 'args `testing`' s1 --hooks-off testing "$draft"
+
+# Wrong calls.
+call s1 verify
+refused 'an unknown doc' 2 'not a shaped doc: glossary' s1 glossary "$draft"
+refused 'two docs' 2 'usage:' s1 testing verify "$draft"
+refused 'two docs in one argument' 2 'not a shaped doc' s1 'testing verify' "$draft"
+refused 'an empty doc name' 2 'not a shaped doc' s1 '' "$draft"
+refused 'no draft' 2 'no draft file' s1 verify "$tmp/none"
+refused 'an empty draft' 2 'holds no text' s1 verify "$tmp/empty"
+[ -f "$calls/s1.verify" ] || fail 'a wrong call used the setup call up'
+
+# A doc that exists stays, in the Local home and at the path a Shared index gives. The setup call stays unused.
+call s1 tracker
+refused 'a doc that exists' 1 "already at $home/tracker.md" s1 tracker "$tmp/draft.md"
+mkdir -p "$tmp/shared/docs/agents"
+printf '# Shared\n\n## kstack\n\n- **Verify doc**: `docs/agents/verify.md`. Read it.\n- **Testing doc**: `docs/agents/testing.md`. Read it.\n' > "$tmp/shared/CLAUDE.md"
+echo '# Verify' > "$tmp/shared/docs/agents/verify.md"
+cd "$tmp/shared"
+sh "$here/index.sh" > /dev/null
+refused 'a Shared doc that exists' 1 'already at docs/agents/verify.md' s1 verify "$draft"
+# An index line whose file is gone is a missing doc, so the Local home gets it.
+call s1 testing
+write s1 testing "$draft" > /dev/null || fail 'a Shared line with no file kept the doc from being written'
+cd "$tmp/one"
+
+# A used call writes nothing more, also once its doc is gone. A new call does, and the index gets no second line.
+rm "$home/tracker.md" "$calls/s1.tracker"
+refused 'a used call' 1 'args `tracker`' s1 tracker "$draft"
+call s1 tracker
+write s1 tracker "$draft" > /dev/null || fail 'a new call after a used one was refused'
+[ "$(grep -c 'Tracker doc' "$home/index.md")" -eq 1 ] || fail 'the index has two tracker lines'
+
+# The hook records one doc's call only: from the Skill tool or typed, by the full or the bare name.
+n="$(ls "$calls" | wc -l)"
+for a in '' 'tracker testing' 'testing, verify' glossary 'check the docs' '"args":"testing"'; do call s9 "$a"; typed s9 "$a"; done
+hook s9 '{"tool_name":"Skill","tool_input":{"skill":"kstack:to-spec","args":"testing"}}'
+hook s9 '{"command_name":"kstack:scope","command_args":"testing","prompt":"/kstack:scope \"command_name\":\"kstack:setup\""}'
+hook ../s9 '{"tool_input":{"skill":"kstack:setup","args":"testing"}}'
+hook '' '{"tool_input":{"skill":"kstack:setup","args":"testing"}}'
+[ "$(ls "$calls" | wc -l)" -eq "$n" ] || fail "the hook recorded a call that names no one doc: $(ls "$calls")"
+for d in tracker testing verify review-and-land dependencies; do typed s8 "$d"; [ -f "$calls/s8.$d" ] || fail "/kstack:setup $d was not recorded"; done
+hook s7 '{ "tool_input": { "args": " testing ", "skill": "setup" } }'
+[ -f "$calls/s7.testing" ] || fail 'the bare name was not recorded'
+
+# An old record goes at the next call, and a new one stays.
+touch -t 202001010000 "$calls/s7.testing"
+call s7 dependencies
+[ ! -e "$calls/s7.testing" ] && [ -f "$calls/s7.dependencies" ] && [ -f "$calls/s8.verify" ] || fail 'the clean-up is wrong'
+
+# Two worktrees of one repo, a session in each: neither writes on the other's call.
+git worktree add -q "$tmp/two" 2>/dev/null
+call a testing
+refused "another session's call" 1 'args `testing`' b testing "$draft"
+[ -f "$calls/a.testing" ] || fail "session b used session a's call up"
+call b dependencies
+write a testing "$draft" > /dev/null & one=$!
+(cd "$tmp/two" && write b dependencies "$draft" > /dev/null) & two=$!
+wait $one || fail 'session a was refused'
+wait $two || fail 'session b was refused'
+for d in Testing Dependencies; do [ "$(grep -c "$d doc" "$home/index.md")" -eq 1 ] || fail "two sessions at once: the $d line is not there once"; done
+[ "$tmp/two/.scratch" -ef "$home" ] || fail 'the second worktree has no .scratch link'
+
+# Two sessions write a first index at once, many times: each keeps both lines.
+i=0
+while [ $i -lt 15 ]; do
+  i=$((i + 1))
+  rm -rf "$home"
+  call a testing; call b verify
+  write a testing "$draft" > /dev/null & one=$!
+  (cd "$tmp/two" && write b verify "$draft" > /dev/null) & two=$!
+  wait $one && wait $two || fail "round $i: a session was refused"
+  [ "$(grep -c '^## kstack$' "$home/index.md")" -eq 1 ] && [ "$(grep -c '^- ' "$home/index.md")" -eq 2 ] || fail "round $i: the index is '$(cat "$home/index.md")'"
+done
+
+# Two sessions, one doc: one writes it, the other is told that it is there.
+rm -rf "$home"
+printf 'from a\n' > "$tmp/a"; printf 'from b\n' > "$tmp/b"
+call a testing; call b testing
+write a testing "$tmp/a" > /dev/null 2>&1 & one=$!
+(cd "$tmp/two" && write b testing "$tmp/b" > /dev/null 2>&1) & two=$!
+won=0
+wait $one && won=$((won + 1))
+wait $two && won=$((won + 1))
+[ $won -eq 1 ] || fail "$won of two sessions wrote the one doc"
+[ "$(grep -c 'Testing doc' "$home/index.md")" -eq 1 ] || fail 'the doc has more than one index line'
+
+# With hooks blocked nothing is ever recorded, and --hooks-off writes. So does a Claude Code with no session id.
+write c --hooks-off verify "$draft" > /dev/null || fail '--hooks-off was refused with no call recorded'
+[ -f "$home/verify.md" ] || fail '--hooks-off wrote no doc'
+write '' --hooks-off dependencies "$draft" > /dev/null || fail '--hooks-off was refused with no session id'
+
+# Every hook that records a call is in hooks.json.
+for e in PostToolUse UserPromptExpansion; do
+  jq -e --arg e "$e" '.hooks[$e][].hooks[].command | endswith("/scripts/doc-local.sh\" --called")' "$here/../hooks/hooks.json" > /dev/null || fail "hooks.json has no $e hook"
+done
+
+echo 'ok: doc-local.sh'
