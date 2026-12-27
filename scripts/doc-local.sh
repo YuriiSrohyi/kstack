@@ -2,7 +2,8 @@
 # Writes one shaped doc into the Local home, for kstack:setup's one-doc form, and only when kstack:setup was
 # called for that doc in this session: one call writes one doc.
 #   scripts/doc-local.sh <doc> <draft file>              writes the doc and its index line, runs index.sh, and
-#                                                        prints the doc's path and its index line
+#                                                        prints the doc's path and its index line, and a
+#                                                        note when .scratch can't link to the Local home
 #   scripts/doc-local.sh --hooks-off <doc> <draft file>  the same where no hook can record the call
 #   scripts/doc-local.sh --called                        the hook: records the call its JSON input shows
 # <doc> is tracker, testing, verify, review-and-land or dependencies. Run it inside the repo.
@@ -16,9 +17,8 @@ export LC_ALL=C
 here="$(cd "$(dirname "$0")" && pwd)"
 calls="$HOME/.kstack/setup-calls"
 docs='tracker testing verify review-and-land dependencies'
-# Claude Code sets it for hooks and for the Bash tool alike, in a subagent too, and a resume keeps it.
-session="${CLAUDE_CODE_SESSION_ID:-}"
-case "$session" in *[!A-Za-z0-9_-]*) session="" ;; esac
+# session <id>: sets it, or empty for one that isn't safe in a file name.
+session() { case "$1" in *[!A-Za-z0-9_-]*) session="" ;; *) session="$1" ;; esac; }
 is_doc() { case " $docs " in *" $1 "*) case "$1" in '' | *' '*) return 1 ;; esac ;; *) return 1 ;; esac; }
 
 if [ "${1:-}" = --called ]; then
@@ -31,6 +31,8 @@ if [ "${1:-}" = --called ]; then
   else
     exit 0
   fi
+  # From the input: some versions give Bash the id and not hooks, and a nested session's hook inherits the outer id.
+  session "$(printf '%s' "$input" | sed -nE 's/.*"session_id" *: *"([^"]*)".*/\1/p')"
   [ -n "$session" ] || exit 0
   # A call that names no one doc, such as the full form, still shows that hooks run in this session.
   is_doc "$doc" || doc=other
@@ -41,6 +43,8 @@ if [ "${1:-}" = --called ]; then
   exit 0
 fi
 
+# The Bash tool's session id is the one in a hook's input, in a subagent and after a resume too.
+session "${CLAUDE_CODE_SESSION_ID:-}"
 usage="usage: doc-local.sh [--hooks-off] <doc> <draft file>, where <doc> is one of: $docs"
 hooks_off=""
 if [ "${1:-}" = --hooks-off ]; then hooks_off=1; shift; fi
@@ -62,8 +66,14 @@ line="$(grep -F -- "- **$title**: " "$template" | sed "s#<path>#.scratch/$doc.md
 
 there() { echo "refused: the $doc doc is already at $1. The one-doc form never changes a written doc." >&2; exit 1; }
 if [ -e "$file" ] || [ -L "$file" ]; then there "$file"; fi
-# Then the doc's line in either home's index. Only the dev marks a doc "not used", so only the dev undoes it.
-listed="$(cat "$home/index.md" CLAUDE.md AGENTS.md 2>/dev/null | tr -d '\r' | grep -F -- "- **$title**: " || true)"
+# The doc's line in each home's index: the `## kstack` sections, as index.sh reads them.
+# A Local index with no heading is all index.
+listed="$(for f in "$home/index.md" CLAUDE.md AGENTS.md; do
+  [ -f "$f" ] || continue
+  awk -v whole="$([ "$f" != "$home/index.md" ] || grep -q '^## kstack[[:space:]]*$' "$f" || echo 1)" '
+    BEGIN { on = whole } /^## kstack[ \t\r]*$/ { on = 1; next } on && !whole && /^##? / { exit } on' "$f"
+done | tr -d '\r' | grep -F -- "- **$title**: " || true)"
+# Only the dev marks a doc "not used", so only the dev undoes it.
 case "$listed" in *"- **$title**: not used"*)
   echo "refused: the project's index marks the $doc doc \"not used\", and only the dev changes that. Nothing was written." >&2
   exit 1 ;;
@@ -90,25 +100,30 @@ else
 fi
 
 mkdir -p "$home"
+new="$home/.$doc.$$"
+trap 'rm -f "$new"' EXIT
+# The whole doc first, so a full disk leaves no half doc and no used call.
+{ cat "$draft" > "$new"; } 2>/dev/null || { echo "could not write in $home. Nothing was written." >&2; exit 1; }
+[ -z "$(tail -c 1 "$new")" ] || echo >> "$new"
 # The rename uses the call up, so of two writes on one call, one goes on.
 [ -n "$hooks_off" ] || mv -f "$calls/$session.$doc" "$calls/$session.$doc.used" 2>/dev/null || {
-  [ ! -f "$calls/$session.$doc" ] || { echo "could not use up the setup call: $calls is not writable. Nothing was written." >&2; exit 1; }
+  [ ! -f "$calls/$session.$doc" ] || { echo "could not use up the setup call: $calls is not writable. Nothing was written. Run this again with permission to write in ~/.kstack." >&2; exit 1; }
   refuse
 }
-# With -C the write fails where a file exists, so a doc that another session wrote just now stays as it is.
-(set -C; cat "$draft" > "$file") 2>/dev/null || {
+# A link, and -C where the disk has no links, fails where a file exists, so a doc that another session wrote just now
+# stays as it is.
+ln "$new" "$file" 2>/dev/null || (set -C; cat "$new" > "$file") 2>/dev/null || {
   [ ! -e "$file" ] || there "$file"
   # Nothing was written, so the call is unused again.
   [ -n "$hooks_off" ] || mv -f "$calls/$session.$doc.used" "$calls/$session.$doc"
   echo "could not write $file" >&2
   exit 1
 }
-[ -z "$(tail -c 1 "$file")" ] || echo >> "$file"
 
 # The index line. An append keeps a line that another session adds at the same moment.
 index="$home/index.md"
-new="$home/.index.$$"
-trap 'rm -f "$new"' EXIT
+# $new is the doc itself under a second name, so drop that name before the next write to it.
+rm -f "$new"
 awk '/^## kstack$/ { on = 1 } on && /^- / { exit } on' "$template" > "$new"
 # A link puts the whole opening there at once, and fails where another session has just made the file.
 [ -e "$index" ] || ln "$new" "$index" 2>/dev/null || [ -e "$index" ] || cp "$new" "$index"

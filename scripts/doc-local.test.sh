@@ -11,9 +11,10 @@ calls="$HOME/.kstack/setup-calls"
 fail() { echo "FAIL: $1" >&2; exit 1; }
 # write <session> <args>: the script as that session's Bash tool runs it.
 write() { s="$1"; shift; CLAUDE_CODE_SESSION_ID="$s" sh "$here/doc-local.sh" "$@"; }
-# hook <session> <event JSON>: the hook, which must print nothing and exit 0.
+# hook <session> <event JSON>: the hook, which must print nothing and exit 0. The session id is in its input. The
+# env has another one, as in a session that another session started.
 hook() {
-  out="$(printf '%s' "$2" | CLAUDE_CODE_SESSION_ID="$1" sh "$here/doc-local.sh" --called 2>&1)" || fail "the hook failed on $2"
+  out="$(printf '%s' "$2" | sed "s#^{#{\"session_id\":\"$1\",#" | CLAUDE_CODE_SESSION_ID=outer sh "$here/doc-local.sh" --called 2>&1)" || fail "the hook failed on $2"
   [ -z "$out" ] || fail "the hook printed '$out'"
 }
 # call <session> <args>: a Skill tool call of kstack:setup. typed: the slash command, as the dev types it.
@@ -102,6 +103,9 @@ mkdir -p "$shome"
 printf '## kstack\n\n- **Verify doc**: `.scratch/verify.md`. Read it.\n' > "$shome/index.md"
 refused 'a Shared doc behind a stale Local line' 1 'already at docs/agents/verify.md' s1 verify "$draft"
 rm "$shome/index.md"
+# A line outside the ## kstack section is no index line.
+printf '\n## Other\n\n- **Dependencies doc**: not used. Read it.\n' >> CLAUDE.md
+write s1 dependencies "$draft" > /dev/null || fail 'a line outside the section kept the doc from being written'
 # An index line whose file is gone is a missing doc, so the Local home gets it.
 call s1 testing
 write s1 testing "$draft" > /dev/null || fail 'a Shared line with no file kept the doc from being written'
@@ -117,10 +121,15 @@ chmod u+w "$calls"
 call s1 dependencies
 chmod a-w "$home"
 if [ ! -w "$home" ]; then
-  refused 'a read-only Local home' 1 'could not write' s1 dependencies "$draft"
+  refused 'a read-only Local home' 1 'could not write in' s1 dependencies "$draft"
   [ -f "$calls/s1.dependencies" ] || fail 'a failed write used the setup call up'
 fi
 chmod u+w "$home"
+# So does a disk that fills up midway, for which a file-size limit stands in: no half doc, and no draft left behind.
+yes 'A long line of the draft.' | head -n 40000 > "$tmp/long"
+if (ulimit -f 100; trap '' XFSZ; write s1 dependencies "$tmp/long") > /dev/null 2>&1; then fail 'a full disk went unseen'; fi
+[ ! -e "$home/dependencies.md" ] && [ -f "$calls/s1.dependencies" ] || fail 'a full disk left a half doc or used the call up'
+[ -z "$(find "$home" -name '.*.*' ! -name .)" ] || fail "it left $(find "$home" -name '.*.*')"
 rm "$calls/s1.dependencies"
 
 # A used call writes nothing more, also once its doc is gone. A new call does, and the index gets no second line.
@@ -169,35 +178,39 @@ wait $two || fail 'session b was refused'
 for d in Testing Dependencies; do [ "$(grep -c "$d doc" "$home/index.md")" -eq 1 ] || fail "two sessions at once: the $d line is not there once"; done
 [ "$tmp/two/.scratch" -ef "$home" ] || fail 'the second worktree has no .scratch link'
 
-# Two sessions write a first index at once, many times: each keeps both lines.
-i=0
-while [ $i -lt 15 ]; do
-  i=$((i + 1))
-  rm -rf "$home"
-  call a testing; call b verify
-  write a testing "$draft" > /dev/null & one=$!
-  (cd "$tmp/two" && write b verify "$draft" > /dev/null) & two=$!
-  wait $one && wait $two || fail "round $i: a session was refused"
-  [ "$(grep -c '^## kstack$' "$home/index.md")" -eq 1 ] && [ "$(grep -c '^- ' "$home/index.md")" -eq 2 ] || fail "round $i: the index is '$(cat "$home/index.md")'"
-done
-
-# The same where the index already has a line for one of the docs, whose file is gone: at its own path, and at another.
-for p in .scratch/testing.md docs/gone.md; do
-  i=0
-  while [ $i -lt 8 ]; do
+# Two sessions write a doc each at once, many times, and both docs and both index lines stay: with no index yet, and
+# with a line for one of the docs whose file is gone, at its own path or at another. Each case has its own repo and
+# HOME, so the three run at the same time.
+race() {
+  name="$1" gone="$2" rounds="$3" i=0
+  export HOME="$tmp/home-$name"
+  calls="$HOME/.kstack/setup-calls" home="$HOME/.kstack/projects/acme/$name"
+  mkdir -p "$HOME"
+  repo "$tmp/$name" "$name"
+  cd "$tmp/$name"
+  git worktree add -q "$tmp/$name-two" 2>/dev/null
+  while [ $i -lt "$rounds" ]; do
     i=$((i + 1))
-    rm -rf "$home"; mkdir -p "$home"
-    printf '## kstack\n\n- **Testing doc**: `%s`. Read it.\n' "$p" > "$home/index.md"
+    rm -rf "$home"
+    if [ -n "$gone" ]; then
+      mkdir -p "$home"
+      printf '## kstack\n\n- **Testing doc**: `%s`. Read it.\n' "$gone" > "$home/index.md"
+    fi
     call a testing; call b verify
     write a testing "$draft" > /dev/null & one=$!
-    (cd "$tmp/two" && write b verify "$draft" > /dev/null) & two=$!
-    wait $one && wait $two || fail "a gone $p, round $i: a session was refused"
+    (cd "$tmp/$name-two" && write b verify "$draft" > /dev/null) & two=$!
+    wait $one && wait $two || fail "race $name, round $i: a session was refused"
+    [ "$(grep -c '^## kstack$' "$home/index.md")" -eq 1 ] || fail "race $name, round $i: the index is '$(cat "$home/index.md")'"
     out="$(sh "$here/index.sh")"
     for d in testing verify; do
-      printf '%s\n' "$out" | grep -qF "doc**: \`.scratch/$d.md\`" || fail "a gone $p, round $i: no $d line in: $out"
+      [ "$(printf '%s\n' "$out" | grep -cF "doc**: \`.scratch/$d.md\`")" -eq 1 ] && [ -s "$home/$d.md" ] || fail "race $name, round $i: no $d doc or line in: $out"
     done
   done
-done
+}
+(race new '' 15) & r1=$!
+(race same .scratch/testing.md 8) & r2=$!
+(race moved docs/gone.md 8) & r3=$!
+wait $r1 && wait $r2 && wait $r3 || exit 1
 
 # Two sessions, one doc: one writes it, the other is told that it is there.
 rm -rf "$home"
