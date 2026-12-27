@@ -113,9 +113,10 @@ trap 'rm -f "$new"' EXIT
   [ ! -f "$calls/$session.$doc" ] || { echo "could not use up the setup call: $calls is not writable. Nothing was written. Run this again with permission to write in ~/.kstack." >&2; exit 1; }
   refuse
 }
-# A link fails where a file exists, so a doc that another session wrote just now stays as it is. So does mv -n, for a
-# disk with no links: it leaves $new where it was.
-ln "$new" "$file" 2>/dev/null || { mv -n "$new" "$file" 2>/dev/null && [ ! -e "$new" ]; } || {
+# A link fails where a file exists, so a doc that another session wrote just now stays as it is. On a disk with no
+# links, an empty file made under -C, which fails the same way, holds the name for the copy.
+hold() { (set -C; : > "$file") 2>/dev/null; }
+ln "$new" "$file" 2>/dev/null || { hold && { cat "$new" > "$file" || { rm -f "$file"; false; }; }; } 2>/dev/null || {
   [ ! -e "$file" ] || there "$file"
   # Nothing was written, so the call is unused again.
   [ -n "$hooks_off" ] || mv -f "$calls/$session.$doc.used" "$calls/$session.$doc"

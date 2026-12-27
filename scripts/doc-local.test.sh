@@ -63,7 +63,7 @@ $line" ] || fail "the index is '$(cat "$home/index.md")'"
 
 # The old failure: a second doc on the first doc's call. --hooks-off is no way round it, since hooks ran here.
 refused "another doc's call" 1 'args `testing`' s1 testing "$draft"
-case "$msg" in *--hooks-off*) fail 'it offered --hooks-off where hooks run' ;; esac
+case "$msg" in *--hooks-off*) fail 'it offered --hooks-off where hooks run' ;; *'a new session is needed'*) ;; *) fail 'no way out when hooks stop' ;; esac
 refused '--hooks-off where hooks run' 1 'args `testing`' s1 --hooks-off testing "$draft"
 
 # Wrong calls.
@@ -216,17 +216,27 @@ race() {
 (race moved docs/gone.md 8) & r3=$!
 wait $r1 && wait $r2 && wait $r3 || exit 1
 
-# Two sessions, one doc: one writes it, the other is told that it is there.
-rm -rf "$home"
+# Two sessions, one doc: one writes it, the other is told that it is there. Also on a disk with no hard links, for which
+# an ln that makes only symbolic links stands in.
+mkdir "$tmp/nolinks"
+printf '#!/bin/sh\ncase "$1" in -s*) exec /bin/ln "$@" ;; esac\nexit 1\n' > "$tmp/nolinks/ln"
+chmod +x "$tmp/nolinks/ln"
 printf 'from a\n' > "$tmp/a"; printf 'from b\n' > "$tmp/b"
-call a testing; call b testing
-write a testing "$tmp/a" > /dev/null 2>&1 & one=$!
-(cd "$tmp/two" && write b testing "$tmp/b" > /dev/null 2>&1) & two=$!
-won=0
-wait $one && won=$((won + 1))
-wait $two && won=$((won + 1))
-[ $won -eq 1 ] || fail "$won of two sessions wrote the one doc"
-[ "$(grep -c 'Testing doc' "$home/index.md")" -eq 1 ] || fail 'the doc has more than one index line'
+i=0
+while [ $i -lt 10 ]; do
+  i=$((i + 1))
+  path="$PATH"; [ $i -le 3 ] || path="$tmp/nolinks:$PATH"
+  rm -rf "$home"
+  call a testing; call b testing
+  (PATH="$path"; write a testing "$tmp/a" > /dev/null 2>&1) & one=$!
+  (cd "$tmp/two" && PATH="$path" && write b testing "$tmp/b" > /dev/null 2>&1) & two=$!
+  won=""
+  wait $one && won="$won a"
+  wait $two && won="$won b"
+  case "$won" in ' a' | ' b') ;; *) fail "round $i: of two sessions, '$won' wrote the one doc" ;; esac
+  [ "$(cat "$home/testing.md")" = "from$won" ] || fail "round $i:$won wrote the doc, which says '$(cat "$home/testing.md")'"
+  [ "$(grep -c 'Testing doc' "$home/index.md")" -eq 1 ] || fail "round $i: the doc has more than one index line"
+done
 
 # With hooks blocked nothing is ever recorded, and --hooks-off writes. So does a Claude Code with no session id.
 write c --hooks-off verify "$draft" > /dev/null || fail '--hooks-off was refused with no call recorded'
