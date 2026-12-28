@@ -1,5 +1,5 @@
 {
-  "description": "Print kstack's routing lines and the project's index at the start of each session and subagent.",
+  "description": "Print kstack's routing lines and the project's index at the start of each session and subagent, and record each kstack:setup <doc> call for scripts/doc-local.sh.",
   "hooks": {
     "SessionStart": [
       {
@@ -12,6 +12,21 @@
       {
         "hooks": [
           { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/index.sh\" SubagentStart" }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Skill",
+        "hooks": [
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/doc-local.sh\" --called || true" }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/doc-local.sh\" --called || true" }
         ]
       }
     ]
