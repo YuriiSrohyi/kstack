@@ -52,7 +52,7 @@ A foggy idea skips this step. Write the restate back, one block per Effort, in t
 - Route:        <spec | one issue>
 ```
 
-All six lines and the Route, every time; Out of scope is where silent disagreement hides. In Effort mode, add the decisions you took without asking, each with its reason.
+All six lines and the Route, every time; Out of scope is where silent disagreement hides. While the tracker doc is in neither home, the restate and the next step name what gets written and not where, such as "I'll write the spec" or "I'll write the issue": the dev picks the tracker when `kstack:setup` asks. In Effort mode, add the decisions you took without asking, each with its reason.
 
 **Hands-on**: wait for an explicit yes. "Sounds good", "sure", "whatever you think" and silence are not yes: ask what they'd refine, or put the open call to them as two concrete options. A correction gets folded in and the whole restate shown again.
 
