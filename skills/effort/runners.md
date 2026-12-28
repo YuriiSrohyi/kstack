@@ -32,7 +32,7 @@ Load the `orchestration` skill first (`orca skills get orchestration`). This ses
 
 - **Permission mode**: your own. Read it from your process's command line: `ps -o args= -p "$(ps -o ppid= -p $$)"`. `--permission-mode <mode>` gives it, and `--dangerously-skip-permissions` means `bypassPermissions`. With neither, use the mode your context names, else `default`. The project's `permissions.deny` rules still apply to the child.
 - **Plugin folder**: `<root>` is the absolute path of the plugin you were loaded from: the folder two above `kstack:effort`'s base directory, the one that holds `.claude-plugin/`. When your command line has `--plugin-dir`, pass every child `--plugin-dir "<root>"`; the value `ps` prints can be relative or split at a space, so don't reuse it. That flag is written below as `<plugin-dir flag>`. With no `--plugin-dir`, leave it out.
-- **Start**: make a session id (`uuidgen | tr A-Z a-z`), then run, through Bash with `run_in_background: true` so you're re-invoked when it exits:
+- **Start**: make a session id (`uuidgen | tr A-Z a-z`), then run, through Bash with `run_in_background: true`, so you're re-invoked when it exits, and `timeout: 7200000`, since Bash stops a background command after 30 minutes by default:
 
   ```sh
   cd <worktree> && CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=2700000 claude -p --session-id <uuid> --permission-mode <mode> <plugin-dir flag> "$(cat <prompt file>)" > <log file> 2>&1
