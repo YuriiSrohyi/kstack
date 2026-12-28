@@ -35,14 +35,16 @@ Load the `orchestration` skill first (`orca skills get orchestration`). This ses
 - **Start**: make a session id (`uuidgen | tr A-Z a-z`), then run, through Bash with `run_in_background: true` so you're re-invoked when it exits:
 
   ```sh
-  cd <worktree> && claude -p --session-id <uuid> --permission-mode <mode> <plugin-dir flag> "$(cat <prompt file>)" > <log file> 2>&1
+  cd <worktree> && CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=2700000 claude -p --session-id <uuid> --permission-mode <mode> <plugin-dir flag> "$(cat <prompt file>)" > <log file> 2>&1
   ```
+
+  The variable gives the child's background subagents, such as a full Verify, 45 minutes after its last turn. Without it, `claude -p` stops them after 10, and their work is lost.
 
   The `<worktree>` is the Effort worktree, or for a child worktree a new one off the Effort branch: `git worktree add --no-track -b <effort branch>--<ticket> ../<repo>-<ticket> origin/<effort branch>`. Before the launch, run `sh "<root>/scripts/index.sh" > /dev/null` from the new worktree, with `<root>` the plugin folder as Plugin folder gives it. It makes the worktree's `.scratch` link, so the child's Evidence lands in the Local home, not in a folder that goes with the worktree.
 - **Session**: the uuid. **To step in**: `cd <worktree> && claude --resume <uuid>`, once the child has exited.
 - **It ends**: the background command exits, and you're re-invoked. Read its log's last lines beside the tracker.
 - **A child an earlier run started**, still live on a rerun: its exit wakes nobody, so wait on it through Bash with `run_in_background: true`: `while pgrep -f -- '[-]-(session-id|resume) <uuid>' >/dev/null; do sleep 30; done`. When that wait hits its timeout, start it again.
-- **A gate**: the child posted its question as a ticket comment and exited, leaving the ticket open and assigned. Once the dev answers, resume it in the background the same way, in the same worktree: `claude -p --resume <uuid> --permission-mode <mode> <plugin-dir flag> "$(cat <answer file>)"`.
+- **A gate**: the child posted its question as a ticket comment and exited, leaving the ticket open and assigned. Once the dev answers, resume it in the background the same way, in the same worktree: `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=2700000 claude -p --resume <uuid> --permission-mode <mode> <plugin-dir flag> "$(cat <answer file>)"`.
 - **Back to the same child**, for a send back: resume it the same way, with the instruction as the prompt.
 - **Gone**: `pgrep -f -- '[-]-(session-id|resume) <uuid>'` prints nothing. The brackets keep the pattern from matching another wait for the same child.
 - **A child with no started comment** can't be: the comment comes before the launch.
