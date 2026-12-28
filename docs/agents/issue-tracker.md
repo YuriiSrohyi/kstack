@@ -81,7 +81,7 @@ GitHub's native issue dependencies.
 
 ## Shareable link
 
-The issue's URL: `gh issue view <n> --json url --jq .url`. The repo is private until [Open the repo](https://github.com/YuriiSrohyi/kstack/issues/40), so only collaborators can open it.
+The issue's URL: `gh issue view <n> --json url --jq .url`. The repo is public, so anyone with the link can open it.
 
 ## PR link
 
