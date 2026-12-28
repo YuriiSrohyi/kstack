@@ -114,7 +114,7 @@ Both work, because `kstack:ship` reads the PR's state before it acts:
 
 ### Land when a merge deploys nothing
 
-When the doc's Healthy, Production smoke and Watch all say "None", Land ends at the merge. After the merge, `kstack:ship` does five things, in this order:
+When the doc's Healthy, Production smoke and Watch all say "None", Land ends at the merge. `kstack:ship` doesn't check or wait for CI on the base branch, and its report says so. After the merge, it does five things, in this order:
 
 1. It reads the merge back.
 2. It writes Land's record, with the doc's reason for "None", and reads it back.
