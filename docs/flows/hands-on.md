@@ -110,7 +110,7 @@ Both work, because `kstack:ship` reads the PR's state before it acts:
 3. **Watch.** One background command reads the doc's signals at the doc's check times, and compares them with the window before the deploy.
 4. **Healthy result**: every deployment in its success state, every smoke line `PASS` and a clean watch, or no deploy at all. It goes on to Finish Land.
 5. **Not healthy**: it proposes a rollback with its Evidence and waits for your yes. It restores the previous deployment as the doc's Rollback says, then opens a revert PR. The revert rolls back code, never the schema: the migration files stay, and a bad migration gets fixed forward with a new one.
-6. **Finish Land**, healthy or rolled back, in this order. It writes Land's record, as the doc's Land's record says, or one comment on the merged PR when the heading holds no value, and reads it back. On a healthy deploy, it files a follow-up for each pending contract step the PR body's Rollback section names, such as a column to drop. The Checkpoints already filed the other follow-ups. Then it stops the stack. Last, it closes the Effort if the merge didn't, or leaves it open after a rollback.
+6. **Finish Land**, healthy or rolled back, in this order. It writes Land's record, as the doc's Land's record says, or one comment on the merged PR when the heading holds no value, and reads it back. On a healthy deploy, it files a follow-up for each pending contract step the PR body's Rollback section names, such as a column to drop. The Checkpoints already filed the other follow-ups. Then it stops the stack. Last, it closes the Effort if the merge didn't, or after a rollback leaves it open, reopening one the merge closed.
 
 ### Land when a merge deploys nothing
 
