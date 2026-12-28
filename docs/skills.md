@@ -344,7 +344,7 @@ One `### kstack:<name>` section per skill.
 - **Lean**: Runs one whole Checkpoint from a ticket reference. With a "stop after commit" option it runs the Implement Stage alone, for a spike.
   - **Preflight**, in order:
     1. Claim the ticket, as the tracker doc's Claim says. Stop if someone else holds it.
-    2. Check it against `kstack:agent-ready`. If it falls short, name the gaps and stop. A seam `kstack:to-tickets` marked `(new, approval at Implement)` is no gap here: it goes to `tdd`'s new-seam approval, or is decided and logged under `--unattended`.
+    2. Check it against `kstack:agent-ready`. If it falls short, name the gaps and stop, with a drafted brief for the option the run would take. On the dev's answer, the run writes the ticket and checks it again. A choice the answer leaves open stops it again, and an issue someone else filed keeps its body. In [#36's Unattended scenario run](https://github.com/YuriiSrohyi/kstack/issues/36#issuecomment-8156986769), picking an option wasn't enough: the dev also had to write the ticket. A seam `kstack:to-tickets` marked `(new, approval at Implement)` is no gap here: it goes to `tdd`'s new-seam approval, or is decided and logged under `--unattended`.
     3. Require a clean working tree.
     4. Merge the base branch in if it has moved. Merge, never rebase.
     5. Start the worktree's stack with the command the project docs name. It runs as a background process, and the skill waits for it to be healthy.
