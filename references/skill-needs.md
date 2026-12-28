@@ -64,6 +64,7 @@ How to read a row:
 | `implement` | Coding standards | the whole doc | always | the code rules |
 | `implement` | Testing doc | Layers, Checks, Local stack | always | the loop's commands, the full check, and starting the stack |
 | `implement` | Tracker doc | Read, Claim, Comment, Attachments, Close, Triage labels, Blocking, PR link | always | claiming the ticket, parking it, the closing comment with its Evidence, and closing it |
+| `implement` | Tracker doc | Edit | the dev answered a stop on a ticket that isn't agent-ready | writing the brief into the ticket |
 | `implement` | Tracker doc | Follow-ups, Create, Triage labels | it notices work outside the ticket | filing it as `needs-triage` |
 | `implement` | Review-and-land doc | Risk list | always | the flags in the closing comment |
 | `implement` | Review-and-land doc | PR, Merge | always | the Effort branch's name, and the base branch it merges in |

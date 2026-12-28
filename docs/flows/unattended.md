@@ -54,7 +54,7 @@ When a doc is missing, or a heading the run needs is still Open, the run doesn't
 | An action `git revert` can't undo | **Park** the ticket. Never decided unattended. |
 | A new seam | **Decide and log.** `kstack:tdd` picks the seam with `kstack:codebase-design`, posts a **Seam decided unattended** comment on the ticket, and lists it again in the closing comment, for review. A seam is reversible, and parking would stall almost every feature. |
 | `BLOCKED`, for a cause outside the ticket | **Park** the ticket. The rest of the tickets carry on. When no ticket is left to take, park the Effort. |
-| A ticket short of `kstack:agent-ready` | **Park** it, with the gaps as the question. |
+| A ticket short of `kstack:agent-ready` | **Park** it, with the gaps as the question and a drafted ticket that closes them, so a yes is enough. |
 | A fix loop still failing after 2 rounds | **Park.** Light Verify or the full check parks the ticket. Full Verify `ISSUES` or red CI parks the Effort, with the PR still a draft. |
 | A tool call that was denied | **Park** the ticket or the Effort as "needed permission for X". Never try the action another way. |
 | A question of the run's own, such as a ticket you closed in the middle of the run | **Park** the Effort, and stop its run. |
