@@ -66,7 +66,7 @@ Fill the review-and-land doc's PR, The important flag and Merge lines from what 
 Ask in one message, as the turn's last reply, then wait for the answers:
 
 1. **The home.** The Local home, `~/.kstack/projects/<owner>/<repo>/`, kept on this machine and never committed, or the Shared home, `docs/agents/` or a folder the dev names, committed with the repo. The Local home is the default.
-2. **The tracker** for the agent's tickets: this repo's GitHub Issues, or local files in the Local home. The default follows the home: local files for the Local home, GitHub Issues for the Shared home. Either works with either home.
+2. **The tracker** for the agent's tickets: this repo's GitHub Issues, or local files in the Local home. The default follows the home: local files for the Local home, GitHub Issues for the Shared home. Either works with either home. When the Local home already has a `tracker/` folder, name its open items here, each with its id and title, from `grep -r '^State: open' <Local home>/tracker/`: once the tickets go to GitHub Issues, no skill reads that folder.
 3. **The team's own tracker.** "Does the team keep its work somewhere else, such as Jira or Linear?" The answer fills the tracker doc's Source item and Follow-ups headings.
 
 Then run [The tracker step](TRACKER.md) for the answer.
