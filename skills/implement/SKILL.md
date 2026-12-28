@@ -210,7 +210,7 @@ Then, except in sub-branch mode, call the Skill tool with `kstack:pr`, passing `
 ## Report
 
 - First, for a park that left uncommitted work in place: the worktree, the files and the last SHA, and that the worktree can't take another ticket until the dev clears it.
-- Each Project doc that `kstack:setup` wrote for this run, by this session or by a skill or session it started, such as `kstack:verify`: its full text, read from its file, pasted into this report with its path and its index line, as `project-docs.md`'s "A shaped doc in neither home" says.
+- Each Project doc that `kstack:setup` wrote for this run, by this session or by a skill or session it started, such as `kstack:verify`: its full text, read from its file, pasted into this report with its path, its index line, its Open headings, its Not done list and what else setup returned for it, as `project-docs.md`'s "A shaped doc in neither home" says.
 - The ticket and its path through step 2: feature, no seams, bug, refactor or upgrade.
 - Step 2's Load list: each skill loaded, or the trigger the ticket didn't meet.
 - The base, and the commits since it.

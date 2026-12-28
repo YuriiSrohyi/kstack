@@ -11,7 +11,7 @@ Setup writes a project's Project docs: the five **shaped docs**, whose headings 
 ## The two forms
 
 - **`/kstack:setup`**, the **full form**: all five shaped docs and the index, shown as one draft and written on the dev's yes. In a repo that is already set up it is the **check**: follow [`CHECK.md`](CHECK.md) in place of steps 3 to 5. A full setup that you start by yourself still waits for the yes.
-- **`kstack:setup <doc>`**, the **one-doc form**: `<doc>` is `tracker`, `testing`, `verify`, `review-and-land` or `dependencies`. It writes that one doc to the Local home, shows the dev what it wrote, and returns to the caller. It also runs in a repo that was never set up. Follow [One doc](#one-doc).
+- **`kstack:setup <doc>`**, the **one-doc form**: `<doc>` is `tracker`, `testing`, `verify`, `review-and-land` or `dependencies`. It writes that one doc to the Local home and returns to the caller, whose final report shows the dev the doc. When the dev called it, its own final reply does. It also runs in a repo that was never set up. Follow [One doc](#one-doc).
 
 ## The rules
 
@@ -126,5 +126,14 @@ In the Shared home, add that the files are uncommitted, for the dev to land the 
    sh "${CLAUDE_PLUGIN_ROOT}/scripts/doc-local.sh" <doc> <draft file>
    ```
 
-   It puts the doc and its index line in the Local home, links `.scratch` to it, and prints the doc's path and the index line. Where `.scratch` can't link there, it prints a note that says so: put the note in step 5's message. When it refuses, do what its message says. For a tracker doc on local files, create the `tracker/` folder as [TRACKER.md](TRACKER.md) says. On GitHub Issues, create the labels the dev said yes to. **Done when** the script has printed the path and the index line, and each label the dev took shows in `gh label list`, with `--repo` as [TRACKER.md](TRACKER.md) says.
-5. **Show the dev what you wrote**, in full, in the chat, also when a skill called you, and also when the caller will paste it again in its final report: the dev sees the doc's defaults, such as the review-and-land doc's Method and Who merges lines, before the caller acts on them. In full is every line of the doc's file and the index line, as written. Show every line, also when the message gets long. A shortened doc, with a heading summed up or named in place of its text as the full form's draft may do, is not shown in full. Then return to the caller, or end when the dev called you. **Done when** the chat holds, before you return, the doc's path and its full text, the index line, the Open headings with what each holds back, what you created outside the doc, that `gh` resolves to another repo when [TRACKER.md](TRACKER.md)'s step 6 says so, and the Not done list: each step you skipped or did differently, with why, or "none".
+   It puts the doc and its index line in the Local home, links `.scratch` to it, and prints the doc's path and the index line. Where `.scratch` can't link there, it prints a note that says so: keep the note for step 5. When it refuses, do what its message says. For a tracker doc on local files, create the `tracker/` folder as [TRACKER.md](TRACKER.md) says. On GitHub Issues, create the labels the dev said yes to. **Done when** the script has printed the path and the index line, and each label the dev took shows in `gh label list`, with `--repo` as [TRACKER.md](TRACKER.md) says.
+5. **Hand over what the final report needs.** The dev sees the doc in the report that ends the caller's run, or ends yours when the dev called you: text before a tool call can stay hidden from them. The report holds, for the doc:
+   - its path and its index line;
+   - its full text: every line of the doc's file, as written, also when the report gets long. A shortened doc, with a heading summed up or named in place of its text as the full form's draft may do, is not shown in full;
+   - its Open headings, each with what it holds back, or "none";
+   - what you created outside the doc, step 4's `.scratch` note, and that `gh` resolves to another repo when [TRACKER.md](TRACKER.md)'s step 6 says so;
+   - the doc's Not done list: each step you skipped or did differently, with why, or "none".
+
+   **When a skill called you**, return to it with every item but the full text, and go on with its next step. Its final report shows them all, with the text read from the doc's file, as `${CLAUDE_PLUGIN_ROOT}/references/project-docs.md` says. **When the dev called you**, your own final reply shows them all.
+
+   **Done when** you have written out for the caller every item but the text, with "none" where there is none, or, when the dev called you, the turn's last reply holds every item.
